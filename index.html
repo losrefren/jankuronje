@@ -78,6 +78,7 @@ canvas.av{width:40px;height:40px;flex:none}
 .sw.on{outline:3px solid var(--yellow);outline-offset:2px}
 .tb{font-family:'Press Start 2P',monospace;font-size:9px;padding:10px 8px;background:#2c2446;color:var(--ink);border:3px solid var(--edge);cursor:pointer}
 .tb.on{background:var(--lime);color:#17280a}
+.vbtn{background:#2c2446;color:#fff;display:flex;align-items:center;justify-content:center;padding:12px 0}.vbtn svg{display:block;height:auto}.vbtn:active{transform:scale(.94)}
 .lkbtn{display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:6px 12px;user-select:none}
 .lkbtn svg{width:24px;height:auto;display:block}
 .lkbtn:active{transform:scale(.94)}
@@ -396,9 +397,9 @@ function sizeCf(){ cf.width=innerWidth; cf.height=innerHeight; }
 function freeCf(){ cf.width=1; cf.height=1; }
 freeCf(); addEventListener('resize',()=>{ if(cfRunning) sizeCf(); });
 const CONF_COLORS=['#ff004d','#ffa300','#ffec27','#00e436','#29adff','#ff77a8','#c6a6ff'];
-function burst(n=60,bx=innerWidth/2,by=innerHeight/3,av=null){
+function burst(n=60,bx=innerWidth/2,by=innerHeight/3,av=null,cols=null){
   if(parts.length>500) return;
-  for(let i=0;i<n;i++) parts.push({x:bx+(Math.random()-.5)*40,y:by+(Math.random()-.5)*40,vx:(Math.random()-.5)*12,vy:Math.random()*-12-4,g:.38,c:CONF_COLORS[Math.floor(Math.random()*CONF_COLORS.length)],s:Math.random()*6+4,life:90,av});
+  for(let i=0;i<n;i++) parts.push({x:bx+(Math.random()-.5)*40,y:by+(Math.random()-.5)*40,vx:(Math.random()-.5)*12,vy:Math.random()*-12-4,g:.38,c:(cols||CONF_COLORS)[Math.floor(Math.random()*(cols||CONF_COLORS).length)],s:Math.random()*6+4,life:90,av});
   if(!cfRunning){ sizeCf(); cfLoop(); }
 }
 function cfLoop(){
@@ -478,9 +479,10 @@ const ICONS={
  brush:{rows:['..........xx','.........xxx','........xxx.','.......xxx..','......xxx...','.....mmm....','....mmm.....','...ppm......','..ppp.......','.ppp........','.pp.........','............'],pal:{x:'currentColor',m:'#83769c',p:'#ff77a8'}},
  fill:{rows:['...xxxxxx...','..x......x..','.xxxxxxxxxx.','.xppppppppx.','.xppppppppx.','..xppppppx..','..xppppppx..','..xppppppx..','...xxxxxx...','............'],pal:{x:'currentColor',p:'#29adff'}},
  heart:{rows:['..xx....xx..','.xxxx..xxxx.','xxxxxxxxxxxx','xxxxxxxxxxxx','.xxxxxxxxxx.','..xxxxxxxx..','...xxxxxx...','....xxxx....','.....xx.....'],pal:{x:'#ff004d'}},
+ broken:{rows:['..xx....xx..','.xxxx..xxxx.','xxxxxx.xxxxx','xxxxx..xxxxx','.xxxxx.xxxx.','..xxxx.xxx..','...xxx.xx...','....xx.x....','.....xx.....'],pal:{x:'#a58bd6'}},
  erase:{rows:['............','............','..xxxxxxxxxx','..xppppxxxxx','..xppppxxxxx','..xppppxxxxx','..xppppxxxxx','..xxxxxxxxxx','............','............'],pal:{x:'currentColor',p:'#ff77a8'}}
 };
-function pxIcon(k){ const d=ICONS[k], h=d.rows.length; let r=''; d.rows.forEach((row,y)=>[...row].forEach((ch,x)=>{ const c=d.pal[ch]; if(c) r+='<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+c+'"/>'; })); return '<svg viewBox="0 0 12 '+h+'" width="24" height="'+(h*2)+'" shape-rendering="crispEdges" aria-hidden="true">'+r+'</svg>'; }
+function pxIcon(k,sc=2){ const d=ICONS[k], h=d.rows.length; let r=''; d.rows.forEach((row,y)=>[...row].forEach((ch,x)=>{ const c=d.pal[ch]; if(c) r+='<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+c+'"/>'; })); return '<svg viewBox="0 0 12 '+h+'" width="'+(12*sc)+'" height="'+(h*sc)+'" shape-rendering="crispEdges" aria-hidden="true">'+r+'</svg>'; }
 function mkIBtn(k,label,fn){ const b=document.createElement('button'); b.innerHTML=pxIcon(k); b.title=label; b.setAttribute('aria-label',label); b.className='tb ic'; b.onclick=fn; return b; }
 const palWrap=document.createElement('div'); palWrap.className='dtools';
 const palBtns=PAL.map((c,i)=>{ const b=document.createElement('button'); b.className='sw'; b.style.background=c; b.onclick=()=>{ color=i; if(tool==='erase') tool='brush'; setTools(); }; palWrap.appendChild(b); return b; });
@@ -740,6 +742,7 @@ function createRoom(){
     conns.set(conn.peer,conn);
     conn.on('data',m=>onHostMsg(m,conn.peer));
     conn.on('close',()=>{
+      if(conns.get(conn.peer)!==conn) return; // stara veza posle ponovnog ulaska
       conns.delete(conn.peer);
       if(phase==='lobby'){ players=players.filter(p=>p.id!==conn.peer); broadcastState(); }
     });
@@ -752,6 +755,11 @@ function createRoom(){
 function onHostMsg(m,from){
   if(m.t==='join'){
     const c=conns.get(from);
+    const ex=players.find(p=>p.id===from);
+    if(ex){ // vraća se igrač koji je već bio u sobi
+      if(phase==='lobby') broadcastState(); else resyncPlayer(from);
+      return;
+    }
     if(phase!=='lobby'){ c&&c.send({t:'err',msg:'igra je već u toku'}); return; }
     if(players.length>=8){ c&&c.send({t:'err',msg:'soba je puna'}); return; }
     players.push({id:from,name:String(m.name||'igrač').slice(0,12),look:m.look||{...DEFLOOK}});
@@ -770,6 +778,25 @@ function onHostMsg(m,from){
   } else if(m.t==='nq'||m.t==='na'||m.t==='nrot'||m.t==='nnew'||m.t==='nwin'||m.t==='nagain'){
     onNullMsg(from,m);
   }
+}
+function resyncPlayer(pid){
+  if(mode==='null'||(nGame&&!game)){ if(nGame) nBroadcast(); return; }
+  if(!game) return;
+  if(game.done){
+    const names={}; players.forEach(p=>names[p.id]=p.name);
+    sendTo(pid,{t:'reveal',mode:game.mode,names,looks:Object.fromEntries(players.map(p=>[p.id,p.look])),chains:game.chains.map(ch=>ch.map(e=>({by:e.by,kind:e.kind,data:e.data})))});
+    if(game.mode!=='body'&&game.crev){
+      const r=game.crev;
+      for(let i=0;i<=r.ci;i++){ const k=i<r.ci?game.chains[i].length:r.k; if(k>0) sendTo(pid,{t:'crev',ci:i,k}); }
+    }
+    return;
+  }
+  const pi=game.order.indexOf(pid); if(pi<0) return;
+  const s=game.step, md=game.mode, kind=taskKind(md,s), {w:gw,h:gh}=dims(md);
+  const c=cidx(pi,s), prev=slot(s)>0?game.chains[c][slot(s)-1]:null;
+  const left=Math.max(1,Math.ceil(((game.deadline||Date.now())-Date.now())/1000));
+  sendTo(pid,{t:'task',step:s,steps:game.steps,mode:md,kind,dur:left,deadline:Date.now()+left*1000,gw,gh,
+    prev:prev?prev.data:null,prevKind:prev?prev.kind:null,already:(pid in game.subs)});
 }
 function taskKind(md,s){ return md==='body'?'draw':(s===0?'text':(s%2===1?'draw':'text')); }
 function startGame(){
@@ -794,7 +821,7 @@ function runStep(){
   const {w:gw,h:gh}=dims(md);
   game.subs={};
   const dur=kind==='text'?cfg.textT:cfg.drawT;
-  const deadline=Date.now()+dur*1000;
+  const deadline=Date.now()+dur*1000; game.deadline=deadline;
   game.order.forEach((pid,pi)=>{
     const c=cidx(pi,s);
     const prev=slot(s)>0?game.chains[c][slot(s)-1]:null;
@@ -902,6 +929,7 @@ function handleTask(m){
   $('taskCard').classList.remove('hide'); $('revealCard').classList.add('hide'); $('revealCard').innerHTML='';
   bgPause=(m.kind==='draw'); document.documentElement.classList.toggle('calm',bgPause);
   buildTask();
+  if(m.already){ myTask.submitted=true; showWait(); }
   startTicker();
 }
 function showReveal(m){
@@ -1007,10 +1035,21 @@ function handleRev(m){
     if(m.k===0){
       info.textContent='';
       vote.innerHTML='';
-      const btns=[
-        mkBtn('LAJK','big b-lime',()=>castVote(i,1,btns)),
-        mkBtn('DISLAJK','big b-blue',()=>castVote(i,-1,btns))
-      ];
+      let chosen=0;
+      const HC=['#ff004d','#ff77a8','#ffccaa','#fff1e8'], BC=['#a58bd6','#83769c','#29adff','#5f574f'];
+      const mkV=(v,icon,label,cols)=>{
+        const b=document.createElement('button'); b.className='big vbtn'; b.innerHTML=pxIcon(icon,5); b.setAttribute('aria-label',label); b.title=label;
+        b.onclick=()=>{
+          if(b.disabled) return;
+          if(!chosen){ chosen=v; sendVote(i,v); btns.forEach(x=>{ if(x!==b){ x.disabled=true; x.style.opacity='.35'; } }); }
+          if(chosen!==v) return;
+          const r=$('rvWrap').getBoundingClientRect();
+          sfx('pop');
+          for(let q=0;q<3;q++) burst(14,r.left+Math.random()*r.width,r.top+Math.random()*r.height,null,cols);
+        };
+        return b;
+      };
+      const btns=[mkV(1,'heart','Lajk',HC),mkV(-1,'broken','Dislajk',BC)];
       btns.forEach(b=>{ b.disabled=true; b.style.opacity='.4'; vote.appendChild(b); });
     }
   } else if(m.stage==='boom'){
@@ -1510,8 +1549,11 @@ function renderNullHost(s){
 const SPR={
   heart:{pal:{r:'#ff004d',w:'#fff1e8'},rows:[
     '..rr....rr..','.rrrr..rrrr.','.rwrrrrrrrr.','.rrrrrrrrrr.','..rrrrrrrr..','...rrrrrr...','....rrrr....','.....rr.....','............','............','............','............']},
-  poop:{pal:{b:'#ab5236',k:'#000000'},rows:[
-    '.....bb.....','....bbbb....','....bbbb....','...bbbbbb...','...bbkbbkbb.','..bbbbbbbbb.','.bbbbbbbbbbb','.bbbbbbbbbbb','bbbbbbbbbbbb','.bbbbbbbbbb.','............','............']},
+  lela:{pal:{g:'#008751',l:'#fff1e8',s:'#ffec27'},rows:[
+    '............','...g....g...','...g....g...','..gg....gg..','.ggg....ggg.','.glg....glg.','.glg....glg.','.ggg....ggg.','.ggg....ggg.','.ggg....ggg.','.ggg....ggg.','............'],
+    alt:['..s..ss..s..','.....gg.....','....g..g....','...gg..gg...','..ggg..ggg..','..glg..glg..','..glg..glg..','..ggg..ggg..','..ggg..ggg..','..ggg..ggg..','..ggg..ggg..','............']},
+  kajtaz:{pal:{g:'#00e436',d:'#008751',b:'#ab5236'},rows:[
+    '.....gg.....','....gggg....','.g..gddg..g.','.gg.gddg.gg.','..gggddggg..','g.gggddggg.g','.ggggddgggg.','..gggddggg..','....gddg....','.....dd.....','.....bb.....','.....bb.....']},
   like:{pal:{g:'#00e436'},rows:[
     '....gggg....','....gggg....','....gggg....','....gggg....','..gggggggg..','.gggggggggg.','.gggggggggg.','.gggggggggg.','..gggggggg..','...gggggg...','............','............']},
   hurry:{pal:{y:'#ffa300',h:'#000000'},rows:[
@@ -1519,11 +1561,16 @@ const SPR={
   zoran:{pal:{h:'#3b2a1a',s:'#ffccaa',k:'#000000',m:'#5f574f',b:'#29adff',d:'#1d2b53'},rows:[
     '...hhhhhh...','..hhhhhhhh..','..ssssssss..','..skssssks..','..ssssssss..','.ssssssssss.','.sssmmmmsss.','..ssssssss..','.bbbbbbbbbb.','bbbbbbbbbbbb','bbbbbbbbbbbb','dddddddddddd']}
 };
-const QUICK=[['zoran','ZORAN'],['heart','SRCE'],['poop','KAKA'],['like','LAJK'],['hurry','POZURI']];
+const QUICK=[['zoran','ZORAN'],['heart','SRCE'],['like','LAJK'],['hurry','POZURI'],['lela','LELA'],['kajtaz','KAJTAZ']];
 function spriteCanvas(key){
   const sp=SPR[key], c=document.createElement('canvas'); c.width=12; c.height=12;
   const g=c.getContext('2d');
-  sp.rows.forEach((row,y)=>{ for(let x=0;x<row.length;x++){ const col=sp.pal[row[x]]; if(col){ g.fillStyle=col; g.fillRect(x,y,1,1); } } });
+  const draw=rows=>{ g.clearRect(0,0,12,12); rows.forEach((row,y)=>{ for(let x=0;x<row.length;x++){ const col=sp.pal[row[x]]; if(col){ g.fillStyle=col; g.fillRect(x,y,1,1); } } }); };
+  draw(sp.rows);
+  if(sp.alt){ // nazdravljanje: dva kadra koji se smenjuju
+    let t=0, seen=false;
+    const iv=setInterval(()=>{ if(c.isConnected) seen=true; else if(seen){ clearInterval(iv); return; } t^=1; draw(t?sp.alt:sp.rows); },380);
+  }
   return c;
 }
 function buildQuick(){
@@ -1544,10 +1591,11 @@ function sendQuick(k){
   else if(hostConn&&hostConn.open) hostConn.send({t:'quick',k});
 }
 function relayQuick(k,from){
+  if(!SPR[k]) return;
   conns.forEach((c,id)=>{ if(id!==from&&c.open) c.send({t:'quick',k,name:nameOf(from)}); });
   showQuick(k,nameOf(from));
 }
-function showQuick(k,name){ if(document.querySelectorAll('.float').length>80) return; sfx('pop');
+function showQuick(k,name){ if(!SPR[k]) return; if(document.querySelectorAll('.float').length>80) return; sfx('pop');
   const el=document.createElement('div'); el.className='float';
   el.appendChild(spriteCanvas(k));
   if(name){ const n=document.createElement('div'); n.className='fname'; n.textContent=name; el.appendChild(n); }
@@ -1558,25 +1606,48 @@ function showQuick(k,name){ if(document.querySelectorAll('.float').length>80) re
 }
 
 // ---------- ulaz ----------
+function getTok(code){
+  let t=LS.g('jk_tok_'+code);
+  if(!t||!/^[a-z0-9]{8}$/.test(t)){ t=newTok(); LS.s('jk_tok_'+code,t); }
+  return t;
+}
+function newTok(){ let t=''; const abc='abcdefghijklmnopqrstuvwxyz0123456789'; for(let i=0;i<8;i++) t+=abc[Math.floor(Math.random()*abc.length)]; return t; }
+let joinSeq=0;
 function joinRoom(){
   const name=myName(), code=$('code').value.trim().toUpperCase();
   if(!name){ err('upiši ime!'); return; }
   if(code.length!==4){ err('kod ima 4 znaka'); return; }
   err('');
+  joinSeq++;
+  joinAttempt(code,name,getTok(code),0,false,joinSeq);
+}
+// stalan ID po sobi: ko izadje i vrati se sa istim kodom dobija isto mesto u igri
+function joinAttempt(code,name,tok,tries,fresh,seq){
+  if(seq!==joinSeq) return;
   if(peer) peer.destroy();
   isHost=false; roomCode=code;
-  peer=new Peer();
-  peer.on('open',id=>{
+  const me=peer=new Peer('BGP-'+code+'-'+tok);
+  me.on('open',id=>{
+    if(seq!==joinSeq||peer!==me) return;
     myId=id;
-    hostConn=peer.connect('BGL-'+code,{reliable:true});
+    hostConn=me.connect('BGL-'+code,{reliable:true});
     hostConn.on('open',()=>hostConn.send({t:'join',name,look:{...myLook}}));
     hostConn.on('data',handleGuest);
     hostConn.on('close',()=>{
+      if(peer!==me) return;
       if($('lobby').classList.contains('hide')&&$('game').classList.contains('hide')&&$('nullg').classList.contains('hide')) return;
-      err('veza sa hostom je prekinuta'); showScreen('home');
+      err('veza sa hostom je prekinuta, upiši kod da se vratiš'); showScreen('home');
     });
   });
-  peer.on('error',e=>err(e.type==='peer-unavailable'?'soba sa tim kodom ne postoji':'greška: '+e.type));
+  me.on('error',e=>{
+    if(seq!==joinSeq||peer!==me) return;
+    if(e.type==='unavailable-id'){
+      // stara veza još živi na serveru, pokušaj ponovo za koji trenutak
+      if(tries<6){ err('povezivanje...'); setTimeout(()=>joinAttempt(code,name,tok,tries+1,fresh,seq),2500); }
+      else if(!fresh){ const t2=newTok(); LS.s('jk_tok_'+code,t2); joinAttempt(code,name,t2,0,true,seq); }
+      else err('greška: '+e.type);
+    } else err(e.type==='peer-unavailable'?'soba sa tim kodom ne postoji':'greška: '+e.type);
+  });
 }
 
 // ---------- dugmad ----------
