@@ -755,14 +755,19 @@ function createRoom(){
 function onHostMsg(m,from){
   if(m.t==='join'){
     const c=conns.get(from);
-    const ex=players.find(p=>p.id===from);
-    if(ex){ // vraća se igrač koji je već bio u sobi
+    const tok=String(m.tok||'').replace(/[^a-z0-9]/g,'').slice(0,16);
+    const oldId=tok?tokMap.get(tok):null;
+    if(oldId&&oldId!==from&&players.some(p=>p.id===oldId)){ // vraća se igrač koji je već bio u sobi
+      const oc=conns.get(oldId); conns.delete(oldId); if(oc){ try{oc.close();}catch(e){} }
+      replaceId(players,oldId,from); if(game) replaceId(game,oldId,from); if(nGame) replaceId(nGame,oldId,from);
+      tokMap.set(tok,from);
       if(phase==='lobby') broadcastState(); else resyncPlayer(from);
       return;
     }
     if(phase!=='lobby'){ c&&c.send({t:'err',msg:'igra je već u toku'}); return; }
     if(players.length>=8){ c&&c.send({t:'err',msg:'soba je puna'}); return; }
     players.push({id:from,name:String(m.name||'igrač').slice(0,12),look:m.look||{...DEFLOOK}});
+    if(tok) tokMap.set(tok,from);
     broadcastState();
   } else if(m.t==='look'){
     const p=players.find(x=>x.id===from);
@@ -778,6 +783,15 @@ function onHostMsg(m,from){
   } else if(m.t==='nq'||m.t==='na'||m.t==='nrot'||m.t==='nnew'||m.t==='nwin'||m.t==='nagain'){
     onNullMsg(from,m);
   }
+}
+const tokMap=new Map();
+function replaceId(o,a,b,seen=new Set()){
+  if(!o||typeof o!=='object'||seen.has(o)) return o; seen.add(o);
+  if(o instanceof Map){ const e=[...o]; o.clear(); e.forEach(([k,v])=>o.set(k===a?b:k,v===a?b:replaceId(v,a,b,seen))); return o; }
+  if(o instanceof Set){ const e=[...o]; o.clear(); e.forEach(v=>o.add(v===a?b:replaceId(v,a,b,seen))); return o; }
+  if(Array.isArray(o)){ for(let i=0;i<o.length;i++){ if(o[i]===a) o[i]=b; else replaceId(o[i],a,b,seen); } return o; }
+  for(const k of Object.keys(o)){ const v=o[k]; if(v===a) o[k]=b; else replaceId(v,a,b,seen); if(k===a){ o[b]=o[k]; delete o[k]; } }
+  return o;
 }
 function resyncPlayer(pid){
   if(mode==='null'||(nGame&&!game)){ if(nGame) nBroadcast(); return; }
@@ -1607,31 +1621,24 @@ function showQuick(k,name){ if(!SPR[k]) return; if(document.querySelectorAll('.f
 
 // ---------- ulaz ----------
 function getTok(code){
-  let t=LS.g('jk_tok_'+code);
-  if(!t||!/^[a-z0-9]{8}$/.test(t)){ t=newTok(); LS.s('jk_tok_'+code,t); }
-  return t;
+  const k='jk_tok_'+code;
+  try{ let t=sessionStorage.getItem(k); if(t&&/^[a-z0-9]{10}$/.test(t)) return t; t=newTok(); sessionStorage.setItem(k,t); return t; }catch(e){ return newTok(); }
 }
-function newTok(){ let t=''; const abc='abcdefghijklmnopqrstuvwxyz0123456789'; for(let i=0;i<8;i++) t+=abc[Math.floor(Math.random()*abc.length)]; return t; }
-let joinSeq=0;
+function newTok(){ let t=''; const abc='abcdefghijklmnopqrstuvwxyz0123456789'; for(let i=0;i<10;i++) t+=abc[Math.floor(Math.random()*abc.length)]; return t; }
 function joinRoom(){
   const name=myName(), code=$('code').value.trim().toUpperCase();
   if(!name){ err('upiši ime!'); return; }
   if(code.length!==4){ err('kod ima 4 znaka'); return; }
   err('');
-  joinSeq++;
-  joinAttempt(code,name,getTok(code),0,false,joinSeq);
-}
-// stalan ID po sobi: ko izadje i vrati se sa istim kodom dobija isto mesto u igri
-function joinAttempt(code,name,tok,tries,fresh,seq){
-  if(seq!==joinSeq) return;
   if(peer) peer.destroy();
   isHost=false; roomCode=code;
-  const me=peer=new Peer('BGP-'+code+'-'+tok);
+  const tok=getTok(code);
+  const me=peer=new Peer();
   me.on('open',id=>{
-    if(seq!==joinSeq||peer!==me) return;
+    if(peer!==me) return;
     myId=id;
     hostConn=me.connect('BGL-'+code,{reliable:true});
-    hostConn.on('open',()=>hostConn.send({t:'join',name,look:{...myLook}}));
+    hostConn.on('open',()=>hostConn.send({t:'join',name,look:{...myLook},tok}));
     hostConn.on('data',handleGuest);
     hostConn.on('close',()=>{
       if(peer!==me) return;
@@ -1640,13 +1647,8 @@ function joinAttempt(code,name,tok,tries,fresh,seq){
     });
   });
   me.on('error',e=>{
-    if(seq!==joinSeq||peer!==me) return;
-    if(e.type==='unavailable-id'){
-      // stara veza još živi na serveru, pokušaj ponovo za koji trenutak
-      if(tries<6){ err('povezivanje...'); setTimeout(()=>joinAttempt(code,name,tok,tries+1,fresh,seq),2500); }
-      else if(!fresh){ const t2=newTok(); LS.s('jk_tok_'+code,t2); joinAttempt(code,name,t2,0,true,seq); }
-      else err('greška: '+e.type);
-    } else err(e.type==='peer-unavailable'?'soba sa tim kodom ne postoji':'greška: '+e.type);
+    if(peer!==me) return;
+    err(e.type==='peer-unavailable'?'soba sa tim kodom ne postoji':'greška: '+e.type);
   });
 }
 
