@@ -1489,14 +1489,17 @@ function renderNullAnswers(s,myQ){
       const t=document.createElement('span'); t.className='tag2'; t.textContent=nCurQ(s,pid)?'✓ SPREMNO':'PIŠE...';
       d.appendChild(t); box.appendChild(d);
     });
-  } else if(s.phase==='play'&&myQ){
+  } else if(s.phase==='play'){
+    if(!myQ){
+      lbl.textContent='ODGOVORI';
+      box.innerHTML='<p class="wait">ČEKAMO PITANJE...</p>';
+      return;
+    }
     const got=myQ.seeds.filter(x=>x.text!==null).length;
     lbl.textContent='ODGOVORI ('+got+'/'+myQ.seeds.length+')';
     myQ.seeds.forEach((sd,i)=>{
-      if(sd.text!==null){
-        const a=s.answers.find(x=>x.qid===myQ.id&&x.seedIdx===i);
-        if(a){ box.appendChild(nAnswerRow(s,a)); return; }
-      }
+      const a=sd.text!==null?s.answers.find(x=>x.qid===myQ.id&&x.seedIdx===i):null;
+      if(a){ box.appendChild(nAnswerRow(s,a)); return; }
       const d=document.createElement('div'); d.className='pl';
       const m=document.createElement('span'); m.className='ntext'; m.style.letterSpacing='5px'; m.textContent=sd.mask;
       d.appendChild(m); box.appendChild(d);
@@ -1544,6 +1547,7 @@ function renderNullBoard(s,sc){
     $('nTitle').textContent='POBEDNIK: '+w.join(' + ')+' ('+top+' BOD.)';
   }
 }
+let nWinArm=0;
 function renderNullHost(s){
   const box=$('nHost'); box.innerHTML='';
   if(!isHost) return;
@@ -1551,9 +1555,14 @@ function renderNullHost(s){
   if(s.phase==='play'){
     if(s.rot<N-2) box.appendChild(mkBtn('SLEDEĆE PITANJE','big b-teal',()=>sendNull({t:'nrot'})));
     box.appendChild(mkBtn('NOVA PITANJA','big b-lime',()=>sendNull({t:'nnew'})));
-    box.appendChild(mkBtn('PROGLASI POBEDNIKA','big b-yellow',()=>sendNull({t:'nwin'})));
-  } else if(s.phase==='ask'){
-    box.appendChild(mkBtn('PROGLASI POBEDNIKA','big b-yellow',()=>sendNull({t:'nwin'})));
+    const win=mkBtn('PROGLASI POBEDNIKA','big b-yellow',()=>{
+      if(Date.now()-nWinArm<3000){ nWinArm=0; sendNull({t:'nwin'}); return; }
+      nWinArm=Date.now();
+      win.textContent='SIGURAN? DODIRNI JOŠ JEDNOM';
+      setTimeout(()=>{ if(win.isConnected) win.textContent='PROGLASI POBEDNIKA'; },3000);
+    });
+    win.style.marginTop='24px';
+    box.appendChild(win);
   } else if(s.phase==='end'){
     box.appendChild(mkBtn('NASTAVI IGRU','big b-teal',()=>sendNull({t:'nagain'})));
     box.appendChild(mkBtn('NOVA IGRA','big b-purple',restartGame));
