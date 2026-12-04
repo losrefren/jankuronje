@@ -2,12 +2,13 @@
 <html lang="sr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>JANKURONJE</title>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=Press+Start+2P&display=swap" rel="stylesheet">
 <script defer src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;border-radius:0;image-rendering:pixelated}
+html,body,button,input,canvas{touch-action:manipulation}
 :root{--bg:#1c1729;--card:#261f38;--edge:#44396a;--ink:#f1ecff;--lime:#c3f45f;--teal:#4fa39a;--purple:#7b3fbf;--yellow:#ffe75a;--blue:#3462a3;--pink:#ff77a8;--red:#ff004d;--dark:#120e1d}
 html,body{background:var(--bg);color:var(--ink);font-family:'Pixelify Sans','Press Start 2P',monospace;font-size:16px;min-height:100%}
 body{padding:18px 14px 140px;background-image:repeating-linear-gradient(90deg,transparent 0 56px,rgba(255,255,255,.025) 56px 60px);overflow-x:hidden}
@@ -346,9 +347,12 @@ function mkFly(first){
   f.x=first?Math.random()*st.width:(dir>0?-f.c.width*sc-10:st.width+10); return f;
 }
 let lastF=0, bgPause=false;
+let starsRaf=0;
 function drawStars(now){
-  requestAnimationFrame(drawStars);
-  if(bgPause||document.hidden) return;
+  starsRaf=0;
+  if(document.hidden) return;
+  starsRaf=requestAnimationFrame(drawStars);
+  if(bgPause) return;
   now=now||0; if(now-lastF<30) return;
   const dtf=Math.min(3,(now-lastF)/16.67); lastF=now;
   sc.clearRect(0,0,st.width,st.height);
@@ -359,24 +363,26 @@ function drawStars(now){
   sc.restore();
 }
 addEventListener('resize',sizeStars); sizeStars(); drawStars();
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&!starsRaf) starsRaf=requestAnimationFrame(drawStars); });
 
 // ---------- konfeti / eksplozija ----------
 const cf=$('confetti'), cx=cf.getContext('2d');
 let parts=[], cfRunning=false;
 function sizeCf(){ cf.width=innerWidth; cf.height=innerHeight; }
-sizeCf(); addEventListener('resize',sizeCf);
+function freeCf(){ cf.width=1; cf.height=1; }
+freeCf(); addEventListener('resize',()=>{ if(cfRunning) sizeCf(); });
 const CONF_COLORS=['#ff004d','#ffa300','#ffec27','#00e436','#29adff','#ff77a8','#c6a6ff'];
 function burst(n=60,bx=innerWidth/2,by=innerHeight/3){
   if(parts.length>500) return;
   for(let i=0;i<n;i++) parts.push({x:bx+(Math.random()-.5)*40,y:by+(Math.random()-.5)*40,vx:(Math.random()-.5)*12,vy:Math.random()*-12-4,g:.38,c:CONF_COLORS[Math.floor(Math.random()*CONF_COLORS.length)],s:Math.random()*6+4,life:90});
-  if(!cfRunning) cfLoop();
+  if(!cfRunning){ sizeCf(); cfLoop(); }
 }
 function cfLoop(){
   cfRunning=true;
   cx.clearRect(0,0,cf.width,cf.height);
   parts=parts.filter(p=>p.life>0);
   for(const p of parts){ p.vy+=p.g; p.x+=p.vx; p.y+=p.vy; p.life--; cx.fillStyle=p.c; cx.fillRect(Math.round(p.x),Math.round(p.y),p.s,p.s); }
-  if(parts.length) requestAnimationFrame(cfLoop); else cfRunning=false;
+  if(parts.length) requestAnimationFrame(cfLoop); else { cfRunning=false; freeCf(); }
 }
 
 // ---------- kodiranje mreža ----------
