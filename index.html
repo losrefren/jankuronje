@@ -2,7 +2,7 @@
 <html lang="sr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>JANKURONJE</title>
 <meta name="theme-color" content="#1c1729">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -186,6 +186,12 @@ input:focus{--e:var(--yellow)}
 .sub{display:inline-block;background:var(--card);padding:8px 16px;--e:var(--purple);box-shadow:0 -4px 0 0 var(--e),0 4px 0 0 var(--e),-4px 0 0 0 var(--e),4px 0 0 0 var(--e)}
 #mascot{width:80px;height:80px;filter:drop-shadow(0 8px 0 rgba(0,0,0,.4))}
 #quick{border-top:0;box-shadow:0 -4px 0 var(--edge),0 -8px 0 var(--dark)}
+@media(max-width:700px){
+#quick{display:flex!important;position:fixed!important;left:0;right:0;bottom:0;z-index:95;flex-wrap:nowrap;gap:4px;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));transform:translateZ(0);-webkit-transform:translateZ(0)}
+.qb{flex:1 1 0;min-width:0;padding:5px 2px;font-size:7px}
+.qb canvas{width:30px;height:30px}
+body{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+}
 .ticker{overflow:hidden;white-space:nowrap;background:var(--dark);margin:-18px -14px 18px;padding:8px 0;box-shadow:0 4px 0 var(--purple),0 8px 0 var(--dark)}
 .tk{display:inline-block;font-family:'Press Start 2P',monospace;font-size:10px;color:var(--yellow);animation:tkmove 30s steps(120) infinite}
 @keyframes tkmove{to{transform:translateX(-50%)}}
@@ -216,8 +222,8 @@ body::before{content:'';position:fixed;top:0;bottom:0;left:-60px;right:-60px;z-i
 @media(max-width:700px){
 .ticker{margin:-18px -6px 18px}
 html{overflow-x:hidden;max-width:100%}
-.calm .hdr,.calm .ticker,.calm #quick{display:none}
-.calm body{padding:54px 6px 24px}
+.calm .hdr,.calm .ticker{display:none}
+.calm body{padding:54px 6px calc(96px + env(safe-area-inset-bottom,0px))}
 .calm .tb[style*="fixed"]{top:6px!important}
 }
 /* lik preko logoa: stoji ispred teksta, lepi se za vrh dok se sređuje */
@@ -244,6 +250,29 @@ body>.ticker{margin-bottom:64px!important}
 #chase .cs{position:absolute;left:0;image-rendering:pixelated;will-change:transform}
 #chase .cbub{position:absolute;bottom:100%;left:0;margin-bottom:6px;background:#fff1e8;color:#1d2b53;font:10px 'Press Start 2P',monospace;padding:8px 10px;white-space:nowrap;border:3px solid #1d2b53;box-shadow:4px 4px 0 #000;animation:shake .4s steps(4) infinite}
 #chase .drop{position:absolute;width:5px;height:5px;background:#ffec27}
+
+/* podijum na kraju runde */
+#pod{position:fixed;left:0;right:0;top:0;bottom:92px;z-index:48;background:#120e1d;display:flex;flex-direction:column;align-items:center;padding:54px 8px 8px;overflow:hidden}
+#pod h2{font:12px 'Press Start 2P',monospace;color:var(--yellow);text-align:center;line-height:1.6;margin-bottom:10px;text-shadow:3px 3px 0 #000}
+.podrow{display:flex;align-items:flex-end;justify-content:center;gap:6px;width:100%;max-width:460px}
+.pc{display:flex;flex-direction:column;align-items:center;flex:1 1 0;min-width:0}
+.pc .md{font-size:28px;line-height:1}
+.pc canvas{width:64px;height:64px;flex:none}
+.pc.r1 canvas,.pc.r1 .md{animation:podHop .5s steps(2) infinite}
+@keyframes podHop{50%{transform:translateY(-10px)}}
+.pc .nm{font:8px 'Press Start 2P',monospace;color:var(--ink);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:4px 0 2px}
+.pc .pt{font:8px 'Press Start 2P',monospace;color:var(--yellow);margin-bottom:4px}
+.pb{width:100%;display:flex;align-items:flex-start;justify-content:center;font:16px 'Press Start 2P',monospace;color:#1b1400;padding-top:8px;box-shadow:inset 4px 4px 0 rgba(255,255,255,.35),inset -4px -4px 0 rgba(0,0,0,.3)}
+.arena{position:relative;flex:1;width:100%;max-width:560px;min-height:110px;margin-top:12px;border-top:4px solid var(--edge);overflow:hidden}
+.arena .al{position:absolute;top:4px;left:0;right:0;text-align:center;font:7px 'Press Start 2P',monospace;color:#8a7fb0}
+.ft{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;will-change:transform;width:56px}
+.ft canvas{width:40px;height:40px}
+.ft span{font:7px 'Press Start 2P',monospace;color:var(--ink);max-width:56px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ft.hit canvas{animation:ftShake .25s steps(4)}
+@keyframes ftShake{25%{transform:translateX(-4px) rotate(-12deg)}75%{transform:translateX(4px) rotate(12deg)}}
+.pow{position:absolute;font:10px 'Press Start 2P',monospace;color:var(--yellow);text-shadow:2px 2px 0 #000;pointer-events:none;animation:powUp .6s steps(6) forwards}
+@keyframes powUp{to{transform:translateY(-22px) scale(1.4);opacity:0}}
+#pod .big{margin-top:10px;max-width:460px}
 </style>
 </head>
 <body class="intro">
@@ -673,6 +702,7 @@ let myTask=null, tickerId=null, game=null;
 function showScreen(name){
   ['home','lobby','game','nullg'].forEach(n=>$(n).classList.toggle('hide',n!==name));
   bgPause=false; document.documentElement.classList.remove('calm');
+  if(name!=='nullg') closePodium();
   if(name!=='game') $('revealCard').innerHTML='';
   if(name==='lobby'||name==='home') revData=null;
   if(name==='home') $('slotHome').appendChild($('look'));
@@ -1319,6 +1349,7 @@ function nBroadcast(){
     phase:nGame.phase,
     order:nGame.order.slice(),
     names:Object.fromEntries(players.map(p=>[p.id,p.name])),
+    looks:Object.fromEntries(players.map(p=>[p.id,p.look])),
     round:nGame.round,
     rot:nGame.rot,
     // odgovori se šalju kao prazna mesta dok ih neko ne pogodi (ili dok igra ne završi)
@@ -1344,6 +1375,10 @@ function handleNullState(s){
     for(let k=0;k<5;k++) setTimeout(()=>burst(100,innerWidth*(0.15+Math.random()*0.7),innerHeight*(0.15+Math.random()*0.4)),k*350);
   }
   renderNull();
+  if(was){
+    if(s.phase==='end'&&was.phase!=='end') showPodium(s,'KRAJ IGRE');
+    else if(was.phase==='play'&&s.phase==='ask'){ sfx('win'); showPodium(s,'KRAJ RUNDE '+(was.round+1)); }
+  }
 }
 function nCheckConfetti(s){
   const ids=new Set(s.answers.map(a=>a.id));
@@ -1357,6 +1392,92 @@ function nCheckConfetti(s){
   });
   nSeen=ids;
   if(boom) burst(160,innerWidth/2,innerHeight/3);
+}
+
+// ---------- podijum ----------
+let podRaf=0, podCf=0, podStop=0;
+function closePodium(){
+  const p=$('pod'); if(p) p.remove();
+  cancelAnimationFrame(podRaf); clearInterval(podCf); clearTimeout(podStop);
+}
+function showPodium(s,title){
+  closePodium();
+  const sc=nScores(s), ids=s.order.slice().sort((a,b)=>sc[b]-sc[a]);
+  const rank=id=>1+ids.filter(o=>sc[o]>sc[id]).length;
+  const looks=s.looks||{};
+  const el=document.createElement('div'); el.id='pod';
+  const h=document.createElement('h2'); h.textContent=title; el.appendChild(h);
+  const row=document.createElement('div'); row.className='podrow';
+  const top=ids.slice(0,3);
+  const disp=top.length>=3?[top[1],top[0],top[2]]:top.length===2?[top[1],top[0]]:top;
+  const COL={1:'#ffd23f',2:'#c9ced6',3:'#cd7f32'}, MED={1:'🥇',2:'🥈',3:'🥉'}, HT={0:96,1:68,2:48};
+  disp.forEach(id=>{
+    const r=Math.min(3,rank(id)), idx=top.indexOf(id);
+    const c=document.createElement('div'); c.className='pc r'+r;
+    const md=document.createElement('div'); md.className='md'; md.textContent=MED[r];
+    const cv=document.createElement('canvas'); cv.width=32; cv.height=32; drawChar(cv,looks[id]||DEFLOOK);
+    const nm=document.createElement('div'); nm.className='nm'; nm.textContent=(s.names[id]||'?')+(id===myId?' (ti)':'');
+    const pt=document.createElement('div'); pt.className='pt'; pt.textContent=sc[id]+' BOD.';
+    const pb=document.createElement('div'); pb.className='pb'; pb.style.height=HT[idx]+'px'; pb.style.background=COL[r]; pb.textContent=r;
+    c.append(md,cv,nm,pt,pb); row.appendChild(c);
+  });
+  el.appendChild(row);
+  const rest=ids.slice(3);
+  let arena=null;
+  if(rest.length){
+    arena=document.createElement('div'); arena.className='arena';
+    const al=document.createElement('div'); al.className='al'; al.textContent='OSTALI SE TUKU'; arena.appendChild(al);
+    el.appendChild(arena);
+  } else { const sp=document.createElement('div'); sp.style.flex='1'; el.appendChild(sp); }
+  el.appendChild(mkBtn('NASTAVI','big b-lime',closePodium));
+  document.body.appendChild(el);
+
+  // konfete
+  const rain=()=>burst(50,innerWidth*(.1+Math.random()*.8),innerHeight*(.08+Math.random()*.3));
+  for(let k=0;k<4;k++) setTimeout(()=>{ if($('pod')) rain(); },k*250);
+  podCf=setInterval(()=>{ if($('pod')) rain(); },650);
+  podStop=setTimeout(()=>clearInterval(podCf),12000);
+
+  // tuča ostalih
+  if(arena){
+    const W=arena.clientWidth, H=arena.clientHeight, FW=56, FH=56;
+    const fs=rest.map(id=>{
+      const f=document.createElement('div'); f.className='ft';
+      const cv=document.createElement('canvas'); cv.width=32; cv.height=32; drawChar(cv,looks[id]||DEFLOOK);
+      const nm=document.createElement('span'); nm.textContent=(s.names[id]||'?')+' '+sc[id];
+      f.append(cv,nm); arena.appendChild(f);
+      const a=Math.random()*6.28, sp=1.1+Math.random()*1.2;
+      return {f,x:Math.random()*Math.max(1,W-FW),y:18+Math.random()*Math.max(1,H-FH-18),vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,cd:0,sp};
+    });
+    const POW=['BAM!','POW!','UH!','AU!','✦'];
+    const loop=()=>{
+      if(!el.isConnected) return;
+      fs.forEach(o=>{
+        o.x+=o.vx; o.y+=o.vy; if(o.cd>0) o.cd--;
+        if(o.x<0){o.x=0;o.vx=Math.abs(o.vx);} if(o.x>W-FW){o.x=W-FW;o.vx=-Math.abs(o.vx);}
+        if(o.y<16){o.y=16;o.vy=Math.abs(o.vy);} if(o.y>H-FH){o.y=H-FH;o.vy=-Math.abs(o.vy);}
+      });
+      for(let i=0;i<fs.length;i++) for(let j=i+1;j<fs.length;j++){
+        const a=fs[i], b=fs[j], dx=b.x-a.x, dy=b.y-a.y;
+        if(Math.abs(dx)<40&&Math.abs(dy)<44&&a.cd===0&&b.cd===0){
+          a.cd=b.cd=30;
+          const d=Math.hypot(dx,dy)||1, nx=dx/d, ny=dy/d;
+          a.vx=-nx*a.sp*1.8; a.vy=-ny*a.sp*1.8; b.vx=nx*b.sp*1.8; b.vy=ny*b.sp*1.8;
+          [a,b].forEach(o=>{ o.f.classList.remove('hit'); void o.f.offsetWidth; o.f.classList.add('hit'); });
+          const mx=(a.x+b.x)/2+FW/2, my=(a.y+b.y)/2+10;
+          const pw=document.createElement('div'); pw.className='pow'; pw.textContent=POW[Math.floor(Math.random()*POW.length)];
+          pw.style.left=Math.max(0,mx-18)+'px'; pw.style.top=my+'px'; arena.appendChild(pw);
+          setTimeout(()=>pw.remove(),600);
+          const r=arena.getBoundingClientRect();
+          burst(10,r.left+mx,r.top+my,null,['#ffec27','#fff1e8','#ff004d']);
+          sfx('pop');
+        }
+      }
+      fs.forEach(o=>{ o.f.style.transform='translate('+Math.round(o.x)+'px,'+Math.round(o.y)+'px)'; });
+      podRaf=requestAnimationFrame(loop);
+    };
+    podRaf=requestAnimationFrame(loop);
+  }
 }
 function showToast(msg,tier){
   let box=$('toasts');
