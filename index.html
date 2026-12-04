@@ -22,7 +22,7 @@ html,body{touch-action:pan-y}
 button,input,canvas{touch-action:manipulation}
 :root{--bg:#1c1729;--card:#261f38;--edge:#44396a;--ink:#f1ecff;--lime:#c3f45f;--teal:#4fa39a;--purple:#7b3fbf;--yellow:#ffe75a;--blue:#3462a3;--pink:#ff77a8;--red:#ff004d;--dark:#120e1d}
 html,body{background:var(--bg);color:var(--ink);font-family:'Pixelify Sans','Press Start 2P',monospace;font-size:16px;min-height:100%}
-body{padding:18px 14px 140px;background-image:repeating-linear-gradient(90deg,transparent 0 56px,rgba(255,255,255,.025) 56px 60px);overflow-x:hidden}
+body{padding:18px 14px 140px;background-image:repeating-linear-gradient(90deg,transparent 0 56px,rgba(255,255,255,.025) 56px 60px);overflow-x:clip}
 #stars{position:fixed;inset:0;z-index:-1;pointer-events:none}
 .hide{display:none!important}
 .hdr{display:flex;flex-direction:column;align-items:center;gap:6px;margin:6px 0 18px}
@@ -662,6 +662,17 @@ function applyLook(){
 }
 
 // ---------- stanje ----------
+// ---------- TURN (da radi i kad igrači nisu na istoj mreži) ----------
+// Besplatan nalog na metered.ca -> Dashboard -> TURN Server: upiši ime aplikacije i API ključ ovde.
+const METERED_APP='';   // npr. 'mojaigra'  (deo pre .metered.live)
+const METERED_KEY='';   // API ključ
+// ...ili nalepi gotov niz iceServers (npr. sa twilio/xirsys/coturn) umesto Metered-a:
+const EXTRA_ICE=[{urls:'stun:stun.relay.metered.ca:80'},{urls:'turn:global.relay.metered.ca:80',username:'0c74332e6a449c04b63d2a63',credential:'FZgTzuyiRJ+so8Ti'},{urls:'turn:global.relay.metered.ca:80?transport=tcp',username:'0c74332e6a449c04b63d2a63',credential:'FZgTzuyiRJ+so8Ti'},{urls:'turn:global.relay.metered.ca:443',username:'0c74332e6a449c04b63d2a63',credential:'FZgTzuyiRJ+so8Ti'},{urls:'turns:global.relay.metered.ca:443?transport=tcp',username:'0c74332e6a449c04b63d2a63',credential:'FZgTzuyiRJ+so8Ti'}];     // npr. [{urls:'turn:host:3478',username:'u',credential:'p'}]
+let iceServers=[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},{urls:'stun:global.stun.twilio.com:3478'},...EXTRA_ICE];
+if(METERED_APP&&METERED_KEY){
+  fetch('https://'+METERED_APP+'.metered.live/api/v1/turn/credentials?apiKey='+METERED_KEY).then(r=>r.json()).then(a=>{ if(Array.isArray(a)&&a.length) iceServers=[...a,...EXTRA_ICE]; }).catch(()=>{});
+}
+const peerOpts=()=>({config:{iceServers,sdpSemantics:'unified-plan'}});
 let isHost=false, myId='', peer=null, hostConn=null, roomCode='';
 const conns=new Map();
 let cfg={rounds:5,drawT:60,textT:40};
@@ -733,7 +744,7 @@ function createRoom(){
   const name=myName(); if(!name){ err('upiši ime!'); return; }
   if(peer) peer.destroy();
   isHost=true; roomCode=randCode(); err('');
-  peer=new Peer('BGL-'+roomCode);
+  peer=new Peer('BGL-'+roomCode,peerOpts());
   peer.on('open',id=>{
     myId=id; players=[{id,name,look:{...myLook}}]; mode='classic'; cfg={...CFGDEF.classic}; phase='lobby';
     showScreen('lobby'); renderLobby();
@@ -1633,7 +1644,7 @@ function joinRoom(){
   if(peer) peer.destroy();
   isHost=false; roomCode=code;
   const tok=getTok(code);
-  const me=peer=new Peer();
+  const me=peer=new Peer(undefined,peerOpts());
   me.on('open',id=>{
     if(peer!==me) return;
     myId=id;
