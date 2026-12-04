@@ -18,7 +18,8 @@
 <script defer src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;border-radius:0;image-rendering:pixelated}
-html,body,button,input,canvas{touch-action:manipulation}
+html,body{touch-action:pan-y}
+button,input,canvas{touch-action:manipulation}
 :root{--bg:#1c1729;--card:#261f38;--edge:#44396a;--ink:#f1ecff;--lime:#c3f45f;--teal:#4fa39a;--purple:#7b3fbf;--yellow:#ffe75a;--blue:#3462a3;--pink:#ff77a8;--red:#ff004d;--dark:#120e1d}
 html,body{background:var(--bg);color:var(--ink);font-family:'Pixelify Sans','Press Start 2P',monospace;font-size:16px;min-height:100%}
 body{padding:18px 14px 140px;background-image:repeating-linear-gradient(90deg,transparent 0 56px,rgba(255,255,255,.025) 56px 60px);overflow-x:hidden}
@@ -212,6 +213,13 @@ body::before{content:'';position:fixed;top:0;bottom:0;left:-60px;right:-60px;z-i
 #timerFill::after{content:'';position:absolute;top:0;bottom:0;left:-20px;right:0;background:linear-gradient(45deg,rgba(255,255,255,.28) 25%,transparent 25% 50%,rgba(255,255,255,.28) 50% 75%,transparent 75%);background-size:20px 20px;animation:stripeT .5s linear infinite}
 @keyframes stripeT{to{transform:translateX(20px)}}
 .calm body::before,.calm .ticker .tk,.calm #timerFill::after{animation-play-state:paused}
+@media(max-width:700px){
+.ticker{margin:-18px -6px 18px}
+html{overflow-x:hidden;max-width:100%}
+.calm .hdr,.calm .ticker,.calm #quick{display:none}
+.calm body{padding:54px 6px 24px}
+.calm .tb[style*="fixed"]{top:6px!important}
+}
 </style>
 </head>
 <body>
