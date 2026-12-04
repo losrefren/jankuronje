@@ -67,6 +67,8 @@ canvas.av{width:40px;height:40px;flex:none}
 .sw.on{outline:3px solid var(--yellow);outline-offset:2px}
 .tb{font-family:'Press Start 2P',monospace;font-size:9px;padding:10px 8px;background:#2c2446;color:var(--ink);border:3px solid var(--edge);cursor:pointer}
 .tb.on{background:var(--lime);color:#17280a}
+.tb.ic{display:inline-flex;align-items:center;justify-content:center;padding:6px 10px;min-width:48px}
+.tb.ic svg{display:block;width:32px;height:auto}
 .wait{font-family:'Press Start 2P',monospace;font-size:12px;color:var(--lime);text-align:center;padding:30px 0;animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:.3}}
 #revealCard{display:flex;flex-direction:column;gap:14px}
@@ -96,7 +98,7 @@ canvas.rimg{display:block;max-width:100%;border:3px solid var(--dark);background
 .qbig{font-size:22px;line-height:1.3;word-break:break-word;margin-bottom:10px;color:var(--yellow)}
 .ntext{word-break:break-word;flex:1 1 auto}
 .newtag{display:inline-block;vertical-align:middle;margin-left:4px;font-size:8px;background:var(--pink);color:#2a0014;padding:3px 5px;animation:newFlash .5s steps(2) infinite}
-@media(max-width:520px){.modes{grid-template-columns:1fr}.modes3{grid-template-columns:1fr}.title{font-size:22px}.big{font-size:12px}.row>.big{width:100%}}
+@media(max-width:520px){body{padding-left:6px;padding-right:6px}.ticker{margin:-18px -6px 18px}#taskCard{padding:10px}#taskCard #cv{width:calc(100% + 12px);max-width:none;margin:0 -6px}.modes{grid-template-columns:1fr}.modes3{grid-template-columns:1fr}.title{font-size:22px}.big{font-size:12px}.row>.big{width:100%}}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:50;width:100vw;height:100vh}
 #quick{position:fixed;left:0;right:0;bottom:0;background:#1a1430;border-top:4px solid var(--edge);display:flex;justify-content:center;gap:8px;padding:8px;z-index:40;flex-wrap:wrap}
 .qb{display:flex;flex-direction:column;align-items:center;gap:4px;background:#2c2446;border:3px solid var(--edge);padding:6px 8px;cursor:pointer;font-family:'Press Start 2P',monospace;font-size:8px;color:var(--ink);line-height:1.4}
@@ -448,14 +450,22 @@ function clearCanvas(){ pushH(); grid.fill(7); applyGuide(); render(); }
 
 // alati za crtanje (pravi se jednom, ubacuju se po potrebi)
 function mkBtn(txt,cls,fn){ const b=document.createElement('button'); b.textContent=txt; b.className=cls; b.onclick=fn; return b; }
+
+const ICONS={
+ brush:{rows:['..........xx','.........xxx','........xxx.','.......xxx..','......xxx...','.....mmm....','....mmm.....','...ppm......','..ppp.......','.ppp........','.pp.........','............'],pal:{x:'currentColor',m:'#83769c',p:'#ff77a8'}},
+ fill:{rows:['...xxxxxx...','..x......x..','.xxxxxxxxxx.','.xppppppppx.','.xppppppppx.','..xppppppx..','..xppppppx..','..xppppppx..','...xxxxxx...','............'],pal:{x:'currentColor',p:'#29adff'}},
+ erase:{rows:['............','............','..xxxxxxxxxx','..xppppxxxxx','..xppppxxxxx','..xppppxxxxx','..xppppxxxxx','..xxxxxxxxxx','............','............'],pal:{x:'currentColor',p:'#ff77a8'}}
+};
+function pxIcon(k){ const d=ICONS[k], h=d.rows.length; let r=''; d.rows.forEach((row,y)=>[...row].forEach((ch,x)=>{ const c=d.pal[ch]; if(c) r+='<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+c+'"/>'; })); return '<svg viewBox="0 0 12 '+h+'" width="24" height="'+(h*2)+'" shape-rendering="crispEdges" aria-hidden="true">'+r+'</svg>'; }
+function mkIBtn(k,label,fn){ const b=document.createElement('button'); b.innerHTML=pxIcon(k); b.title=label; b.setAttribute('aria-label',label); b.className='tb ic'; b.onclick=fn; return b; }
 const palWrap=document.createElement('div'); palWrap.className='dtools';
 const palBtns=PAL.map((c,i)=>{ const b=document.createElement('button'); b.className='sw'; b.style.background=c; b.onclick=()=>{ color=i; if(tool==='erase') tool='brush'; setTools(); }; palWrap.appendChild(b); return b; });
 const toolWrap=document.createElement('div'); toolWrap.className='dtools';
-const bBrush=mkBtn('KIST','tb',()=>{ tool='brush'; setTools(); });
-const bErase=mkBtn('GUMICA','tb',()=>{ tool='erase'; setTools(); });
+const bBrush=mkIBtn('brush','Kist',()=>{ tool='brush'; setTools(); });
+const bErase=mkIBtn('erase','Gumica',()=>{ tool='erase'; setTools(); });
 const bSizes=[1,2,3].map(n=>mkBtn(String(n),'tb',()=>{ size=n; setTools(); }));
 const bClear=mkBtn('OBRIŠI','tb',()=>clearCanvas());
-const bFill=mkBtn('KANTA','tb',()=>{ tool='fill'; setTools(); });
+const bFill=mkIBtn('fill','Kanta',()=>{ tool='fill'; setTools(); });
 const bUndo=mkBtn('UNDO','tb',undo);
 [bBrush,bFill,bErase,...bSizes,bUndo,bClear].forEach(b=>toolWrap.appendChild(b));
 const doneBtn=mkBtn('GOTOVO!','big b-lime',()=>submitDraw());
