@@ -471,6 +471,46 @@ textarea:read-only{opacity:.6}
 .spart p.sk{color:#7d70a3;font-size:18px}
 #styEnd{display:flex;flex-direction:column;gap:14px}
 .snote{font-size:18px;color:#bfb2e0;margin:6px 4px 12px}
+
+/* ---- JANKO HRVAT: telefon (pun ekran, bez skrolovanja) ---- */
+#jZone{display:contents}
+html.jfs,html.jfs body{height:100%;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html.jfs body{position:fixed;inset:0;width:100%;padding:0!important;animation:none;background-image:none}
+html.jfs .hdr,html.jfs .ticker,html.jfs #mwrap,html.jfs #quick{display:none!important}
+html.jfs .tb[style*="fixed"]{top:calc(env(safe-area-inset-top,0px) + 4px)!important;right:calc(env(safe-area-inset-right,0px) + 4px)!important;z-index:60!important;font-size:11px!important;padding:6px 8px!important}
+html.jfs #jankog{position:fixed;inset:0;z-index:40;max-width:none;margin:0;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);background:var(--bg);touch-action:none;
+  --c:clamp(84px,13.5svh,112px);--t:clamp(56px,8.8svh,74px);--s:clamp(50px,7.8svh,66px);--w:clamp(48px,7.4svh,62px);--ch:calc(var(--c) + var(--w) + 30px)}
+html.jfs #jStage{position:relative;flex:1 1 0;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--dark)}
+html.jfs #jankoCv{flex:none;margin:0;border:0;max-width:none;touch-action:none}
+html.jfs #jankog .topbar{flex:none;margin:0;padding:6px 100px 4px 8px;flex-wrap:nowrap;gap:6px;justify-content:flex-start;position:relative;z-index:5}
+html.jfs #jankog .tag{font-size:8px;padding:6px 7px;white-space:nowrap}
+html.jfs #jankoBoard.mrow{flex:none;margin:4px 8px 6px;min-height:34px;gap:6px}
+html.jfs #jankoBoard .mp canvas{width:clamp(22px,7vw,34px)}
+html.jfs #jankoHost{position:absolute!important;top:calc(env(safe-area-inset-top,0px) + 4px);right:calc(env(safe-area-inset-right,0px) + 54px);margin:0!important;z-index:6;display:block!important;width:auto}
+html.jfs #jankoHost p,html.jfs #jankoHost .jl{display:none}
+html.jfs #jankoHost .big{width:auto;padding:9px 10px;font-size:8px}
+html.jfs #jankoCtl{flex:none;height:var(--ch);margin:0;padding:4px 8px 6px;position:relative;align-items:stretch;gap:0;justify-content:space-between}
+html.jfs #jZone{display:block;position:relative;flex:1 1 auto;min-width:0;touch-action:none}
+html.jfs #jStick{--js:min(42vw,calc(var(--ch) - 10px));position:absolute;left:4px;bottom:2px;margin:0;opacity:.92}
+html.jfs .jabs{position:relative;flex:0 0 calc(var(--c) + var(--t) + 30px);margin:0;display:block}
+html.jfs .jcol{display:contents}
+html.jfs #jC{position:absolute;right:2px;bottom:2px;width:var(--c);height:var(--c);margin:0}
+html.jfs #jT{position:absolute;right:calc(var(--c) + 12px);bottom:8px;width:var(--t);height:var(--t)}
+html.jfs #jS{position:absolute;right:calc(var(--c) + 16px);bottom:calc(var(--t) + 18px);width:var(--s);height:var(--s)}
+html.jfs #jW{position:absolute;right:6px;bottom:calc(var(--c) + 10px);width:var(--w);height:var(--w)}
+html.jfs .jab span{width:24px;height:24px;font-size:10px}
+/* lezeci telefon: kontrole preko ekrana */
+html.jland #jankog{--c:clamp(70px,19svh,96px);--t:clamp(48px,13svh,66px);--s:clamp(44px,11.5svh,58px);--w:clamp(42px,11svh,56px)}
+html.jland #jankog .topbar{position:absolute;left:env(safe-area-inset-left,0px);top:env(safe-area-inset-top,0px);padding:4px 8px;pointer-events:none}
+html.jland #jankoBoard.mrow{position:absolute;top:calc(env(safe-area-inset-top,0px) + 4px);left:50%;transform:translateX(-50%);margin:0;z-index:5;background:rgba(18,14,29,.55);padding:2px 8px;pointer-events:none}
+html.jland #jStage{position:absolute;top:env(safe-area-inset-top,0px);right:env(safe-area-inset-right,0px);bottom:env(safe-area-inset-bottom,0px);left:env(safe-area-inset-left,0px)}
+html.jland #jankoCtl{position:absolute;left:env(safe-area-inset-left,0px);right:env(safe-area-inset-right,0px);bottom:env(safe-area-inset-bottom,0px);padding:0 8px 6px;pointer-events:none;z-index:4}
+html.jland #jZone{position:absolute;left:0;bottom:0;width:44%;height:min(62svh,240px);flex:none;pointer-events:auto}
+html.jland #jStick{--js:min(calc(var(--ch) + 6px),170px)}
+html.jland .jabs{position:absolute;right:8px;bottom:6px;top:0;width:calc(var(--c) + var(--t) + 30px);flex:none;pointer-events:none}
+html.jland .jab{pointer-events:auto;opacity:.88}
+html.jland .jab.on{opacity:1}
+html.jfs .jab.used{opacity:.4}
 </style>
 </head>
 <body class="intro">
@@ -614,10 +654,10 @@ textarea:read-only{opacity:.6}
 
 <main id="jankog" class="screen hide">
   <div class="topbar"><span id="jgTag" class="tag">JANKO HRVAT</span><span id="jgTag2" class="tag hot"></span></div>
-  <canvas id="jankoCv" width="600" height="420"></canvas>
+  <div id="jStage"><canvas id="jankoCv" width="600" height="420"></canvas></div>
   <div id="jankoBoard" class="mrow"></div>
   <div id="jankoCtl">
-    <div id="jStick"><div id="jKnob"></div></div>
+    <div id="jZone"><div id="jStick"><div id="jKnob"></div></div></div>
     <div class="jabs">
       <div class="jcol"><button class="jab" id="jW" aria-label="C zvizduk"><svg viewBox="0 0 16 16" width="34" height="34" shape-rendering="crispEdges"><path fill="#0d0a1a" d="M6 2h8v1H6z"/><path fill="#0d0a1a" d="M0 3h6v1H0z"/><path fill="#ffffff" d="M6 3h6v1H6z"/><path fill="#c9ccd8" d="M12 3h1v1H12z"/><path fill="#0d0a1a" d="M13 3h2v1H13z"/><path fill="#0d0a1a" d="M0 4h1v1H0z"/><path fill="#c9ccd8" d="M1 4h4v1H1z"/><path fill="#ffffff" d="M5 4h1v1H5z"/><path fill="#c9ccd8" d="M6 4h7v1H6z"/><path fill="#7f84a3" d="M13 4h1v1H13z"/><path fill="#0d0a1a" d="M14 4h1v1H14z"/><path fill="#0d0a1a" d="M0 5h1v1H0z"/><path fill="#c9ccd8" d="M1 5h3v1H1z"/><path fill="#0d0a1a" d="M4 5h4v1H4z"/><path fill="#c9ccd8" d="M8 5h5v1H8z"/><path fill="#7f84a3" d="M13 5h1v1H13z"/><path fill="#0d0a1a" d="M14 5h1v1H14z"/><path fill="#0d0a1a" d="M0 6h1v1H0z"/><path fill="#ffffff" d="M1 6h2v1H1z"/><path fill="#c9ccd8" d="M3 6h1v1H3z"/><path fill="#0d0a1a" d="M4 6h1v1H4z"/><path fill="#ff004d" d="M5 6h2v1H5z"/><path fill="#0d0a1a" d="M7 6h1v1H7z"/><path fill="#c9ccd8" d="M8 6h5v1H8z"/><path fill="#7f84a3" d="M13 6h1v1H13z"/><path fill="#0d0a1a" d="M14 6h1v1H14z"/><path fill="#0d0a1a" d="M0 7h9v1H0z"/><path fill="#7f84a3" d="M9 7h5v1H9z"/><path fill="#0d0a1a" d="M14 7h1v1H14z"/><path fill="#0d0a1a" d="M8 8h6v1H8z"/><path fill="#0d0a1a" d="M11 9h4v1H11z"/><path fill="#0d0a1a" d="M10 10h1v1H10z"/><path fill="#ffe75a" d="M11 10h4v1H11z"/><path fill="#0d0a1a" d="M15 10h1v1H15z"/><path fill="#0d0a1a" d="M10 11h1v1H10z"/><path fill="#ffe75a" d="M11 11h1v1H11z"/><path fill="#0d0a1a" d="M12 11h2v1H12z"/><path fill="#ffe75a" d="M14 11h1v1H14z"/><path fill="#0d0a1a" d="M15 11h1v1H15z"/><path fill="#0d0a1a" d="M10 12h1v1H10z"/><path fill="#ffe75a" d="M11 12h4v1H11z"/><path fill="#0d0a1a" d="M15 12h1v1H15z"/><path fill="#0d0a1a" d="M11 13h4v1H11z"/></svg><span>C</span><b class="cd"></b></button>
       <button class="jab" id="jS" aria-label="X šunjanje"><svg viewBox="0 0 16 16" width="34" height="34" shape-rendering="crispEdges"><path fill="#0d0a1a" d="M2 1h5v1h1v6H7v1H2V8H1V2h1z"/><path fill="#8fd0ff" d="M2 2h5v6H2z"/><path fill="#0d0a1a" d="M3 10h3v1h1v2H6v1H3v-1H2v-2h1z"/><path fill="#8fd0ff" d="M3 11h3v2H3z"/><path fill="#0d0a1a" d="M9 4h5v1h1v6h-1v1H9v-1H8V5h1z"/><path fill="#8fd0ff" d="M9 5h5v6H9z"/><path fill="#0d0a1a" d="M10 13h3v1h1v1h-1v1h-3v-1H9v-1h1z"/><path fill="#8fd0ff" d="M10 14h3v1h-3z"/></svg><span>X</span></button><button class="jab" id="jT" aria-label="B kapan"><svg viewBox="0 0 16 16" width="34" height="34" shape-rendering="crispEdges"><path fill="#0d0a1a" d="M2 1h1v1H2z"/><path fill="#0d0a1a" d="M6 1h1v1H6z"/><path fill="#0d0a1a" d="M10 1h1v1H10z"/><path fill="#0d0a1a" d="M14 1h1v1H14z"/><path fill="#0d0a1a" d="M1 2h1v1H1z"/><path fill="#c9ccd8" d="M2 2h1v1H2z"/><path fill="#0d0a1a" d="M3 2h1v1H3z"/><path fill="#0d0a1a" d="M5 2h1v1H5z"/><path fill="#c9ccd8" d="M6 2h1v1H6z"/><path fill="#0d0a1a" d="M7 2h1v1H7z"/><path fill="#0d0a1a" d="M9 2h1v1H9z"/><path fill="#c9ccd8" d="M10 2h1v1H10z"/><path fill="#0d0a1a" d="M11 2h1v1H11z"/><path fill="#0d0a1a" d="M13 2h1v1H13z"/><path fill="#c9ccd8" d="M14 2h1v1H14z"/><path fill="#0d0a1a" d="M15 2h1v1H15z"/><path fill="#0d0a1a" d="M1 3h1v1H1z"/><path fill="#c9ccd8" d="M2 3h1v1H2z"/><path fill="#0d0a1a" d="M3 3h1v1H3z"/><path fill="#0d0a1a" d="M5 3h1v1H5z"/><path fill="#c9ccd8" d="M6 3h1v1H6z"/><path fill="#0d0a1a" d="M7 3h1v1H7z"/><path fill="#0d0a1a" d="M9 3h1v1H9z"/><path fill="#c9ccd8" d="M10 3h1v1H10z"/><path fill="#0d0a1a" d="M11 3h1v1H11z"/><path fill="#0d0a1a" d="M13 3h1v1H13z"/><path fill="#c9ccd8" d="M14 3h1v1H14z"/><path fill="#0d0a1a" d="M15 3h1v1H15z"/><path fill="#0d0a1a" d="M0 4h2v1H0z"/><path fill="#c9ccd8" d="M2 4h1v1H2z"/><path fill="#0d0a1a" d="M3 4h3v1H3z"/><path fill="#c9ccd8" d="M6 4h1v1H6z"/><path fill="#0d0a1a" d="M7 4h3v1H7z"/><path fill="#c9ccd8" d="M10 4h1v1H10z"/><path fill="#0d0a1a" d="M11 4h3v1H11z"/><path fill="#c9ccd8" d="M14 4h1v1H14z"/><path fill="#0d0a1a" d="M15 4h1v1H15z"/><path fill="#0d0a1a" d="M0 5h1v1H0z"/><path fill="#ffffff" d="M1 5h2v1H1z"/><path fill="#c9ccd8" d="M3 5h11v1H3z"/><path fill="#7f84a3" d="M14 5h1v1H14z"/><path fill="#0d0a1a" d="M15 5h1v1H15z"/><path fill="#0d0a1a" d="M0 6h1v1H0z"/><path fill="#ffffff" d="M1 6h1v1H1z"/><path fill="#c9ccd8" d="M2 6h3v1H2z"/><path fill="#0d0a1a" d="M5 6h6v1H5z"/><path fill="#c9ccd8" d="M11 6h3v1H11z"/><path fill="#7f84a3" d="M14 6h1v1H14z"/><path fill="#0d0a1a" d="M15 6h1v1H15z"/><path fill="#0d0a1a" d="M0 7h1v1H0z"/><path fill="#c9ccd8" d="M1 7h4v1H1z"/><path fill="#0d0a1a" d="M5 7h1v1H5z"/><path fill="#ff004d" d="M6 7h4v1H6z"/><path fill="#0d0a1a" d="M10 7h1v1H10z"/><path fill="#c9ccd8" d="M11 7h2v1H11z"/><path fill="#7f84a3" d="M13 7h2v1H13z"/><path fill="#0d0a1a" d="M15 7h1v1H15z"/><path fill="#0d0a1a" d="M0 8h1v1H0z"/><path fill="#c9ccd8" d="M1 8h4v1H1z"/><path fill="#0d0a1a" d="M5 8h1v1H5z"/><path fill="#ff004d" d="M6 8h4v1H6z"/><path fill="#0d0a1a" d="M10 8h1v1H10z"/><path fill="#c9ccd8" d="M11 8h2v1H11z"/><path fill="#7f84a3" d="M13 8h2v1H13z"/><path fill="#0d0a1a" d="M15 8h1v1H15z"/><path fill="#0d0a1a" d="M0 9h1v1H0z"/><path fill="#7f84a3" d="M1 9h1v1H1z"/><path fill="#c9ccd8" d="M2 9h3v1H2z"/><path fill="#0d0a1a" d="M5 9h6v1H5z"/><path fill="#c9ccd8" d="M11 9h1v1H11z"/><path fill="#7f84a3" d="M12 9h3v1H12z"/><path fill="#0d0a1a" d="M15 9h1v1H15z"/><path fill="#0d0a1a" d="M0 10h1v1H0z"/><path fill="#7f84a3" d="M1 10h14v1H1z"/><path fill="#0d0a1a" d="M15 10h1v1H15z"/><path fill="#0d0a1a" d="M1 11h14v1H1z"/></svg><span>B</span></button></div>
@@ -1026,7 +1066,7 @@ function countdown(done,face){
 function showScreen(name){
   if(name==='home'||name==='lobby') cdStop();
   ['home','lobby','game','nullg','bossg','meatg','jankog','storyg'].forEach(n=>$(n).classList.toggle('hide',n!==name));
-  bgPause=false; document.documentElement.classList.remove('calm'); document.documentElement.classList.toggle('bossmode',name==='bossg'||name==='meatg'||name==='jankog'); document.documentElement.classList.toggle('meatmode',name==='meatg'||name==='jankog'); if(name!=='meatg') meatStop(); if(name!=='jankog') jankoStop(); if(name!=='storyg') storyStop();
+  bgPause=false; document.documentElement.classList.remove('calm'); document.documentElement.classList.toggle('bossmode',name==='bossg'||name==='meatg'||name==='jankog'); document.documentElement.classList.toggle('meatmode',name==='meatg'||name==='jankog'); if(name!=='meatg') meatStop(); if(name!=='jankog') jankoStop(); if(name!=='storyg') storyStop(); jankoLayoutClass(name);
   if(name!=='nullg') closePodium();
   if(name!=='game') $('revealCard').innerHTML='';
   if(name==='lobby'||name==='home') revData=null;
@@ -4377,13 +4417,35 @@ function jankoMakeSprite(){                               // Janko 26x32 sa obri
   B(5,6,16,2,'#16224a','#2d3f80','#0d1430');
   return cv;
 }
+function jankoPhone(){ try{ return matchMedia('(pointer:coarse)').matches||innerWidth<=700||innerHeight<=500; }catch(e){ return innerWidth<=700; } }
+function jankoLayoutClass(name){ const h=document.documentElement, on=name==='jankog'&&jankoPhone(); h.classList.toggle('jfs',on); h.classList.toggle('jland',on&&innerWidth>innerHeight); if(on) window.scrollTo(0,0); }
+// canvas popunjava ceo raspolozivi prostor; svet se prikazuje u odgovarajucoj razmeri (na telefonu bez ramova)
+function jankoFit(){
+  const cv=$('jankoCv'); if(!cv) return;
+  const fs=document.documentElement.classList.contains('jfs'), S=Math.min(2,window.devicePixelRatio||1);
+  if(!fs){ JT.VW=600; JT.VH=420; JT.MMT=0; cv.style.width=cv.style.height=''; cv.classList.remove('ph'); }
+  else {
+    const r=$('jStage').getBoundingClientRect(), aw=Math.max(200,r.width), ah=Math.max(200,r.height), land=aw>ah;
+    let VW,VH,z;
+    if(land){ VH=400; z=ah/VH; VW=Math.min(900,Math.round(aw/z)); }
+    else { VW=440; z=aw/VW; VH=Math.min(720,Math.round(ah/z)); }
+    JT.VW=VW; JT.VH=VH; JT.MMT=land?44:0; cv.classList.remove('ph');
+    cv.style.width=Math.floor(VW*z)+'px'; cv.style.height=Math.floor(VH*z)+'px';
+  }
+  const nw=Math.round(JT.VW*S), nh=Math.round(JT.VH*S);
+  if(cv.width!==nw||cv.height!==nh){ cv.width=nw; cv.height=nh; }
+  if(JV) JV.S=S;
+}
+(function(){ let tm=0; const re=()=>{ clearTimeout(tm); tm=setTimeout(()=>{ if($('jankog').classList.contains('hide')) return; jankoLayoutClass('jankog'); if(JV) jankoFit(); },80); }; addEventListener('resize',re); addEventListener('orientationchange',re); })();
+document.addEventListener('touchmove',e=>{ if(document.documentElement.classList.contains('jfs')) e.preventDefault(); },{passive:false});
+document.addEventListener('gesturestart',e=>{ if(document.documentElement.classList.contains('jfs')) e.preventDefault(); });
 function jankoEnter(rs,cs){
   mode='janko'; phase='play';
   showScreen('jankog');
   bgPause=true; document.documentElement.classList.add('calm');
   jankoStop(true);
   const cv=$('jankoCv'), S=Math.min(2,window.devicePixelRatio||1);
-  const ph=Math.min(innerWidth,innerHeight)<=700&&innerHeight>innerWidth; JT.VW=ph?440:600; JT.VH=ph?520:420; cv.classList.toggle('ph',ph);
+  jankoFit();
   cv.width=Math.round(JT.VW*S); cv.height=Math.round(JT.VH*S);
   const c=cv.getContext('2d');
   // pozadina: trava, cvetici i tamna ivica sume gore
@@ -4401,7 +4463,7 @@ function jankoEnter(rs,cs){
     snow:Array.from({length:90},()=>({x:Math.random()*JT.VW,y:Math.random()*JT.VH,v:25+Math.random()*40,d:Math.random()*6.28,z:Math.random()<.3?3:2}))};
   jankoSetRoster(rs,cs);
   const hb=$('jankoHost'); hb.innerHTML='';
-  if(isHost){ const b=document.createElement('button'); b.className='big b-yellow'; b.textContent='NAZAD U LOBI'; b.onclick=restartGame; hb.appendChild(b); }
+  if(isHost){ const b=document.createElement('button'); b.className='big b-yellow'; const lb='<span class=jl>NAZAD U </span>LOBI'; b.innerHTML=lb; let arm=0; b.onclick=()=>{ if(!document.documentElement.classList.contains('jfs')||arm){ restartGame(); return; } arm=1; b.textContent='SIGURNO?'; setTimeout(()=>{ arm=0; b.innerHTML=lb; },2500); }; hb.appendChild(b); }
   else { const p=document.createElement('p'); p.className='lbl'; p.style.textAlign='center'; p.textContent='Može da se uđe i izađe bilo kad. Host bira kad se završava.'; hb.appendChild(p); }
   JV.raf=requestAnimationFrame(jankoFrame);
   JV.sendT=setInterval(jankoSendPos,50);
@@ -4808,7 +4870,7 @@ function jankoDrawJanko(c,t){
 }
 function jPanel(c,y,h){ c.fillStyle='rgba(18,14,29,.6)'; c.fillRect(0,y,JT.VW,h); }
 function jankoMini(c,cx,cy){
-  const V=JV, J=V.j, k=.1, mw=JT.W*k, mh=JT.H*k, mx=JT.VW-mw-8, my=JT.VH-mh-8;
+  const V=JV, J=V.j, k=.1, mw=JT.W*k, mh=JT.H*k, mx=JT.VW-mw-8, my=JT.MMT||(JT.VH-mh-8);
   c.fillStyle='rgba(18,14,29,.62)'; c.fillRect(mx-2,my-2,mw+4,mh+4); c.fillStyle='rgba(230,238,248,.28)'; c.fillRect(mx,my,mw,mh);
   V.bushes.forEach(b=>{ c.fillStyle='#7d9a6a'; c.fillRect(mx+b.x*k-1,my+b.y*k-1,2,2); });
   V.trees.forEach(tr=>{ if(tr.d) return; c.fillStyle='#a0561f'; c.fillRect(mx+tr.x*k-1.5,my+tr.y*k-1.5,3,3); });
@@ -4912,24 +4974,33 @@ function jankoDraw(t){
 // ===== kontrole =====
 (function(){
   const hold=(id,k)=>{ const el=$(id); if(!el) return;
-    const on=e=>{ e.preventDefault(); JKK[k]=1; el.classList.add('on'); };
+    const on=e=>{ e.preventDefault(); JKK[k]=1; el.classList.add('on'); try{ el.setPointerCapture(e.pointerId); }catch(_){} vib(12); };
     const off=e=>{ if(e.cancelable) e.preventDefault(); JKK[k]=0; el.classList.remove('on'); };
     el.addEventListener('pointerdown',on); ['pointerup','pointercancel','pointerleave'].forEach(ev=>el.addEventListener(ev,off));
     el.addEventListener('contextmenu',e=>e.preventDefault());
   };
   hold('jC','c'); hold('jT','t'); hold('jW','w'); hold('jS','sn');
-  const st=$('jStick'), kn=$('jKnob'); let sp=null;
+  const st=$('jStick'), kn=$('jKnob'), zone=$('jZone'); let sp=null;
+  const jfs=()=>document.documentElement.classList.contains('jfs');
   const mv=e=>{ const r=st.getBoundingClientRect(), R=r.width/2, K=R*.55;
     let dx=e.clientX-(r.left+R), dy=e.clientY-(r.top+R); const d=Math.hypot(dx,dy);
     if(d>K){ dx=dx/d*K; dy=dy/d*K; }
     kn.style.transform='translate('+dx+'px,'+dy+'px)';
     const m=Math.hypot(dx,dy)/K; if(m<.14){ JKK.ax=JKK.ay=0; JKK.js=0; } else { JKK.ax=dx/K; JKK.ay=dy/K; JKK.js=m<JT.JSNEAK?-1:(m>=JT.JSPRINT?1:0); } };
-  const rs=()=>{ sp=null; JKK.ax=JKK.ay=0; JKK.js=0; kn.style.transform=''; st.classList.remove('on'); };
-  if(st){
-    st.addEventListener('pointerdown',e=>{ e.preventDefault(); sp=e.pointerId; try{ st.setPointerCapture(sp); }catch(_){} st.classList.add('on'); mv(e); });
-    st.addEventListener('pointermove',e=>{ if(e.pointerId===sp){ e.preventDefault(); mv(e); } });
-    ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>st.addEventListener(ev,e=>{ if(e.pointerId===sp) rs(); }));
-    st.addEventListener('contextmenu',e=>e.preventDefault());
+  const rs=()=>{ sp=null; JKK.ax=JKK.ay=0; JKK.js=0; kn.style.transform=''; st.classList.remove('on'); st.style.left=st.style.top=st.style.bottom=''; };
+  if(st&&zone){
+    // na telefonu je cela leva zona dodirna povrsina: dzojstik se pojavi tamo gde stavis palac
+    zone.addEventListener('pointerdown',e=>{
+      if(sp!==null) return; const fs=jfs(); if(!fs&&!st.contains(e.target)) return;
+      e.preventDefault(); sp=e.pointerId;
+      try{ (fs?zone:st).setPointerCapture(sp); }catch(_){}
+      if(fs){ const zr=zone.getBoundingClientRect(), R=st.offsetWidth/2;
+        const x=Math.max(R,Math.min(zr.width-R,e.clientX-zr.left)), y=Math.max(R,Math.min(zr.height-R,e.clientY-zr.top));
+        st.style.left=(x-R)+'px'; st.style.top=(y-R)+'px'; st.style.bottom='auto'; }
+      st.classList.add('on'); mv(e); vib(8); });
+    zone.addEventListener('pointermove',e=>{ if(e.pointerId===sp){ e.preventDefault(); mv(e); } });
+    ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>zone.addEventListener(ev,e=>{ if(e.pointerId===sp) rs(); }));
+    zone.addEventListener('contextmenu',e=>e.preventDefault());
     addEventListener('blur',rs);
   }
   const KM={ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d',ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',Space:'c',KeyE:'c',KeyF:'t',KeyQ:'t',KeyV:'w',KeyX:'sn',ShiftLeft:'sn',ShiftRight:'sn'};
