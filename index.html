@@ -384,6 +384,8 @@ body>.ticker{margin-bottom:64px!important}
 .mbtn.on{background:var(--lime);color:#17280a;transform:translateY(3px);box-shadow:inset 0 -3px 0 rgba(0,0,0,.3)}
 @media(max-width:700px){.meatmode body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}}
 #jankog{max-width:min(98vw,1250px)}
+#jankoCv.ph{width:min(100vw,calc((100svh - 270px)*.846));margin-left:50%;transform:translateX(-50%);border-left-width:0;border-right-width:0}
+@media(max-width:700px) and (orientation:landscape){#jankoCv{width:min(100%,max(300px,calc((100svh - 150px)*1.4286)))}}
 #jankoCv{width:min(100%,max(300px,calc((100svh - 300px)*1.4286)));height:auto;display:block;margin:0 auto;background:#dfe9f5;border:4px solid var(--edge);touch-action:none;user-select:none;-webkit-user-select:none}
 #jankoBoard.mrow{display:flex;flex-wrap:nowrap;justify-content:center;align-items:flex-end;gap:clamp(4px,1.6vw,14px);margin:14px 0 0}
 #jankoCtl{display:flex;gap:10px;margin:12px 0 0;touch-action:none;user-select:none;-webkit-user-select:none;align-items:center;justify-content:space-between}
@@ -396,10 +398,17 @@ body>.ticker{margin-bottom:64px!important}
 .jab span{position:absolute;right:-4px;top:-4px;width:26px;height:26px;border-radius:50%!important;background:var(--yellow);color:#2a2000;font-family:'Press Start 2P',monospace;font-size:11px;display:flex;align-items:center;justify-content:center;pointer-events:none;border:3px solid var(--dark)}
 #jC{width:clamp(88px,16svh,124px);height:clamp(88px,16svh,124px);margin-bottom:22px;background:#3a2f5c}
 .jab.on{background:var(--lime);transform:translateY(3px);box-shadow:inset 0 -3px 0 rgba(0,0,0,.3)}
+#jC{border-color:#ff9b3d;background:radial-gradient(circle at 50% 35%,#4a3158,#2a1f42)}
+#jT{border-color:#ff4f7a;background:radial-gradient(circle at 50% 35%,#4a2a50,#2a1f42)}
+#jW{border-color:#4fc3ff;background:radial-gradient(circle at 50% 35%,#2a3f66,#1f2a4a)}
+.jab svg{filter:drop-shadow(0 2px 0 rgba(0,0,0,.45))}
+.jab.on{background:var(--lime)!important}
 .jab.used{opacity:.4}
 .jcol{display:flex;flex-direction:column;align-items:center;gap:8px}
 #jW{width:clamp(56px,9svh,76px);height:clamp(56px,9svh,76px)}
 #jW span{width:22px;height:22px;font-size:9px}
+#jS{width:clamp(48px,7.5svh,64px);height:clamp(48px,7.5svh,64px);border-color:#8fd0ff;background:radial-gradient(circle at 50% 35%,#2a3f66,#1f2a4a)}
+#jS span{width:20px;height:20px;font-size:8px}
 .jab .cd{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Press Start 2P',monospace;font-size:16px;color:var(--yellow);text-shadow:2px 2px 0 #0d0a1a;pointer-events:none}
 .jab.cdn svg{opacity:.2}
 .jpad{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:6px;flex:1.4}
@@ -430,6 +439,38 @@ body>.ticker{margin-bottom:64px!important}
 @keyframes crtFl{0%,100%{background:rgba(255,255,255,0)}11%{background:rgba(255,255,255,.035)}12%{background:rgba(255,255,255,0)}47%{background:rgba(255,255,255,.025)}48%{background:rgba(255,255,255,0)}}
 body{text-shadow:-.6px 0 rgba(255,0,77,.28),.6px 0 rgba(79,208,255,.28)}
 @media(prefers-reduced-motion:reduce){#crt,#crt i{animation:none}}
+
+/* ---- STORY MODE ---- */
+textarea{font-family:'Pixelify Sans',monospace;font-size:20px;line-height:1.35;background:var(--dark);color:#d7c9ff;border:0;padding:12px 14px;width:calc(100% - 8px);margin:4px;outline:none;resize:vertical;min-height:190px;display:block;--e:var(--edge);box-shadow:0 -4px 0 0 var(--e),0 4px 0 0 var(--e),-4px 0 0 0 var(--e),4px 0 0 0 var(--e),inset 4px 4px 0 0 rgba(255,255,255,.09),inset -4px -4px 0 0 rgba(0,0,0,.3)}
+textarea:focus{--e:var(--yellow)}
+textarea::placeholder{color:#5b4f7d}
+textarea:read-only{opacity:.6}
+#styBar{height:14px;background:var(--dark);margin:4px 4px 18px;--e:var(--edge);box-shadow:0 -4px 0 0 var(--e),0 4px 0 0 var(--e),-4px 0 0 0 var(--e),4px 0 0 0 var(--e),inset 4px 4px 0 0 rgba(0,0,0,.3)}
+#styFill{height:100%;background:var(--lime);width:100%;transition:width .25s linear}
+#styFill.low{background:var(--red)}
+#styFill,#styFill.low{background-image:linear-gradient(45deg,rgba(255,255,255,.28) 25%,transparent 25% 50%,rgba(255,255,255,.28) 50% 75%,transparent 75%);background-size:20px 20px;animation:stripe .5s linear infinite}
+.sbar{display:flex;gap:4px;margin:2px 4px 8px}
+.sbar i{flex:1;min-width:0;height:12px;background:var(--dark);box-shadow:inset 0 -3px 0 rgba(0,0,0,.35)}
+.sbar i.d{background:var(--lime)}
+.sbar i.k{background:var(--edge)}
+.sbar i.c{background:var(--yellow);animation:blink 1s steps(2) infinite}
+.scnt{font-family:'Press Start 2P',monospace;font-size:9px;color:#9d8fc4;line-height:1.6;margin:0 4px 16px}
+.sprev{background:#2a2145;padding:12px 14px;margin:6px 4px 16px;--e:var(--purple);box-shadow:0 -4px 0 0 var(--e),0 4px 0 0 var(--e),-4px 0 0 0 var(--e),4px 0 0 0 var(--e),inset -4px -4px 0 0 rgba(0,0,0,.28)}
+.sprev.idea{--e:var(--teal)}
+.sprev small{display:block;font-family:'Press Start 2P',monospace;font-size:8px;line-height:1.7;color:var(--yellow);margin-bottom:8px}
+.sprev p{font-size:21px;line-height:1.4;white-space:pre-wrap;word-break:break-word}
+.sctr{font-family:'Press Start 2P',monospace;font-size:9px;color:#9d8fc4;text-align:right;margin:6px 4px 14px}
+.sfld{display:flex;flex-direction:column;gap:12px}
+.sfld input{width:calc(100% - 8px);margin:0 4px}
+.stitle{font-family:'Press Start 2P',monospace;font-size:clamp(14px,4.6vw,22px);line-height:1.6;color:var(--lime);text-shadow:4px 4px 0 #2f5a1b;text-align:center;word-break:break-word;margin:4px 0 16px}
+.sauth{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.sauth span{display:inline-flex;align-items:center;gap:8px;background:#1a1430;padding:4px 10px 4px 6px;font-size:18px;border-left:6px solid var(--c)}
+.spart{border-left:6px solid var(--c);padding:4px 0 4px 14px;margin:16px 4px;animation:msgIn .35s steps(4) both}
+.spart small{display:block;font-family:'Press Start 2P',monospace;font-size:8px;line-height:1.7;color:var(--c);margin-bottom:8px}
+.spart p{font-size:22px;line-height:1.45;white-space:pre-wrap;word-break:break-word}
+.spart p.sk{color:#7d70a3;font-size:18px}
+#styEnd{display:flex;flex-direction:column;gap:14px}
+.snote{font-size:18px;color:#bfb2e0;margin:6px 4px 12px}
 </style>
 </head>
 <body class="intro">
@@ -473,8 +514,11 @@ body{text-shadow:-.6px 0 rgba(255,0,77,.28),.6px 0 rgba(79,208,255,.28)}
       <button class="mode" data-mode="boss">ZOKI BOSS FIGHT <span class="newtag">NEW</span></button>
       <button class="mode" data-mode="meat">TEPANO MESO <span class="newtag">NEW</span></button>
       <button class="mode" data-mode="janko">JANKO HRVAT <span class="newtag">NEW</span></button>
+      <button class="mode" data-mode="story">STORY MODE <span class="newtag">NEW</span></button>
     </div>
     <p id="modeDesc" class="desc"></p>
+    <div id="cfgJanko" class="hide"><p class="lbl">NAČIN IGRE</p><div class="opts4" id="cfgJk"></div><p id="cfgJkHint" class="desc" style="min-height:0;margin:4px 0 12px"></p></div>
+    <div id="cfgStory" class="hide"><p class="lbl">KRUGOVA</p><div class="opts4" id="cfgSR"></div><p class="lbl">VREME PO POTEZU</p><div class="opts4" id="cfgST"></div><p id="cfgSHint" class="desc" style="min-height:0;margin:4px 0 12px"></p></div>
     <div id="cfgBox">
       <p class="lbl">RUNDE</p><div class="opts4" id="cfgRounds"></div>
       <p id="cfgHint" class="desc" style="min-height:0;margin:4px 0 12px"></p>
@@ -575,12 +619,30 @@ body{text-shadow:-.6px 0 rgba(255,0,77,.28),.6px 0 rgba(79,208,255,.28)}
   <div id="jankoCtl">
     <div id="jStick"><div id="jKnob"></div></div>
     <div class="jabs">
-      <div class="jcol"><button class="jab" id="jW" aria-label="C zvizduk"><svg viewBox="0 0 12 12" width="34" height="34" shape-rendering="crispEdges"><path fill="#0d0a1a" d="M0 4h3v1H0zM0 7h3v1H0zM2 3h8v1H2zM2 8h8v1H2zM10 4h1v4h-1z"/><path fill="#c9ccd8" d="M3 4h7v4H3z"/><path fill="#fff" d="M3 4h7v1H3z"/><path fill="#8a8ea8" d="M3 7h7v1H3z"/><path fill="#0d0a1a" d="M5 5h2v2H5z"/><path fill="#ffe75a" d="M8 1h2v2H8z"/></svg><span>C</span><b class="cd"></b></button>
-      <button class="jab" id="jT" aria-label="B kapan"><svg viewBox="0 0 12 12" width="34" height="34" shape-rendering="crispEdges"><path fill="#2a2a3a" d="M1 8h10v2H1z"/><path fill="#c9ccd8" d="M1 4h1v4H1zM3 3h1v5H3zM5 4h1v4H5zM7 3h1v5H7zM9 4h1v4H9z"/><path fill="#ff004d" d="M5 8h2v1H5z"/></svg><span>B</span></button></div>
-      <button class="jab" id="jC" aria-label="A seci"><svg viewBox="0 0 12 12" width="34" height="34" shape-rendering="crispEdges"><path fill="#8a5224" d="M5 3h2v8H5z"/><path fill="#c9ccd8" d="M2 1h4v1h2v4H6V5H2z"/><path fill="#fff" d="M2 1h1v4H2z"/></svg><span>A</span></button>
+      <div class="jcol"><button class="jab" id="jW" aria-label="C zvizduk"><svg viewBox="0 0 16 16" width="34" height="34" shape-rendering="crispEdges"><path fill="#0d0a1a" d="M6 2h8v1H6z"/><path fill="#0d0a1a" d="M0 3h6v1H0z"/><path fill="#ffffff" d="M6 3h6v1H6z"/><path fill="#c9ccd8" d="M12 3h1v1H12z"/><path fill="#0d0a1a" d="M13 3h2v1H13z"/><path fill="#0d0a1a" d="M0 4h1v1H0z"/><path fill="#c9ccd8" d="M1 4h4v1H1z"/><path fill="#ffffff" d="M5 4h1v1H5z"/><path fill="#c9ccd8" d="M6 4h7v1H6z"/><path fill="#7f84a3" d="M13 4h1v1H13z"/><path fill="#0d0a1a" d="M14 4h1v1H14z"/><path fill="#0d0a1a" d="M0 5h1v1H0z"/><path fill="#c9ccd8" d="M1 5h3v1H1z"/><path fill="#0d0a1a" d="M4 5h4v1H4z"/><path fill="#c9ccd8" d="M8 5h5v1H8z"/><path fill="#7f84a3" d="M13 5h1v1H13z"/><path fill="#0d0a1a" d="M14 5h1v1H14z"/><path fill="#0d0a1a" d="M0 6h1v1H0z"/><path fill="#ffffff" d="M1 6h2v1H1z"/><path fill="#c9ccd8" d="M3 6h1v1H3z"/><path fill="#0d0a1a" d="M4 6h1v1H4z"/><path fill="#ff004d" d="M5 6h2v1H5z"/><path fill="#0d0a1a" d="M7 6h1v1H7z"/><path fill="#c9ccd8" d="M8 6h5v1H8z"/><path fill="#7f84a3" d="M13 6h1v1H13z"/><path fill="#0d0a1a" d="M14 6h1v1H14z"/><path fill="#0d0a1a" d="M0 7h9v1H0z"/><path fill="#7f84a3" d="M9 7h5v1H9z"/><path fill="#0d0a1a" d="M14 7h1v1H14z"/><path fill="#0d0a1a" d="M8 8h6v1H8z"/><path fill="#0d0a1a" d="M11 9h4v1H11z"/><path fill="#0d0a1a" d="M10 10h1v1H10z"/><path fill="#ffe75a" d="M11 10h4v1H11z"/><path fill="#0d0a1a" d="M15 10h1v1H15z"/><path fill="#0d0a1a" d="M10 11h1v1H10z"/><path fill="#ffe75a" d="M11 11h1v1H11z"/><path fill="#0d0a1a" d="M12 11h2v1H12z"/><path fill="#ffe75a" d="M14 11h1v1H14z"/><path fill="#0d0a1a" d="M15 11h1v1H15z"/><path fill="#0d0a1a" d="M10 12h1v1H10z"/><path fill="#ffe75a" d="M11 12h4v1H11z"/><path fill="#0d0a1a" d="M15 12h1v1H15z"/><path fill="#0d0a1a" d="M11 13h4v1H11z"/></svg><span>C</span><b class="cd"></b></button>
+      <button class="jab" id="jS" aria-label="X šunjanje"><svg viewBox="0 0 16 16" width="34" height="34" shape-rendering="crispEdges"><path fill="#0d0a1a" d="M2 1h5v1h1v6H7v1H2V8H1V2h1z"/><path fill="#8fd0ff" d="M2 2h5v6H2z"/><path fill="#0d0a1a" d="M3 10h3v1h1v2H6v1H3v-1H2v-2h1z"/><path fill="#8fd0ff" d="M3 11h3v2H3z"/><path fill="#0d0a1a" d="M9 4h5v1h1v6h-1v1H9v-1H8V5h1z"/><path fill="#8fd0ff" d="M9 5h5v6H9z"/><path fill="#0d0a1a" d="M10 13h3v1h1v1h-1v1h-3v-1H9v-1h1z"/><path fill="#8fd0ff" d="M10 14h3v1h-3z"/></svg><span>X</span></button><button class="jab" id="jT" aria-label="B kapan"><svg viewBox="0 0 16 16" width="34" height="34" shape-rendering="crispEdges"><path fill="#0d0a1a" d="M2 1h1v1H2z"/><path fill="#0d0a1a" d="M6 1h1v1H6z"/><path fill="#0d0a1a" d="M10 1h1v1H10z"/><path fill="#0d0a1a" d="M14 1h1v1H14z"/><path fill="#0d0a1a" d="M1 2h1v1H1z"/><path fill="#c9ccd8" d="M2 2h1v1H2z"/><path fill="#0d0a1a" d="M3 2h1v1H3z"/><path fill="#0d0a1a" d="M5 2h1v1H5z"/><path fill="#c9ccd8" d="M6 2h1v1H6z"/><path fill="#0d0a1a" d="M7 2h1v1H7z"/><path fill="#0d0a1a" d="M9 2h1v1H9z"/><path fill="#c9ccd8" d="M10 2h1v1H10z"/><path fill="#0d0a1a" d="M11 2h1v1H11z"/><path fill="#0d0a1a" d="M13 2h1v1H13z"/><path fill="#c9ccd8" d="M14 2h1v1H14z"/><path fill="#0d0a1a" d="M15 2h1v1H15z"/><path fill="#0d0a1a" d="M1 3h1v1H1z"/><path fill="#c9ccd8" d="M2 3h1v1H2z"/><path fill="#0d0a1a" d="M3 3h1v1H3z"/><path fill="#0d0a1a" d="M5 3h1v1H5z"/><path fill="#c9ccd8" d="M6 3h1v1H6z"/><path fill="#0d0a1a" d="M7 3h1v1H7z"/><path fill="#0d0a1a" d="M9 3h1v1H9z"/><path fill="#c9ccd8" d="M10 3h1v1H10z"/><path fill="#0d0a1a" d="M11 3h1v1H11z"/><path fill="#0d0a1a" d="M13 3h1v1H13z"/><path fill="#c9ccd8" d="M14 3h1v1H14z"/><path fill="#0d0a1a" d="M15 3h1v1H15z"/><path fill="#0d0a1a" d="M0 4h2v1H0z"/><path fill="#c9ccd8" d="M2 4h1v1H2z"/><path fill="#0d0a1a" d="M3 4h3v1H3z"/><path fill="#c9ccd8" d="M6 4h1v1H6z"/><path fill="#0d0a1a" d="M7 4h3v1H7z"/><path fill="#c9ccd8" d="M10 4h1v1H10z"/><path fill="#0d0a1a" d="M11 4h3v1H11z"/><path fill="#c9ccd8" d="M14 4h1v1H14z"/><path fill="#0d0a1a" d="M15 4h1v1H15z"/><path fill="#0d0a1a" d="M0 5h1v1H0z"/><path fill="#ffffff" d="M1 5h2v1H1z"/><path fill="#c9ccd8" d="M3 5h11v1H3z"/><path fill="#7f84a3" d="M14 5h1v1H14z"/><path fill="#0d0a1a" d="M15 5h1v1H15z"/><path fill="#0d0a1a" d="M0 6h1v1H0z"/><path fill="#ffffff" d="M1 6h1v1H1z"/><path fill="#c9ccd8" d="M2 6h3v1H2z"/><path fill="#0d0a1a" d="M5 6h6v1H5z"/><path fill="#c9ccd8" d="M11 6h3v1H11z"/><path fill="#7f84a3" d="M14 6h1v1H14z"/><path fill="#0d0a1a" d="M15 6h1v1H15z"/><path fill="#0d0a1a" d="M0 7h1v1H0z"/><path fill="#c9ccd8" d="M1 7h4v1H1z"/><path fill="#0d0a1a" d="M5 7h1v1H5z"/><path fill="#ff004d" d="M6 7h4v1H6z"/><path fill="#0d0a1a" d="M10 7h1v1H10z"/><path fill="#c9ccd8" d="M11 7h2v1H11z"/><path fill="#7f84a3" d="M13 7h2v1H13z"/><path fill="#0d0a1a" d="M15 7h1v1H15z"/><path fill="#0d0a1a" d="M0 8h1v1H0z"/><path fill="#c9ccd8" d="M1 8h4v1H1z"/><path fill="#0d0a1a" d="M5 8h1v1H5z"/><path fill="#ff004d" d="M6 8h4v1H6z"/><path fill="#0d0a1a" d="M10 8h1v1H10z"/><path fill="#c9ccd8" d="M11 8h2v1H11z"/><path fill="#7f84a3" d="M13 8h2v1H13z"/><path fill="#0d0a1a" d="M15 8h1v1H15z"/><path fill="#0d0a1a" d="M0 9h1v1H0z"/><path fill="#7f84a3" d="M1 9h1v1H1z"/><path fill="#c9ccd8" d="M2 9h3v1H2z"/><path fill="#0d0a1a" d="M5 9h6v1H5z"/><path fill="#c9ccd8" d="M11 9h1v1H11z"/><path fill="#7f84a3" d="M12 9h3v1H12z"/><path fill="#0d0a1a" d="M15 9h1v1H15z"/><path fill="#0d0a1a" d="M0 10h1v1H0z"/><path fill="#7f84a3" d="M1 10h14v1H1z"/><path fill="#0d0a1a" d="M15 10h1v1H15z"/><path fill="#0d0a1a" d="M1 11h14v1H1z"/></svg><span>B</span></button></div>
+      <button class="jab" id="jC" aria-label="A seci"><svg viewBox="0 0 16 16" width="34" height="34" shape-rendering="crispEdges"><path fill="#0d0a1a" d="M2 1h4v1H2z"/><path fill="#0d0a1a" d="M1 2h1v1H1z"/><path fill="#ffffff" d="M2 2h2v1H2z"/><path fill="#c9ccd8" d="M4 2h2v1H4z"/><path fill="#0d0a1a" d="M6 2h2v1H6z"/><path fill="#0d0a1a" d="M1 3h1v1H1z"/><path fill="#ffffff" d="M2 3h1v1H2z"/><path fill="#c9ccd8" d="M3 3h5v1H3z"/><path fill="#0d0a1a" d="M8 3h1v1H8z"/><path fill="#0d0a1a" d="M0 4h1v1H0z"/><path fill="#ffffff" d="M1 4h1v1H1z"/><path fill="#c9ccd8" d="M2 4h5v1H2z"/><path fill="#7f84a3" d="M7 4h1v1H7z"/><path fill="#0d0a1a" d="M8 4h2v1H8z"/><path fill="#0d0a1a" d="M0 5h1v1H0z"/><path fill="#c9ccd8" d="M1 5h6v1H1z"/><path fill="#7f84a3" d="M7 5h1v1H7z"/><path fill="#0d0a1a" d="M8 5h1v1H8z"/><path fill="#d9964f" d="M9 5h1v1H9z"/><path fill="#0d0a1a" d="M10 5h1v1H10z"/><path fill="#0d0a1a" d="M0 6h1v1H0z"/><path fill="#c9ccd8" d="M1 6h5v1H1z"/><path fill="#7f84a3" d="M6 6h1v1H6z"/><path fill="#0d0a1a" d="M7 6h1v1H7z"/><path fill="#d9964f" d="M8 6h1v1H8z"/><path fill="#8a5224" d="M9 6h1v1H9z"/><path fill="#0d0a1a" d="M10 6h1v1H10z"/><path fill="#0d0a1a" d="M1 7h1v1H1z"/><path fill="#c9ccd8" d="M2 7h3v1H2z"/><path fill="#7f84a3" d="M5 7h1v1H5z"/><path fill="#0d0a1a" d="M6 7h2v1H6z"/><path fill="#d9964f" d="M8 7h1v1H8z"/><path fill="#8a5224" d="M9 7h1v1H9z"/><path fill="#0d0a1a" d="M10 7h1v1H10z"/><path fill="#0d0a1a" d="M2 8h4v1H2z"/><path fill="#0d0a1a" d="M7 8h1v1H7z"/><path fill="#d9964f" d="M8 8h1v1H8z"/><path fill="#8a5224" d="M9 8h1v1H9z"/><path fill="#0d0a1a" d="M10 8h1v1H10z"/><path fill="#0d0a1a" d="M8 9h1v1H8z"/><path fill="#d9964f" d="M9 9h1v1H9z"/><path fill="#8a5224" d="M10 9h1v1H10z"/><path fill="#0d0a1a" d="M11 9h1v1H11z"/><path fill="#0d0a1a" d="M9 10h1v1H9z"/><path fill="#d9964f" d="M10 10h1v1H10z"/><path fill="#8a5224" d="M11 10h1v1H11z"/><path fill="#0d0a1a" d="M12 10h1v1H12z"/><path fill="#0d0a1a" d="M10 11h1v1H10z"/><path fill="#d9964f" d="M11 11h1v1H11z"/><path fill="#8a5224" d="M12 11h1v1H12z"/><path fill="#0d0a1a" d="M13 11h1v1H13z"/><path fill="#0d0a1a" d="M11 12h1v1H11z"/><path fill="#d9964f" d="M12 12h1v1H12z"/><path fill="#8a5224" d="M13 12h1v1H13z"/><path fill="#0d0a1a" d="M14 12h1v1H14z"/><path fill="#0d0a1a" d="M12 13h1v1H12z"/><path fill="#8a5224" d="M13 13h1v1H13z"/><path fill="#0d0a1a" d="M14 13h1v1H14z"/><path fill="#0d0a1a" d="M13 14h2v1H13z"/></svg><span>A</span></button>
     </div>
   </div>
   <div id="jankoHost" style="display:flex;flex-direction:column;gap:10px;margin-top:12px"></div>
+</main>
+
+<main id="storyg" class="screen hide">
+  <div class="topbar"><span id="styTag" class="tag">STORY MODE</span><span id="styTag2" class="tag hot"></span></div>
+  <div id="styPlay">
+    <div id="styBar" class="hide"><div id="styFill"></div></div>
+    <section class="card">
+      <p id="styLbl" class="lbl"></p>
+      <div id="styProg" class="sbar"></div>
+      <p id="styCnt" class="scnt"></p>
+      <div id="styMain"></div>
+    </section>
+    <section class="card">
+      <p class="lbl">REDOSLED</p>
+      <div id="styOrder" class="plist"></div>
+    </section>
+  </div>
+  <div id="styEnd" class="hide"></div>
 </main>
 
 <div id="crt" aria-hidden="true"><i></i></div>
@@ -599,7 +661,9 @@ const LS={g(k){try{return localStorage.getItem(k)}catch(e){return null}},s(k,v){
 let muted=LS.g('jk_mute')==='1', AC=null;
 function beep(f,d=.1,ty='square',v=.06,t0=0){ if(muted) return; try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); const o=AC.createOscillator(),g=AC.createGain(),tt=AC.currentTime+t0; o.type=ty; o.frequency.setValueAtTime(f,tt); g.gain.setValueAtTime(v,tt); g.gain.exponentialRampToValueAtTime(.001,tt+d); o.connect(g); g.connect(AC.destination); o.start(tt); o.stop(tt+d); }catch(e){} }
 const SFX={tick:()=>beep(880,.06),ok:()=>{beep(523,.08);beep(784,.12,'square',.06,.08)},hit:()=>{beep(659,.08);beep(988,.14,'square',.06,.08)},rare:()=>[523,659,784,1047].forEach((f,i)=>beep(f,.12,'square',.07,i*.08)),boom:()=>{beep(120,.4,'sawtooth',.1);beep(80,.5,'sawtooth',.1,.05)},win:()=>[523,659,784,659,784,1047].forEach((f,i)=>beep(f,.14,'square',.07,i*.12)),bad:()=>beep(160,.2,'sawtooth'),pop:()=>beep(1200,.05,'triangle')};
-function sfx(n){ SFX[n]&&SFX[n](); }
+const VIB={boom:[180,60,120],bad:[70],rare:[40,50,40],win:[60,40,60,40,120]};
+function vib(p){ if(muted) return; try{ if(navigator.vibrate) navigator.vibrate(p); }catch(e){} }
+function sfx(n){ SFX[n]&&SFX[n](); if(VIB[n]) vib(VIB[n]); }
 { const mb=document.createElement('button'); mb.className='tb'; mb.style.cssText='position:fixed;top:8px;right:8px;z-index:80';
   const SPK=[[4,0,1,1],[3,1,2,1],[0,2,5,4],[3,6,2,1],[4,7,1,1]];
   const WAV=[[6,3,1,2],[8,2,1,4],[10,1,1,6]];
@@ -932,7 +996,7 @@ const peerOpts=()=>({config:{iceServers,sdpSemantics:'unified-plan'}});
 let isHost=false, myId='', peer=null, hostConn=null, roomCode='';
 const conns=new Map();
 let cfg={rounds:5,drawT:60,textT:40};
-const CFGDEF={classic:{rounds:5,drawT:60,textT:40},body:{rounds:1,drawT:45,textT:40}};
+const CFGDEF={classic:{rounds:5,drawT:60,textT:40},body:{rounds:1,drawT:45,textT:40},story:{rounds:5,drawT:60,textT:40,sR:1,sT:120}};
 let players=[], mode='classic', phase='lobby';
 let myTask=null, tickerId=null, game=null;
 
@@ -961,14 +1025,14 @@ function countdown(done,face){
 }
 function showScreen(name){
   if(name==='home'||name==='lobby') cdStop();
-  ['home','lobby','game','nullg','bossg','meatg','jankog'].forEach(n=>$(n).classList.toggle('hide',n!==name));
-  bgPause=false; document.documentElement.classList.remove('calm'); document.documentElement.classList.toggle('bossmode',name==='bossg'||name==='meatg'||name==='jankog'); document.documentElement.classList.toggle('meatmode',name==='meatg'||name==='jankog'); if(name!=='meatg') meatStop(); if(name!=='jankog') jankoStop();
+  ['home','lobby','game','nullg','bossg','meatg','jankog','storyg'].forEach(n=>$(n).classList.toggle('hide',n!==name));
+  bgPause=false; document.documentElement.classList.remove('calm'); document.documentElement.classList.toggle('bossmode',name==='bossg'||name==='meatg'||name==='jankog'); document.documentElement.classList.toggle('meatmode',name==='meatg'||name==='jankog'); if(name!=='meatg') meatStop(); if(name!=='jankog') jankoStop(); if(name!=='storyg') storyStop();
   if(name!=='nullg') closePodium();
   if(name!=='game') $('revealCard').innerHTML='';
   if(name==='lobby'||name==='home') revData=null;
   if(name==='home') $('slotHome').appendChild($('look'));
   else if(name==='lobby') $('slotLobby').appendChild($('look'));
-  $('look').classList.toggle('hide',name==='game'||name==='nullg'||name==='bossg'||name==='meatg'||name==='jankog');
+  $('look').classList.toggle('hide',name==='game'||name==='nullg'||name==='bossg'||name==='meatg'||name==='jankog'||name==='storyg');
 }
 function err(msg){ $('err').textContent=msg; }
 function lmsg(msg){ $('lmsg').textContent=msg; }
@@ -996,8 +1060,10 @@ function renderLobby(){
     ? 'Napišeš rečenicu, drugi je nacrtaju, pa je neko opiše. Na kraju vidiš kako se priča izokrenula.'
     : mode==='body'
     ? 'Svako crta po jedan deo: glavu, pa telo, pa noge. Na kraju se sastave čudna bića.'
+    : mode==='story'
+    ? 'Zajedno pišemo jednu veliku priču. Igrači se smenjuju po redosledu: svako vidi samo prethodni deo i nastavlja ga svojim tekstom, a može da uvede nove likove i preokrete. Poslednji daje naslov, pa se cela priča otkriva.'
     : mode==='janko'
-    ? 'Svi smo u šumi i svako mora da poseče drvo, a da Janko ne čuje. Čim počneš da cepaš, Janko čuje i ide ka tebi, a kad te vidi juri te i priča. Malo si brži od njega, a on se povremeno odmara. Možeš da se sakriješ u grmlje. Svako ima jedan kapan po meču (taster F ili dugme KAPAN): postaviš ga, a Janko kad nagazi ostaje zaglavljen 5 sekundi taman da pobegneš. Možeš i da zazviždiš (taster V ili dugme C) pa Janko dođe do tog mesta, ali tek na svakih 30 sekundi. Prvi koji obori drvo pobeđuje, ko ga Janko uhvati ispada. Posle meča odmah kreće novi.'
+    ? 'Svi smo u šumi i svako mora da poseče badnjak, a da Janko ne čuje. Čim počneš da cepaš, Janko čuje i ide ka tebi, a kad te vidi juri te i priča. Malo si brži od njega, a on se povremeno odmara. Možeš da se sakriješ u grmlje. Svako ima jedan kapan po meču (taster F ili dugme KAPAN): postaviš ga, a Janko kad nagazi ostaje zaglavljen 5 sekundi taman da pobegneš. Možeš i da zazviždiš (taster V ili dugme C) pa Janko dođe do tog mesta, ali tek na svakih 30 sekundi. Pošto je mrak, možeš da se šunjaš (taster X ili Shift ili dugme): sporije hodaš, Janko te vidi tek izbliza, nema tragova i lampa ti je slabija. Prvi koji obori drvo pobeđuje, ko ga Janko uhvati ispada. Posle meča odmah kreće novi.'
     : mode==='meat'
     ? 'Svi smo zajedno u jednoj areni. Sa neba padaju veća i manja tepana mesa i virsle, a ti ih izbegavaš strelicama. Imaš 3 srca. Ponekad padne srce (vraća život) i pištolj (par sekundi pucaš u nebo i uništavaš sve što pada). Ko poslednji ostane živ, pobeđuje. Posle meča odmah kreće novi, a ko uđe usred igre čeka sledeći.'
     : mode==='boss'
@@ -1009,8 +1075,14 @@ function renderLobby(){
   renderCfg();
 }
 function renderCfg(){
-  $('cfgBox').classList.toggle('hide',mode==='null'||mode==='boss'||mode==='meat'||mode==='janko');
-  if(mode==='null'||mode==='boss'||mode==='meat'||mode==='janko') return;
+  { const bx=$('cfgStory'); bx.classList.toggle('hide',mode!=='story'); if(mode==='story'){
+    [['cfgSR','sR',[1,2,3],v=>String(v)],['cfgST','sT',[0,60,120,180,300],v=>v?v+'s':'BEZ']].forEach(([id,key,vals,f])=>{ const el=$(id); el.innerHTML=''; vals.forEach(v=>{ const b=document.createElement('button'); b.className='mode'+(((cfg[key]|0)===v)?' on':'')+(isHost?'':' locked'); b.textContent=f(v); b.onclick=()=>{ if(!isHost||phase!=='lobby') return; cfg[key]=v; broadcastState(); }; el.appendChild(b); }); });
+    $('cfgSHint').textContent='Krug = svi igrači napišu po jedan deo. Više krugova = duža priča. Ko ne stigne u zadato vreme ili izgubi vezu, preskače se.'; } }
+  { const bx=$('cfgJanko'); bx.classList.toggle('hide',mode!=='janko'); if(mode==='janko'){ const el=$('cfgJk'); el.innerHTML='';
+    [[0,'PRVI BADNJAK'],[120,'2 MIN'],[240,'4 MIN'],[300,'5 MIN'],[-1,'DO JEDNOG']].forEach(([v,l])=>{ const b=document.createElement('button'); b.className='mode'+((cfg.jk|0)===v?' on':'')+(isHost?'':' locked'); b.textContent=l; b.onclick=()=>{ if(!isHost||phase!=='lobby') return; cfg.jk=v; broadcastState(); }; el.appendChild(b); });
+    const k=cfg.jk|0; $('cfgJkHint').textContent=k===0?'Ko prvi poseče badnjak, pobeđuje. Posle meča odmah kreće novi.':k>0?'Svaki posečen badnjak je 1 bod. Ko ima najviše bodova kad vreme istekne, pobeđuje. Uhvaćeni se vraćaju posle 5s.':'Igra traje dok ne ostane samo jedan živ (uhvaćeni ispadaju). Svaki posečen badnjak je 1 bod, najviše bodova pobeđuje.'; } }
+  $('cfgBox').classList.toggle('hide',mode==='null'||mode==='boss'||mode==='meat'||mode==='janko'||mode==='story');
+  if(mode==='null'||mode==='boss'||mode==='meat'||mode==='janko'||mode==='story') return;
   $('cfgHint').textContent=mode==='body'?'Runda = pun krug glava + telo + noge. Više rundi = više bića.':'Runda = jedan korak: piši, crtaj, opiši... Više rundi = duži lanac.';
   const rows=[['cfgRounds','rounds',mode==='body'?[1,2,3]:[3,5,7,9],v=>String(v)],['cfgDraw','drawT',[30,45,60,90,120],v=>v+'s'],['cfgText','textT',[20,40,60],v=>v+'s']];
   rows.forEach(([id,key,vals,f])=>{ const el=$(id); el.innerHTML=''; vals.forEach(v=>{ const b=document.createElement('button'); b.className='mode'+(cfg[key]===v?' on':'')+(isHost?'':' locked'); b.textContent=f(v); b.onclick=()=>{ if(!isHost||phase!=='lobby') return; cfg[key]=v; broadcastState(); }; el.appendChild(b); }); });
@@ -1045,6 +1117,10 @@ function createRoom(){
       if(phase==='lobby'){ players=players.filter(p=>p.id!==conn.peer); broadcastState(); }
       else if(mode==='meat'&&MEAT){ const id=conn.peer; setTimeout(()=>{ if(MEAT&&!conns.has(id)) meatDrop(id); },10000); }
       else if(mode==='janko'&&JK){ const id=conn.peer; setTimeout(()=>{ if(JK&&!conns.has(id)) jankoDrop(id); },10000); }
+      else if(mode==='story'&&styGame&&styGame.phase==='play'){
+        if(storyCur(styGame)===conn.peer) showToast('Igrač je izgubio vezu, čekamo...');
+        storyBroadcast(); storyWatch();
+      }
       else if(mode==='boss'&&TURN&&TURN.who===conn.peer){
         const n=TURN.n;
         showToast('Igrač je izgubio vezu, čekamo 30s...');
@@ -1064,7 +1140,7 @@ function onHostMsg(m,from){
     const oldId=tok?tokMap.get(tok):null;
     if(oldId&&oldId!==from&&players.some(p=>p.id===oldId)){ // vraća se igrač koji je već bio u sobi
       const oc=conns.get(oldId); conns.delete(oldId); if(oc){ try{oc.close();}catch(e){} }
-      replaceId(players,oldId,from); if(mode==='boss'){ replaceId(bossScores,oldId,from); replaceId(bossHeartsMap,oldId,from); if(TURN&&TURN.who===oldId) TURN.who=from; } if(game) replaceId(game,oldId,from); if(nGame) replaceId(nGame,oldId,from); if(MEAT) replaceId(MEAT,oldId,from); if(JK) replaceId(JK,oldId,from);
+      replaceId(players,oldId,from); if(mode==='boss'){ replaceId(bossScores,oldId,from); replaceId(bossHeartsMap,oldId,from); if(TURN&&TURN.who===oldId) TURN.who=from; } if(game) replaceId(game,oldId,from); if(nGame) replaceId(nGame,oldId,from); if(MEAT) replaceId(MEAT,oldId,from); if(JK) replaceId(JK,oldId,from); if(styGame) replaceId(styGame,oldId,from);
       tokMap.set(tok,from);
       if(phase==='lobby') broadcastState(); else resyncPlayer(from);
       return;
@@ -1093,6 +1169,8 @@ function onHostMsg(m,from){
     if(mode==='boss'&&TURN&&from===TURN.who&&m.n===TURN.n) hostNextTurn();
   } else if(m.t==='bwoke'){
     conns.forEach(c=>{ if(c.open) c.send({t:'bwoke',id:from}); }); showToast('Zoki se probudio!');
+  } else if(m.t==='ssub'){
+    storyOnSub(from,m);
   } else if(m.t==='jp'){
     jkHostPos(from,m);
   } else if(m.t==='mp'){
@@ -1111,6 +1189,7 @@ function replaceId(o,a,b,seen=new Set()){
   return o;
 }
 function resyncPlayer(pid){
+  if(mode==='story'&&styGame){ storyBroadcast(); storyWatch(); return; }
   if(mode==='janko'&&JK){ sendTo(pid,{t:'state',code:roomCode,players,mode,cfg}); sendTo(pid,jkRosterMsg('jstart')); return; }
   if(mode==='meat'&&MEAT){ sendTo(pid,{t:'state',code:roomCode,players,mode,cfg}); sendTo(pid,meatRosterMsg('mstart')); return; }
   if(mode==='boss'){ sendTo(pid,{t:'bstart'}); if(TURN) sendTo(pid,hostTurnMsg()); return; }
@@ -1138,6 +1217,7 @@ function startGame(){
   if(mode==='null'){ nStartGame(); return; }
   if(mode==='meat'){ meatHostBegin(); return; }
   if(mode==='janko'){ jankoHostBegin(); return; }
+  if(mode==='story'){ storyStart(); return; }
   if(mode==='boss'){ phase='play'; conns.forEach(c=>{ if(c.open) c.send({t:'bstart'}); }); handleGuest({t:'bstart'}); return; }
   const need=mode==='body'?3:2;
   if(players.length<need){ lmsg('potrebno je najmanje '+need+' igrača'); return; }
@@ -1197,7 +1277,7 @@ function reveal(){
 function restartGame(){
   if(!isHost) return;
   if(game&&game.revTimers) game.revTimers.forEach(clearTimeout);
-  phase='lobby'; game=null;
+  phase='lobby'; game=null; clearTimeout(styTimer); styGame=null;
   nGame=null; nState=null; nKey=''; nSeen=null; nTierBtns={};
   broadcastState();
   showScreen('lobby');
@@ -1227,7 +1307,7 @@ function startTicker(){
   const t=myTask, total=t.dur*1000;
   const tick=()=>{
     const ms=Math.max(0,t.deadline-Date.now()), left=Math.ceil(ms/1000);
-    $('timerTag').textContent=left+'s'; if(left<=5&&left>0&&left!==t._l){ t._l=left; sfx('tick'); }
+    $('timerTag').textContent=left+'s'; if(left<=5&&left>0&&left!==t._l){ t._l=left; sfx('tick'); vib(left<=2?60:25); }
     $('timerFill').style.width=(ms/total*100)+'%';
     $('timerFill').classList.toggle('low',left<=10);
     if(ms<=0){ clearInterval(tickerId); if(!t.submitted){ if(t.kind==='text') submitText(); else submitDraw(); } }
@@ -1319,6 +1399,8 @@ function handleGuest(m){
   else if(m.t==='quick') showQuick(m.k,m.name);
   else if(m.t==='like') applyLike(m.ci,m.k);
   else if(m.t==='nstate') handleNullState(m.s);
+  else if(m.t==='sstate') storyApply(m.s);
+  else if(m.t==='serr') storyErr(m.msg);
   else if(m.t==='mstart'){ players=m.players; meatEnter(m.rs,m.cs); }
   else if(m.t==='mroster'){ players=m.players; meatSetRoster(m.rs,m.cs); }
   else if(m.t==='ms') meatApply(m,50);
@@ -2088,7 +2170,7 @@ function joinRoom(){
     hostConn.on('data',handleGuest);
     hostConn.on('close',()=>{
       if(peer!==me) return;
-      if($('lobby').classList.contains('hide')&&$('game').classList.contains('hide')&&$('nullg').classList.contains('hide')&&$('bossg').classList.contains('hide')&&$('meatg').classList.contains('hide')&&$('jankog').classList.contains('hide')) return;
+      if($('lobby').classList.contains('hide')&&$('game').classList.contains('hide')&&$('nullg').classList.contains('hide')&&$('bossg').classList.contains('hide')&&$('meatg').classList.contains('hide')&&$('jankog').classList.contains('hide')&&$('storyg').classList.contains('hide')) return;
       err('veza sa hostom je prekinuta, upiši kod da se vratiš'); showScreen('home');
     });
   });
@@ -2096,6 +2178,322 @@ function joinRoom(){
     if(peer!==me) return;
     err(e.type==='peer-unavailable'?'soba sa tim kodom ne postoji':'greška: '+e.type);
   });
+}
+
+
+// ---------- STORY MODE ----------
+const STY_PROMPTS=[
+  'Zoki se probudio i shvatio da svi u selu govore samo u rimi.',
+  'Janko je u šumi našao kutiju na kojoj je pisalo: NE OTVARAJ.',
+  'Lela je otvorila frižider, a iz njega je neko viknuo njeno ime.',
+  'Jednog utorka, tačno u ponoć, svi telefoni u gradu zazvonili su u isto vreme.',
+  'Tepano meso je prvi put počelo da pada sa neba, a niko nije imao kišobran.',
+  'U biblioteci je neko ostavio knjigu koja se svake noći sama piše.',
+  'Kajtaz je tvrdio da zna gde je zakopano blago, ali mapu je pojeo pas.',
+  'Na poslednjoj stanici autobusa stajao je čovek koji je znao tvoje ime.',
+  'Svi su mislili da je kuća prazna, dok se u podrumu nije upalilo svetlo.',
+  'Kad je Marija iz Nemačke stigla u selo, prvo što je rekla bilo je...'
+];
+const STY_COL=['#c3f45f','#ff77a8','#ffe75a','#4fa39a','#29adff','#c6a6ff','#ffa300','#00e436','#ff004d','#ffccaa'];
+const STY_MAX=600, STY_TITLE=40, STY_GRACE=8000, STY_OFFLINE=15000;
+let styGame=null, styTimer=0;                                          // samo host: zajedničko stanje sobe
+let styView=null, styKey='', styTick=0, styDeadline=0, styBusy=false;   // svaki igrač: ono što vidi na ekranu
+
+// ----- host (story) -----
+function storyOnline(id){ if(id===myId) return true; const c=conns.get(id); return !!(c&&c.open); }
+function storyCur(G){ return G.order[G.turn%G.order.length]; }
+function storyStart(){
+  if(players.length<2){ lmsg('potrebna su najmanje 2 igrača'); return; }
+  phase='play';
+  const N=players.length, R=[1,2,3].includes(cfg.sR|0)?(cfg.sR|0):1;
+  const L=[0,60,120,180,300].includes(cfg.sT|0)?(cfg.sT|0):120;
+  styGame={gid:Date.now().toString(36)+Math.floor(Math.random()*1296).toString(36),phase:'play',order:players.map(p=>p.id),rounds:R,total:N*R,turn:0,parts:[],title:'',
+    prompt:STY_PROMPTS[Math.floor(Math.random()*STY_PROMPTS.length)],limit:L,deadline:0};
+  storyBeginTurn();
+}
+function storyBeginTurn(){
+  const G=styGame; if(!G||G.phase!=='play') return;
+  G.deadline=G.limit?Date.now()+G.limit*1000:0;
+  storyBroadcast();
+  storyWatch();
+}
+// čuvar poteza: ako igrač nema vezu ili ne stigne, potez se preskače pa priča ide dalje
+function storyWatch(){
+  const G=styGame; if(!G||G.phase!=='play') return;
+  clearTimeout(styTimer);
+  const turn=G.turn;
+  const fire=()=>{
+    if(styGame!==G||G.phase!=='play'||G.turn!==turn) return;
+    if(storyOnline(storyCur(G))&&(!G.limit||Date.now()<G.deadline+STY_GRACE-200)){ storyWatch(); return; }
+    storySkip(turn);
+  };
+  if(!storyOnline(storyCur(G))) styTimer=setTimeout(fire,STY_OFFLINE);
+  else if(G.limit) styTimer=setTimeout(fire,Math.max(0,G.deadline-Date.now())+STY_GRACE);
+}
+function storySkip(turn){
+  const G=styGame; if(!G||G.phase!=='play'||G.turn!==turn) return;
+  storyCommit('',true,'');
+}
+function storyCommit(text,skipped,title){
+  const G=styGame; if(!G||G.phase!=='play') return;
+  clearTimeout(styTimer);
+  G.parts.push({by:storyCur(G),text:skipped?'':text,skipped:!!skipped});
+  if(G.turn>=G.total-1){ G.title=String(title||'').trim().slice(0,STY_TITLE); storyFinish(); }
+  else { G.turn++; storyBeginTurn(); }
+}
+function storyOnSub(from,m){
+  const G=styGame; if(!G||G.phase!=='play'||!m) return;
+  if(m.turn!==G.turn) return;                    // star ili dupli odgovor
+  if(storyCur(G)!==from) return;                 // samo igrač čiji je potez
+  const text=typeof m.text==='string'?m.text.replace(/\r/g,'').trim().slice(0,STY_MAX):'';
+  const title=typeof m.title==='string'?m.title.replace(/\s+/g,' ').trim().slice(0,STY_TITLE):'';
+  const last=G.turn===G.total-1;
+  if(!text){
+    if(m.auto) storyCommit('',true,title); else sendTo(from,{t:'serr',msg:'Napiši bar nešto!'});
+    return;
+  }
+  if(last&&!title&&!m.auto){ sendTo(from,{t:'serr',msg:'Upiši naslov priče!'}); return; }
+  storyCommit(text,false,title);
+}
+function storyFinish(){
+  const G=styGame; if(!G) return;
+  clearTimeout(styTimer);
+  G.phase='end'; G.deadline=0; G.rev=0;
+  if(!G.title) G.title='PRIČA SOBE '+roomCode;
+  storyBroadcast();
+}
+function storyRevNext(){
+  const G=styGame; if(!isHost||!G||G.phase!=='end'||G.rev>=G.parts.length) return;
+  G.rev++; storyBroadcast();
+}
+function storyRevAll(){
+  const G=styGame; if(!isHost||!G||G.phase!=='end'||G.rev>=G.parts.length) return;
+  G.rev=G.parts.length; storyBroadcast();
+}
+function storySnap(pid){
+  const G=styGame, end=G.phase==='end', cur=storyCur(G);
+  const s={gid:G.gid,phase:G.phase,order:G.order.slice(),
+    names:Object.fromEntries(players.map(p=>[p.id,p.name])),
+    looks:Object.fromEntries(players.map(p=>[p.id,p.look])),
+    total:G.total,rounds:G.rounds,turn:Math.min(G.turn,G.total-1),cur,limit:G.limit,
+    left:G.deadline?Math.max(0,Math.ceil((G.deadline-Date.now())/1000)):0,
+    done:G.parts.map(p=>({by:p.by,sk:p.skipped?1:0})),
+    off:G.order.filter(id=>!storyOnline(id))};
+  if(end){
+    s.title=G.title; s.rev=G.rev; s.n=G.parts.length;
+    s.parts=G.parts.slice(0,G.rev).map(p=>({by:p.by,text:p.text,sk:p.skipped?1:0}));   // šalju se samo već otkriveni delovi
+  } else {
+    s.last=G.turn===G.total-1;
+    if(pid===cur){                               // samo onaj ko piše vidi prethodni deo, niko ne vidi buduće
+      let pv=null;
+      for(let i=G.parts.length-1;i>=0;i--){ if(!G.parts[i].skipped){ pv={by:G.parts[i].by,text:G.parts[i].text}; break; } }
+      s.prev=pv; if(!pv) s.prompt=G.prompt;
+    }
+  }
+  return s;
+}
+function storyBroadcast(){
+  const G=styGame; if(!G) return;
+  G.order.forEach(pid=>{ if(storyOnline(pid)) sendTo(pid,{t:'sstate',s:storySnap(pid)}); });
+}
+// ----- client (story) -----
+function storyStop(){ clearInterval(styTick); styTick=0; styView=null; styKey=''; styBusy=false; }
+const styDK=s=>'jk_sdraft_'+roomCode+'_'+s.gid+'_'+s.turn;
+function styDraftGet(s){ try{ return sessionStorage.getItem(styDK(s))||''; }catch(e){ return ''; } }
+function styDraftSet(s,v){ try{ sessionStorage.setItem(styDK(s),v); }catch(e){} }
+function styAv(s,id){ const c=document.createElement('canvas'); c.className='av'; c.width=32; c.height=32; drawChar(c,(s.looks&&s.looks[id])||DEFLOOK); return c; }
+function styColor(s,id){ const i=s.order.indexOf(id); return STY_COL[(i<0?0:i)%STY_COL.length]; }
+
+function storyApply(s){
+  const was=styView; styView=s; mode='story'; phase='play';
+  showScreen('storyg');
+  if(s.phase==='end'){ storyRenderEnd(s,(was&&was.phase==='end')?was.rev:-1); return; }
+  cdStop();
+  $('styPlay').classList.remove('hide'); $('styEnd').classList.add('hide');
+  const mine=s.cur===myId, nm=s.names[s.cur]||'?';
+  const doneN=s.done.length;
+  $('styTag').textContent='DEO '+(s.turn+1)+'/'+s.total;
+  $('styTag2').classList.remove('hide');
+  // indikator napretka
+  const pr=$('styProg'); pr.innerHTML='';
+  for(let i=0;i<s.total;i++){ const b=document.createElement('i'); if(i<doneN) b.className=s.done[i].sk?'k':'d'; else if(i===s.turn) b.className='c'; pr.appendChild(b); }
+  $('styCnt').textContent=doneN+'/'+s.total+(s.rounds>1?' DELOVA':' IGRAČA')+' ZAVRŠILO';
+  // tajmer (ako je uključen)
+  styDeadline=s.limit?Date.now()+s.left*1000:0;
+  $('styBar').classList.toggle('hide',!s.limit);
+  clearInterval(styTick); styTick=setInterval(storyTickFn,250); storyTickFn();
+  // glavni deo ekrana
+  const key=s.gid+':'+s.turn+':'+(mine?'w':'s');
+  if(mine){
+    if(key!==styKey){ styKey=key; styBusy=false; storyBuildMine(s); sfx('hit'); vib([60,40,60]); showToast('TVOJ POTEZ!'); }
+  } else { styKey=key; styBusy=false; storyBuildWait(s,nm); }
+  storyRenderOrder(s);
+}
+function storyTickFn(){
+  const s=styView; if(!s||s.phase!=='play') return;
+  const mine=s.cur===myId, nm=s.names[s.cur]||'?';
+  let txt=mine?'TVOJ POTEZ':'PIŠE: '+nm.toUpperCase();
+  if(s.limit&&styDeadline){
+    const ms=Math.max(0,styDeadline-Date.now()), left=Math.ceil(ms/1000);
+    txt+=' '+left+'s';
+    $('styFill').style.width=(ms/(s.limit*1000)*100)+'%';
+    $('styFill').classList.toggle('low',left<=10);
+    if(mine&&!styBusy){
+      if(left<=5&&left>0&&left!==s._l){ s._l=left; sfx('tick'); vib(left<=2?60:25); }
+      if(ms<=0) storySubmit(true);
+    }
+  }
+  $('styTag2').textContent=txt;
+}
+function storyBuildMine(s){
+  const m=$('styMain'); m.innerHTML='';
+  $('styLbl').textContent='TVOJ POTEZ - NASTAVI PRIČU';
+  const pv=document.createElement('div'); pv.className='sprev'+(s.prev?'':' idea');
+  const sm=document.createElement('small'); const p=document.createElement('p');
+  if(s.prev){ sm.textContent='PRETHODNI DEO - '+(s.names[s.prev.by]||'?').toUpperCase(); p.textContent=s.prev.text; }
+  else { sm.textContent='TI POČINJEŠ PRIČU!'; p.textContent='Napiši prvi deo priče. Ideja za početak: '+(s.prompt||'...'); }
+  pv.append(sm,p); m.appendChild(pv);
+  const wrap=document.createElement('div'); wrap.className='sfld';
+  const ta=document.createElement('textarea'); ta.id='styTxt'; ta.maxLength=STY_MAX;
+  ta.placeholder=s.prev?'nastavi priču...':'jednom davno...';
+  ta.value=styDraftGet(s);
+  const ct=document.createElement('div'); ct.className='sctr'; ct.id='styCtr';
+  const upd=()=>{ ct.textContent=ta.value.length+'/'+STY_MAX; };
+  ta.addEventListener('input',()=>{ upd(); styDraftSet(s,ta.value); });
+  ta.addEventListener('keydown',e=>{ if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){ e.preventDefault(); storySubmit(false); } });
+  upd();
+  wrap.append(ta,ct);
+  if(s.last){
+    const l=document.createElement('p'); l.className='lbl'; l.textContent='TI ZAVRŠAVAŠ PRIČU - DAJ JOJ NASLOV';
+    const ti=document.createElement('input'); ti.id='styTitle'; ti.maxLength=STY_TITLE; ti.placeholder='naslov priče';
+    ti.addEventListener('keydown',e=>{ if(e.key==='Enter') storySubmit(false); });
+    wrap.append(l,ti);
+  }
+  const btn=mkBtn('PREDAJ POTEZ','big b-lime',()=>storySubmit(false)); btn.id='styBtn';
+  wrap.appendChild(btn);
+  m.appendChild(wrap);
+  setTimeout(()=>{ if(styView===s&&$('styTxt')===ta) ta.focus(); },60);
+}
+function storyBuildWait(s,nm){
+  const m=$('styMain'); m.innerHTML='';
+  const iDone=s.done.some(d=>d.by===myId);
+  $('styLbl').textContent=iDone?'TVOJ DEO JE U PRIČI':'ČEKAMO NA SVOJ RED';
+  const row=document.createElement('div'); row.className='pl'; row.style.setProperty('--e','var(--lime)');
+  row.appendChild(styAv(s,s.cur));
+  const n=document.createElement('span'); n.textContent=nm; row.appendChild(n);
+  const tg=document.createElement('span'); tg.className='tag2'; tg.textContent='PIŠE'; row.appendChild(tg);
+  m.appendChild(row);
+  const w=document.createElement('p'); w.className='wait';
+  w.textContent=(s.off&&s.off.includes(s.cur))?'IGRAČ JE IZGUBIO VEZU...':'PIŠE PRIČU...';
+  m.appendChild(w);
+  const nt=document.createElement('p'); nt.className='snote'; nt.style.textAlign='center';
+  nt.textContent=iDone?'Sledeći igrači vide samo prethodni deo. Cela priča se otkriva tek na kraju.':'Kad dođeš na red, videćeš prethodni deo priče.';
+  m.appendChild(nt);
+}
+function storyRenderOrder(s){
+  const L=$('styOrder'); L.innerHTML='';
+  s.order.forEach(id=>{
+    const d=document.createElement('div'); d.className='pl';
+    d.appendChild(styAv(s,id));
+    const n=document.createElement('span'); n.textContent=(s.names[id]||'?')+(id===myId?' (ti)':''); d.appendChild(n);
+    const nDone=s.done.filter(x=>x.by===id&&!x.sk).length;
+    const t=document.createElement('span'); t.className='tag2';
+    if(id===s.cur){ t.textContent='PIŠE'; d.style.setProperty('--e','var(--lime)'); }
+    else if(s.off&&s.off.includes(id)) t.textContent='OFFLINE';
+    else if(nDone>0) t.textContent='GOTOV'+(s.rounds>1?' x'+nDone:'');
+    else t.textContent='ČEKA';
+    d.appendChild(t); L.appendChild(d);
+  });
+}
+function storyLock(on){
+  const t=$('styTxt'), ti=$('styTitle'), b=$('styBtn');
+  if(t) t.readOnly=on; if(ti) ti.readOnly=on;
+  if(b){ b.disabled=on; b.textContent=on?'ŠALJEM...':'PREDAJ POTEZ'; }
+}
+function storySubmit(auto){
+  const s=styView;
+  if(!s||s.phase!=='play'||s.cur!==myId||styBusy) return;
+  const t=$('styTxt'); if(!t) return;
+  const text=t.value.trim(), ti=$('styTitle'), title=ti?ti.value.trim():'';
+  if(!auto){
+    if(!text){ showToast('Napiši bar nešto!'); sfx('bad'); t.focus(); return; }
+    if(s.last&&!title){ showToast('Upiši naslov priče!'); sfx('bad'); if(ti) ti.focus(); return; }
+  }
+  const msg={t:'ssub',turn:s.turn,text,title,auto:auto?1:0};
+  styBusy=true; storyLock(true); sfx('ok');
+  if(isHost) storyOnSub(myId,msg);
+  else if(hostConn&&hostConn.open) hostConn.send(msg);
+  else { styBusy=false; storyLock(false); showToast('Nema veze sa hostom!'); }
+}
+function storyErr(msg){
+  showToast(msg||'Greška'); sfx('bad');
+  styBusy=false; storyLock(false);
+}
+function storyCopyText(s){
+  const body=s.parts.filter(p=>!p.sk&&p.text).map(p=>p.text).join('\n\n');
+  const au=[...new Set(s.parts.filter(p=>!p.sk).map(p=>s.names[p.by]||'?'))].join(', ');
+  return s.title+'\n\n'+body+(au?'\n\nAutori: '+au:'');
+}
+function storyCopy(s){
+  const t=storyCopyText(s);
+  const done=()=>{ sfx('ok'); showToast('Priča kopirana!'); };
+  const fb=()=>{ const a=document.createElement('textarea'); a.value=t; a.style.cssText='position:fixed;left:-999px;top:0;opacity:0'; document.body.appendChild(a); a.focus(); a.select(); try{ document.execCommand('copy'); }catch(e){} a.remove(); done(); };
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done,fb); else fb();
+}
+function storyRenderEnd(s,prevRev){
+  clearInterval(styTick); styTick=0; cdStop();
+  $('styPlay').classList.add('hide');
+  const E=$('styEnd'); E.classList.remove('hide'); E.innerHTML='';
+  const all=s.rev>=s.n;
+  $('styTag').textContent='KRAJ PRIČE'; $('styTag2').textContent=s.rev+'/'+s.n; $('styTag2').classList.remove('hide');
+  // naslov (+ autori kad je sve otkriveno)
+  const c1=document.createElement('section'); c1.className='card';
+  const l1=document.createElement('p'); l1.className='lbl'; l1.textContent='NASLOV PRIČE'; c1.appendChild(l1);
+  const tt=document.createElement('div'); tt.className='stitle'; tt.textContent=s.title||'PRIČA'; c1.appendChild(tt);
+  if(all){
+    const l2=document.createElement('p'); l2.className='lbl'; l2.textContent='AUTORI'; c1.appendChild(l2);
+    const au=document.createElement('div'); au.className='sauth';
+    s.order.forEach(id=>{
+      const n=s.parts.filter(p=>p.by===id&&!p.sk).length; if(!n) return;
+      const sp=document.createElement('span'); sp.style.setProperty('--c',styColor(s,id));
+      sp.appendChild(styAv(s,id));
+      const nn=document.createElement('b'); nn.style.fontWeight='400'; nn.textContent=(s.names[id]||'?')+(s.rounds>1?' x'+n:''); sp.appendChild(nn);
+      au.appendChild(sp);
+    });
+    if(!au.children.length){ const e=document.createElement('p'); e.className='snote'; e.textContent='Niko nije napisao ništa...'; c1.appendChild(e); } else c1.appendChild(au);
+  }
+  E.appendChild(c1);
+  // priča se otkriva deo po deo
+  const c2=document.createElement('section'); c2.className='card';
+  const l3=document.createElement('p'); l3.className='lbl'; l3.textContent='KOMPLETNA PRIČA'; c2.appendChild(l3);
+  if(s.rev===0){ const w=document.createElement('p'); w.className='snote'; w.style.textAlign='center'; w.textContent='Priča je završena! Host otkriva deo po deo...'; c2.appendChild(w); }
+  s.parts.forEach((p,i)=>{
+    const d=document.createElement('div'); d.className='spart'; d.style.setProperty('--c',styColor(s,p.by));
+    if(i<prevRev) d.style.animation='none';
+    const sm=document.createElement('small'); sm.textContent=(i+1)+'. '+(s.names[p.by]||'?').toUpperCase(); d.appendChild(sm);
+    const tx=document.createElement('p'); if(p.sk||!p.text){ tx.className='sk'; tx.textContent='(potez preskočen)'; } else tx.textContent=p.text;
+    d.appendChild(tx); c2.appendChild(d);
+  });
+  if(!all){
+    if(isHost){
+      c2.appendChild(mkBtn('SLEDEĆI DEO ('+(s.rev+1)+'/'+s.n+')','big b-lime',storyRevNext));
+      const ab=mkBtn('PRIKAŽI SVE','tb',storyRevAll); ab.style.marginTop='14px'; c2.appendChild(ab);
+    } else { const w=document.createElement('p'); w.className='wait'; w.textContent='ČEKAMO HOSTA...'; c2.appendChild(w); }
+  } else c2.appendChild(mkBtn('KOPIRAJ PRIČU','tb',()=>storyCopy(s)));
+  E.appendChild(c2);
+  if(all){
+    if(isHost) E.appendChild(mkBtn('NAZAD U LOBI','big b-yellow',restartGame));
+    else { const w=document.createElement('p'); w.className='wait'; w.textContent='ČEKAMO HOSTA DA NAS VRATI U LOBI...'; E.appendChild(w); }
+  }
+  if(prevRev<0){ window.scrollTo(0,0); }
+  if(s.rev>prevRev&&s.rev>0){
+    sfx('pop');
+    const last=c2.querySelector('.spart:last-of-type'); if(last&&last.scrollIntoView&&prevRev>=0) last.scrollIntoView({block:'center',behavior:'smooth'});
+  }
+  if(all&&prevRev<s.n){
+    sfx('win'); vib(VIB.win);
+    for(let k=0;k<4;k++) setTimeout(()=>burst(90,innerWidth*(0.15+Math.random()*0.7),innerHeight*(0.15+Math.random()*0.4)),k*350);
+  }
 }
 
 
@@ -3167,6 +3565,7 @@ function mouthUpdate(now,dt){
     }
     if(lvl===3&&now>M.lelaFlip){ M.lelaFlip=now+170; M.flip^=1; lelaDraw(); }
     if(lvl>0&&now>M.hissAt){ M.hissAt=now+(lvl===3?170:lvl===2?380:800); lelaHiss(lvl); }
+    if(lvl>=2&&now>(M.vibAt||0)){ M.vibAt=now+(lvl===3?160:350); vib(lvl===3?60:30); }
     mouthSay(lvl>0?M.lelaTxt:(now<M.calmUntil?M.lelaTxt:(M.grab?'Tako... polako...':'Mirno... diši polako. Spava.')));
     if(!M.grab) M.wake=Math.min(M.wake,0.9); // dok ne drzis gromuljicu, Zoki ne moze da se probudi
     if(M.grab&&(M.wake>=1||maxed)){ M.wake=1; M.over='wake'; M.grab=null; TS.used++; turnLabel(); sfx('boom'); mouthSay('ICEPAĆE MEEEE!!!',99999); bossAt(900,bossWakeScene); }
@@ -3711,15 +4110,17 @@ function meatDraw(t){
 // ---------- JANKO HRVAT (svi smo u sumi, secemo drvo, a Janko cuje svaki udarac) ----------
 // host vodi Janka, drvece i pobedu; svako sam vodi svog lika i salje poziciju + da li ceka hostu
 var JK=null, JV=null;                 // JK = stanje hosta, JV = prikaz kod svakog igraca
-const JT={W:1200,H:840,VW:600,VH:420,PSPD:130,TR:34,CHOP:13,HUNT:112,SEARCH:70,SIGHT:190,BR:26,WANDER:42,CATCH:22,TIME:150,TRAPT:5,TRAPR:18,WHCD:30,WHT:7,RESTMIN:6,RESTMAX:8};
+const JT={W:1200,H:840,VW:600,VH:420,PSPD:130,TR:34,CHOP:5,MSPD:108,MTREES:2,HUNT:112,SEARCH:70,SIGHT:190,BR:26,WANDER:42,CATCH:22,TIME:150,LAMP:80,STUNR:50,STUN:5,STUNCD:25,TRAPT:5,TRAPR:18,WHCD:30,WHT:7,SNEAK:.5,SPRINT:1.4,JSNEAK:.5,JSPRINT:.88,SSIGHT:60,MRUNMIN:7,MRUNMAX:10,MRESTMIN:5,MRESTMAX:7,RESTMIN:6,RESTMAX:8};
 //  RESTMIN/RESTMAX = koliko sekundi Janko odmara kad se umori
 //  WHCD = pauza izmedju zvizdanja (s) | WHT = koliko sekundi Janko ide ka zvizduku
 //  TRAPT = sekundi koliko kapan drzi Janka | TRAPR = koliko blizu kapana Janko mora da nagazi
 //  SIGHT = koliko daleko Janko vidi | BR = velicina grmlja u kom si skriven
+//  LAMP = domet lampe svakog igraca | STUN = sekundi koliko je Janko omamljen kad udje u svetlo lampe | STUNCD = pauza posle omamljivanja (s) dok ga lampa opet ne moze omamiti
+//  MTREES = posle koliko posecenih badnjaka krece Marija iz Nemacke da juri igraca | MSPD = brzina Marije
 //  W,H = velicina cele mape | VW,VH = deo mape koji se vidi (kamera prati tebe)
 //  PSPD brzina igraca | TR koliko blizu drveta moras da budes | CHOP sekunde seckanja za jedno drvo
 //  HUNT brzina Janka kad cuje | SEARCH kad trazi mesto zvuka | WANDER kad luta | CATCH domet hvatanja | TIME max trajanje meca (s)
-const JKK={u:0,d:0,l:0,r:0,c:0,t:0,ax:0,ay:0,w:0};
+const JKK={u:0,d:0,l:0,r:0,c:0,t:0,ax:0,ay:0,w:0,sn:0,js:0};
 const jc=(v,a,b)=>Math.max(a,Math.min(b,v));
 const JK_PX=[
 "...KKKKKKKK...",
@@ -3778,13 +4179,13 @@ function jankoDrop(id){
   if(M.st===2) jkCheckEnd();
 }
 function jkMatch(){
-  const M=JK; M.n++; M.res=null; M.part=0;
+  const M=JK; M.n++; M.res=null; M.part=0; M.cm=(cfg&&cfg.jk)|0; M.pts={}; M.spq=[]; M.mr={x:0,y:0,face:1,on:0,t:0,tid:null,msg:0,runT:0,nr:8,rest:0};
   const ids=players.map(p=>p.id).filter(id=>M.pl[id]);
   ids.forEach((id,i)=>{
-    const q=M.pl[id]; q.f=1; q.ch=0; q.cw=0; q.hid=0; q.tu=0; q.bt=0; q.wcd=0; q.wb=0; q.prog={}; q.cur=0; q.y=JT.H-48; q.x=Math.round(jc(JT.W/2+(i-(ids.length-1)/2)*70,30,JT.W-30)); M.part++;
+    const q=M.pl[id]; q.f=1; q.rs=0; q.ch=0; q.cw=0; q.hid=0; q.tu=0; q.bt=0; q.wcd=0; q.wb=0; q.prog={}; q.cur=0; q.y=JT.H-48; q.x=Math.round(jc(JT.W/2+(i-(ids.length-1)/2)*70,30,JT.W-30)); M.part++;
     if(id===myId&&JV){ JV.me.x=q.x; JV.me.y=q.y; }
   });
-  const J=M.j; J.x=JT.W/2; J.y=160; J.mode=0; J.wx=J.x; J.wy=J.y; J.pause=0; J.tsid=0; J.seen=0; J.chaseT=0; J.nextRest=8; J.restUntil=0; J.sayAt=0; J.sayMin=0; J.sayIdx=-1; J.trapUntil=0; J.wh=null; M.traps=[];
+  const J=M.j; J.x=JT.W/2; J.y=160; J.mode=0; J.wx=J.x; J.wy=J.y; J.pause=0; J.tsid=0; J.seen=0; J.chaseT=0; J.nextRest=8; J.restUntil=0; J.sayAt=0; J.sayMin=0; J.sayIdx=-1; J.trapUntil=0; J.stunUntil=0; J.stunImm=0; J.wh=null; M.traps=[];
   const nt=Math.max(9,Math.min(22,ids.length+7)); M.trees=[]; let tries=0;
   while(M.trees.length<nt&&tries++<1500){
     const x=50+Math.random()*(JT.W-100), y=85+Math.random()*(JT.H-215);
@@ -3792,7 +4193,7 @@ function jkMatch(){
     if(Math.hypot(J.x-x,J.y-y)<130) continue;
     M.trees.push({id:M.trees.length+1,x:Math.round(x),y:Math.round(y),dead:0});
   }
-  M.bushes=[]; tries=0; const nb=Math.max(14,Math.min(26,ids.length*2+12));      // grmlje: dalje od drveta da se ne moze seci iz skrovista
+  M.treeSeq=M.trees.length; M.bushes=[]; tries=0; const nb=Math.max(14,Math.min(26,ids.length*2+12));      // grmlje: dalje od drveta da se ne moze seci iz skrovista
   while(M.bushes.length<nb&&tries++<2000){
     const x=40+Math.random()*(JT.W-80), y=70+Math.random()*(JT.H-170);
     if(M.trees.some(t=>Math.hypot(t.x-x,t.y-y)<70)||M.bushes.some(b=>Math.hypot(b.x-x,b.y-y)<70)||Math.hypot(J.x-x,J.y-y)<90) continue;
@@ -3818,24 +4219,26 @@ function jkNearTree(q){
 }
 function jkStep(now){
   const M=JK, dt=1/60;
-  if(M.st===1){ if(now>=M.tEnd){ M.st=2; M.tEnd=now+JT.TIME*1000; } return; }
+  if(M.st===1){ if(now>=M.tEnd){ M.st=2; M.tEnd=now+(M.cm>0?M.cm*1000:(M.cm<0?1e9:JT.TIME*1000)); } return; }
   if(M.st===4){ if(now>=M.tEnd) jkMatch(); return; }       // bez povratka u lobi: odmah sledeci mec
   if(M.st!==2) return;
   let winner=null;
   players.forEach(p=>{
-    const q=M.pl[p.id]; if(!q||q.f!==1) return;
+    const q=M.pl[p.id]; if(q&&q.f===2&&q.rs&&M.cm>0&&now>=q.rs){ q.f=1; q.rs=0; q.hid=0; q.prog={}; q.cur=0; q.x=Math.round(jc(JT.W/2+(Math.random()-.5)*400,30,JT.W-30)); q.y=JT.H-48; }
+    if(!q||q.f!==1) return;
     if(q.wb){ q.wb=0; jkWhistle(q,now); }
     if(q.bt&&!q.tu){ q.tu=1; M.traps.push({x:Math.round(q.x),y:Math.round(q.y),sid:M.sid[p.id]}); }   // jedan kapan po meču
     const t=jkNearTree(q);
     if(q.cw&&t){                                             // seces = pravis buku = Janko cuje
       q.ch=1; q.prog[t.id]=(q.prog[t.id]||0)+dt/JT.CHOP;
-      if(q.prog[t.id]>=1&&!winner){ winner=p.id; t.dead=1; }
+      if(q.prog[t.id]>=1){ if(M.cm){ t.dead=1; t.dt=now; M.pts[p.id]=(M.pts[p.id]||0)+1; M.spq.push(now+2500); q.ch=0; } else if(!winner){ winner=p.id; t.dead=1; } }
     } else q.ch=0;
     q.cur=t?Math.min(1,q.prog[t.id]||0):0;
   });
+  if(M.cm){ M.trees=M.trees.filter(t=>!(t.dead&&now-t.dt>4000)); while(M.spq.length&&now>=M.spq[0]){ M.spq.shift(); jkNewTree(); } }
   if(winner){ jkEnd([winner]); return; }
-  jkJanko(now,dt);
-  if(M.st===2&&now>=M.tEnd) jkEnd([]);
+  jkJanko(now,dt); jkMarija(now,dt);
+  if(M.st===2&&now>=M.tEnd){ if(M.cm) jkEndCm(); else jkEnd([]); }
 }
 function jkHidden(q){ for(const b of JK.bushes){ if(Math.hypot(b.x-q.x,b.y-q.y)<JT.BR) return true; } return false; }
 function jkSay(J,idx,now){ J.sayIdx=idx; J.sayN++; if(idx<7) J.lastSay=idx; }
@@ -3846,7 +4249,7 @@ function jkJanko(now,dt){
   players.forEach(p=>{
     const q=M.pl[p.id]; if(!q||q.f!==1) return;
     q.hid=jkHidden(q)?1:0;
-    const d=Math.hypot(q.x-J.x,q.y-J.y), sees=!q.hid&&d<JT.SIGHT;
+    const d=Math.hypot(q.x-J.x,q.y-J.y), sees=!q.hid&&d<(q.sn?JT.SSIGHT:JT.SIGHT);
     if(sees) seen=true;
     if((q.ch||sees)&&d<bd){ bd=d; tg=q; tid=p.id; }
   });
@@ -3878,7 +4281,7 @@ function jkJanko(now,dt){
     if(Math.hypot(J.wx-J.x,J.wy-J.y)<8){ J.pause=now+600+Math.random()*1600; J.wx=40+Math.random()*(JT.W-80); J.wy=60+Math.random()*(JT.H-110); }
     else { spd=JT.WANDER; tx=J.wx; ty=J.wy; }
   }
-  if(now<J.trapUntil) spd=0;                                            // zaglavljen u kapanu
+  if(now<J.trapUntil||now<(J.stunUntil||0)) spd=0;                                            // zaglavljen u kapanu
   const dx=tx-J.x, dy=ty-J.y, d=Math.hypot(dx,dy);
   if(spd&&d>2){ const s=Math.min(d,spd*dt); J.x+=dx/d*s; J.y+=dy/d*s; if(Math.abs(dx)>1) J.face=dx>0?1:-1; }
   if(now>=J.trapUntil){                                                 // nagazio na kapan?
@@ -3886,15 +4289,31 @@ function jkJanko(now,dt){
       if(Math.hypot(tp.x-J.x,tp.y-J.y)<JT.TRAPR){ J.x=tp.x; J.y=tp.y; J.trapUntil=now+JT.TRAPT*1000; M.traps.splice(i,1); jkSay(J,9,now); J.sayMin=now+1500; J.sayAt=J.trapUntil; break; } }
   }
   const died=[];
-  if(now<J.trapUntil) return;                                           // dok je zaglavljen ne hvata nikoga
+  if(now<J.trapUntil||now<(J.stunUntil||0)) return;                                           // dok je zaglavljen ne hvata nikoga
   players.forEach(p=>{
     const q=M.pl[p.id]; if(!q||q.f!==1) return;
-    if(Math.hypot(q.x-J.x,q.y-J.y)<(q.hid?12:JT.CATCH)){ q.f=2; q.ch=0; q.hid=0; died.push(p.id); }   // u grmlju te uhvati samo ako naleti na tebe
+    if(Math.hypot(q.x-J.x,q.y-J.y)<(q.hid?12:JT.CATCH)){ q.f=2; q.rs=M.cm>0?now+5000:0; q.ch=0; q.hid=0; died.push(p.id); }   // u grmlju te uhvati samo ako naleti na tebe
   });
   if(died.length) jkCheckEnd();
 }
+function jkMarija(now,dt){                                   // Marija iz Nemacke juri igraca koji je posekao vise od MTREES badnjaka
+  const M=JK, m=M.mr; if(!m||M.st!==2) return; if(!M.cm){ m.on=0; return; }
+  let tg=null, tid=null;
+  players.forEach(p=>{ const q=M.pl[p.id]; if(!q||q.f!==1) return; const sc=M.pts[p.id]||0; if(sc>JT.MTREES&&(!tg||sc>(M.pts[tid]||0))){ tg=q; tid=p.id; } });
+  if(!tg){ m.on=0; m.t=0; return; }
+  if(!m.on){ if(!m.t) m.t=now+2500; if(now<m.t) return; m.x=tg.x<JT.W/2?JT.W-30:30; m.y=jc(tg.y+(Math.random()-.5)*300,60,JT.H-30); m.on=1; m.msg++; m.runT=0; m.nr=JT.MRUNMIN+Math.random()*(JT.MRUNMAX-JT.MRUNMIN); m.rest=0; }
+  m.tid=tid;
+  const dx=tg.x-m.x, dy=tg.y-m.y, d=Math.hypot(dx,dy), resting=now<m.rest;
+  if(!resting){ m.runT+=dt; if(m.runT>=m.nr){ m.rest=now+(JT.MRESTMIN+Math.random()*(JT.MRESTMAX-JT.MRESTMIN))*1000; m.runT=0; m.nr=JT.MRUNMIN+Math.random()*(JT.MRUNMAX-JT.MRUNMIN); } }
+  if(d>1&&!resting){ const st=Math.min(d,JT.MSPD*dt); m.x+=dx/d*st; m.y+=dy/d*st; if(Math.abs(dx)>1) m.face=dx>0?1:-1; }
+  if(!resting&&d<JT.CATCH){ tg.f=2; tg.rs=M.cm>0?now+5000:0; tg.ch=0; tg.hid=0; m.on=0; m.t=now+4000; jkCheckEnd(); }
+}
+function jkNewTree(){ const M=JK, J=M.j; for(let i=0;i<300;i++){ const x=50+Math.random()*(JT.W-100), y=85+Math.random()*(JT.H-215); if(M.trees.some(t=>!t.dead&&Math.hypot(t.x-x,t.y-y)<100)||M.bushes.some(b=>Math.hypot(b.x-x,b.y-y)<70)||Math.hypot(J.x-x,J.y-y)<130) continue; M.trees.push({id:++M.treeSeq,x:Math.round(x),y:Math.round(y),dead:0}); return; } }
+function jkEndCm(){ const M=JK; if(M.st===4) return; M.st=4; M.tEnd=performance.now()+9000; let mx=0; players.forEach(p=>{ const q=M.pl[p.id]; if(q){ q.ch=0; q.cw=0; mx=Math.max(mx,M.pts[p.id]||0); } });
+  const w=mx>0?players.filter(p=>M.pl[p.id]&&(M.pts[p.id]||0)===mx).map(p=>M.sid[p.id]):[]; M.res={win:w,dead:w.length?0:1,cm:1}; }
 function jkCheckEnd(){
   const M=JK; if(!M||M.st!==2) return;
+  if(M.cm){ if(M.cm<0){ const ps=players.filter(p=>M.pl[p.id]&&M.pl[p.id].f!==0), al=ps.filter(p=>M.pl[p.id].f===1).length; if(ps.length>=2?al<=1:al===0) jkEndCm(); } return; }
   if(!players.some(p=>M.pl[p.id]&&M.pl[p.id].f===1)) jkEnd([]);          // svi uhvaceni, Janko pobedjuje
 }
 function jkEnd(win){
@@ -3906,19 +4325,19 @@ function jkEnd(win){
 }
 function jkSnap(now){
   const M=JK, J=M.j;
-  const s={t:'js',st:M.st,n:M.n,tm:Math.max(0,Math.round((M.tEnd-now)/100)/10),
-    j:[Math.round(J.x),Math.round(J.y),J.mode,J.tsid||0,J.face||1,performance.now()<J.restUntil?1:0,J.sayIdx,J.sayN,J.seen?1:0,Math.max(0,Math.round((J.trapUntil-now)/100)/10)],
+  const s={t:'js',inf:M.cm<0?1:0,mr:M.mr?[Math.round(M.mr.x),Math.round(M.mr.y),M.mr.face||1,M.mr.on?1:0,M.mr.tid?M.sid[M.mr.tid]:0,M.mr.msg||0,now<(M.mr.rest||0)?1:0]:null,st:M.st,n:M.n,tm:Math.max(0,Math.round((M.tEnd-now)/100)/10),
+    j:[Math.round(J.x),Math.round(J.y),J.mode,J.tsid||0,J.face||1,performance.now()<J.restUntil?1:0,J.sayIdx,J.sayN,J.seen?1:0,Math.max(0,Math.round((J.trapUntil-now)/100)/10),Math.max(0,Math.round(((J.stunUntil||0)-now)/100)/10)],
     tp:M.traps.map(t=>[t.x,t.y,t.sid]),
     tr:M.trees.map(t=>[t.id,t.x,t.y,t.dead?1:0]),
     bu:M.bushes.map(b=>[b.x,b.y]),
-    p:players.filter(p=>M.pl[p.id]).map(p=>{ const q=M.pl[p.id]; return [M.sid[p.id],Math.round(q.x),Math.round(q.y),q.f,M.wins[p.id]||0,q.ch?1:0,Math.round((q.cur||0)*100),q.hid?1:0,q.tu?0:1,Math.max(0,Math.ceil((q.wcd-now)/1000)),q.wn||0]; })};
+    p:players.filter(p=>M.pl[p.id]).map(p=>{ const q=M.pl[p.id]; return [M.sid[p.id],Math.round(q.x),Math.round(q.y),q.f,(M.cm?(M.pts[p.id]||0):(M.wins[p.id]||0)),q.ch?1:0,Math.round((q.cur||0)*100),q.hid?1:0,q.tu?0:1,Math.max(0,Math.ceil((q.wcd-now)/1000)),q.wn||0,q.sn?1:0]; })};
   if(M.st===4) s.res=M.res;
   conns.forEach(c=>{ if(c.open) c.send(s); });
   jankoApply(s);
 }
 function jkHostPos(from,m){
   const q=JK&&JK.pl[from]; if(!q||q.f!==1||JK.st!==2) return;
-  q.x=jc(+m.x||0,14,JT.W-14); q.y=jc(+m.y||0,44,JT.H-24); q.cw=m.c?1:0; if(m.b) q.bt=1; if(m.w) q.wb=1;
+  q.x=jc(+m.x||0,14,JT.W-14); q.y=jc(+m.y||0,44,JT.H-24); q.cw=m.c?1:0; q.sn=m.s?1:0; if(m.b) q.bt=1; if(m.w) q.wb=1;
 }
 
 // ===== klijent (i host) =====
@@ -3964,6 +4383,7 @@ function jankoEnter(rs,cs){
   bgPause=true; document.documentElement.classList.add('calm');
   jankoStop(true);
   const cv=$('jankoCv'), S=Math.min(2,window.devicePixelRatio||1);
+  const ph=Math.min(innerWidth,innerHeight)<=700&&innerHeight>innerWidth; JT.VW=ph?440:600; JT.VH=ph?520:420; cv.classList.toggle('ph',ph);
   cv.width=Math.round(JT.VW*S); cv.height=Math.round(JT.VH*S);
   const c=cv.getContext('2d');
   // pozadina: trava, cvetici i tamna ivica sume gore
@@ -3989,7 +4409,7 @@ function jankoEnter(rs,cs){
 function jankoStop(keepJK){
   if(JV){ cancelAnimationFrame(JV.raf); clearInterval(JV.sendT); JV=null; }
   if(!keepJK&&JK){ clearInterval(JK.timer); JK=null; }
-  JKK.u=JKK.d=JKK.l=JKK.r=JKK.c=JKK.t=JKK.ax=JKK.ay=JKK.w=0;
+  JKK.u=JKK.d=JKK.l=JKK.r=JKK.c=JKK.t=JKK.ax=JKK.ay=JKK.w=JKK.sn=JKK.js=0;
 }
 function jankoSetRoster(rs,cs){
   const V=JV; if(!V) return;
@@ -4018,27 +4438,33 @@ function jankoApply(s){
   const V=JV; if(!V) return;
   const now=performance.now(), prev=V.st, newMatch=s.n!==V.n;
   if(newMatch){ V.n=s.n; V.fx=[]; V.rings=[]; V.blood=[]; V.notes=[]; V.prints=[]; V.falls=[]; V.j.bleedUntil=0; }
-  V.st=s.st; V.tmEnd=now+s.tm*1000; V.res=s.res||null;
+  V.st=s.st; V.tmEnd=now+s.tm*1000; V.res=s.res||null; V.inf=s.inf||0;
+  if(newMatch&&V.mar){ V.mar.msg=0; V.mar.on=0; V.mar.init=0; }
+  { const a=s.mr; if(!V.mar) V.mar={x:0,y:0,tx:0,ty:0,on:0,face:1,run:0,tsid:0,msg:0,init:0}; const R=V.mar;
+    if(a){ const was=R.on; R.tx=a[0]; R.ty=a[1]; R.face=a[2]; R.on=a[3]; R.tsid=a[4]; { const wr=R.rest; R.rest=a[6]||0; const nw=performance.now(); if(R.rest&&!wr) R.say={txt:MAR_SAY[(Math.random()*MAR_SAY.length)|0],until:nw+2400}; else if(a[3]&&!was) R.say={txt:MAR_GO[(Math.random()*MAR_GO.length)|0],until:nw+2200}; } if(!R.init||(a[3]&&!was)){ R.x=a[0]; R.y=a[1]; R.init=1; }
+      if(a[3]&&a[5]!==R.msg){ R.msg=a[5]; const id=a[4]?jankoIdOf(a[4]):null, pp=id&&players.find(x=>x.id===id); vib([100,50,100,50,100]); showToast('MARIJA IZ NEMAČKE JURI '+(pp?pp.name.toUpperCase():'?')+'!'); beep(330,.12,'square',.07); beep(440,.14,'square',.07,.12); beep(330,.18,'square',.07,.28); } } }
   if(s.st!==prev||newMatch) V.stAt=now;
   const prevT=V.trees; V.trees=s.tr.map(([id,x,y,d])=>({id,x,y,d}));
   if(!newMatch&&prevT) V.trees.forEach(t=>{ if(t.d){ const p=prevT.find(q=>q.id===t.id); if(p&&!p.d) jankoTreeFall(t); } });      // drvo pada
   V.bushes=(s.bu||[]).map(([x,y])=>({x,y}));
-  const J=V.j, [jx,jy,jm,jt,jf,jr,jsi,jsn,jse,jtr]=s.j;
+  const J=V.j, [jx,jy,jm,jt,jf,jr,jsi,jsn,jse,jtr,jst]=s.j;
   if(!J.init||newMatch){ J.x=jx; J.y=jy; J.init=1; }
   J.tx=jx; J.ty=jy; J.face=jf; J.tsid=jt;
   if(jm===1&&J.mode!==1&&!newMatch){ beep(210,.2,'sawtooth',.07); beep(160,.25,'sawtooth',.07,.15); }   // Janko je cuo!
   if((jtr||0)>0&&!(J.trap>0)&&!newMatch){ J.bleedUntil=now+18000; jankoBloodSplash(jx,jy); V.shake=Math.max(V.shake,.4); beep(180,.07,'square',.09); beep(90,.12,'sawtooth',.08,.05); }
   J.mode=jm; J.rest=jr; J.seen=jse; J.trap=jtr||0;
+  { const st0=J.stun||0; J.stun=jst||0; if(J.stun>0&&!(st0>0)&&!newMatch){ sfx('hit'); vib([50,30,90]); beep(1200,.08,'triangle',.07); beep(800,.12,'triangle',.07,.08); V.shake=Math.max(V.shake,.3); } }
   { const old=new Map((V.traps||[]).map(t=>[t.x+','+t.y,t.t])); V.traps=(s.tp||[]).map(([x,y,sid])=>({x,y,sid,t:old.get(x+','+y)||now})); }
   if(newMatch||!J.init2){ J.sayN=jsn; J.init2=1; J.say=null; }
   else if(jsn!==J.sayN){ J.sayN=jsn; if(jsi>=0){ J.say={txt:JK_SAY[jsi],until:now+(jsi>6?1900:3000)}; if(jsi===9){ sfx('hit'); beep(90,.12,'sawtooth',.08); beep(60,.2,'square',.07,.1); } jankoTalk(Math.hypot(V.me.x-J.x,V.me.y-J.y)); } }
   const seen=new Set();
-  s.p.forEach(([sid,x,y,f,wins,ch,pg,hid,tl,wc,wn])=>{
+  s.p.forEach(([sid,x,y,f,wins,ch,pg,hid,tl,wc,wn,sn])=>{
     const id=jankoIdOf(sid); if(!id) return;
     let o=V.pl.get(sid); if(!o){ o={sid,id,x,y,tx:x,ty:y,f:0,wins:0,run:0,face:1,ch:0,pg:0,nr:0,wn:wn||0}; V.pl.set(sid,o); }
     seen.add(sid);
     if(f===2&&o.f===1) jankoDeathFx(o,id===myId);
-    o.f=f; o.wins=wins; o.ch=ch; o.pg=pg; o.hid=hid; o.tl=tl; o.wc=wc||0;
+    if(f===1&&o.f===2&&id===myId){ V.me.x=x; V.me.y=y; }
+    o.f=f; o.wins=wins; o.ch=ch; o.pg=pg; o.hid=hid; o.tl=tl; o.wc=wc||0; o.sn=sn||0;
     if((wn||0)>o.wn) jankoWhistleFx(o,id===myId); o.wn=wn||0;
     if(id===myId){ if(newMatch&&f===1){ V.me.x=x; V.me.y=y; } }
     else { o.tx=x; o.ty=y; if(newMatch){ o.x=x; o.y=y; } }
@@ -4057,7 +4483,7 @@ function jankoTalk(d){ const v=Math.max(.012,.05*(1-d/600)); for(let i=0;i<5;i++
 function jankoBushAt(x,y){ for(const b of JV.bushes) if(Math.hypot(b.x-x,b.y-y)<JT.BR) return b; return null; }
 function jankoTreeFall(t){
   const V=JV; if(!V.falls) V.falls=[]; V.falls.push({x:t.x,y:t.y,t:performance.now(),dir:(t.id%2?1:-1),hit:0});
-  beep(320,.08,'sawtooth',.05); beep(250,.1,'sawtooth',.05,.08); beep(190,.12,'sawtooth',.05,.18);                    // pucketanje
+  beep(320,.08,'sawtooth',.05); beep(250,.1,'sawtooth',.05,.08); beep(190,.12,'sawtooth',.05,.18); vib([40,40,40,40,160]);                    // pucketanje
 }
 function jankoDrawFall(c,fl,age){
   const V=JV, k=Math.min(1,age/1.0), a=fl.dir*(k*k*1.5);
@@ -4112,7 +4538,7 @@ function jankoBoard(){
   const V=JV; if(!V) return;
   const rows=[...V.pl.values()].map(o=>{ const p=players.find(x=>x.id===o.id); return {sid:o.sid,id:o.id,name:p?p.name:'?',look:p?p.look:null,f:o.f,wins:o.wins,col:MCOL[(V.cols[o.sid]||0)%10]}; }).sort((a,b)=>a.sid-b.sid);
   const alive=rows.filter(r=>r.f===1).length, part=rows.filter(r=>r.f!==0).length;
-  $('jgTag').textContent=V.st===4?'KRAJ MEČA':(V.st===2?'SEČI DRVO!':'SPREMI SE');
+  $('jgTag').textContent=V.st===4?'KRAJ MEČA':(V.st===2?'SEČI BADNJAK!':'SPREMI SE');
   $('jgTag2').textContent='ŽIVI: '+alive+'/'+part;
   const key=rows.map(r=>r.id+r.f+r.wins+r.name+r.col).join('|')+myId;
   if(key===V.bkey) return; V.bkey=key;
@@ -4127,10 +4553,10 @@ function jankoBoard(){
 function jankoSendPos(){
   const V=JV; if(!V) return;
   const o=V.pl.get(V.mySid); if(!o||o.f!==1||V.st!==2) return;
-  const c=JKK.c?1:0, b=JKK.t?1:0, w=JKK.w?1:0; if(w) JKK.w=0;
+  const c=JKK.c?1:0, b=JKK.t?1:0, w=JKK.w?1:0, sn=((JKK.sn||JKK.js<0)&&!c)?1:0; if(w) JKK.w=0;
   if(b&&o.tl) JKK.t=0;                                       // jedan pritisak = jedan kapan
-  if(isHost){ const q=JK&&JK.pl[myId]; if(q){ q.x=V.me.x; q.y=V.me.y; q.cw=c; if(b) q.bt=1; if(w) q.wb=1; } }
-  else if(hostConn&&hostConn.open) hostConn.send({t:'jp',x:Math.round(V.me.x),y:Math.round(V.me.y),c,b,w});
+  if(isHost){ const q=JK&&JK.pl[myId]; if(q){ q.x=V.me.x; q.y=V.me.y; q.cw=c; q.sn=sn; if(b) q.bt=1; if(w) q.wb=1; } }
+  else if(hostConn&&hostConn.open) hostConn.send({t:'jp',x:Math.round(V.me.x),y:Math.round(V.me.y),c,b,w,s:sn});
 }
 function jankoFrame(t){
   const V=JV; if(!V) return;
@@ -4141,11 +4567,11 @@ function jankoFrame(t){
 }
 function jankoUpdate(dt){
   const V=JV, me=V.me, mo=V.pl.get(V.mySid), J=V.j, now=performance.now(), kk=1-Math.pow(.7,dt*60);     // kk: glatko pracenje nezavisno od FPS-a
-  me.moving=0; me.swing=0; me.dirx=0; me.diry=0;
+  me.moving=0; me.swing=0; me.dirx=0; me.diry=0; me.sn=((JKK.sn||JKK.js<0)&&!JKK.c&&mo&&mo.f===1&&V.st===2)?1:0; me.spr=(!me.sn&&JKK.js>0&&!JKK.c)?1:0;
   if(mo&&mo.f===1&&V.st===2){
-    let dx=JKK.r-JKK.l, dy=JKK.d-JKK.u, mag=1;
-    if(JKK.ax||JKK.ay){ dx=JKK.ax; dy=JKK.ay; mag=Math.min(1,Math.hypot(dx,dy)); }          // dzojstik: sto dalje, to brze
-    if(dx||dy){ const n=Math.hypot(dx,dy); dx/=n; dy/=n; me.dirx=dx*mag; me.diry=dy*mag; me.x+=dx*JT.PSPD*mag*dt; me.y+=dy*JT.PSPD*mag*dt; if(Math.abs(dx)>.2) me.face=dx>0?1:-1; me.run+=dt*14; me.moving=1; }
+    let dx=JKK.r-JKK.l, dy=JKK.d-JKK.u, mag=1; const snk=me.sn?JT.SNEAK:(me.spr?JT.SPRINT:1);
+    if(JKK.ax||JKK.ay){ dx=JKK.ax; dy=JKK.ay; mag=1; }          // dzojstik: sto dalje, to brze
+    if(dx||dy){ const n=Math.hypot(dx,dy); dx/=n; dy/=n; me.dirx=dx*mag*snk; me.diry=dy*mag*snk; me.x+=dx*JT.PSPD*mag*snk*dt; me.y+=dy*JT.PSPD*mag*snk*dt; if(Math.abs(dx)>.2) me.face=dx>0?1:-1; me.run+=dt*14*(me.sn?.6:(me.spr?1.35:1)); me.moving=1; }
     V.trees.forEach(tr=>{ if(tr.d) return; const ex=me.x-tr.x, ey=me.y-tr.y, d=Math.hypot(ex,ey); if(d<13&&d>.01){ me.x=tr.x+ex/d*13; me.y=tr.y+ey/d*13; } });   // stablo je cvrsto
     me.x=jc(me.x,14,JT.W-14); me.y=jc(me.y,44,JT.H-24);
     if(isHost&&JK&&JK.pl[myId]){ JK.pl[myId].x=me.x; JK.pl[myId].y=me.y; }
@@ -4163,12 +4589,13 @@ function jankoUpdate(dt){
   { const puff=(o,x,y,big)=>{ o.dd=(o.dd||0)-dt; if(o.dd>0) return; o.dd=big?.2:.14; o.ps=-(o.ps||1); if(!V.prints) V.prints=[]; V.prints.push({x:x+o.ps*(big?7:4),y:y+1,t:now,w:big?9:6,h:big?5:3}); if(V.prints.length>260) V.prints.shift();      // otisci u snegu + prasina
       for(let i=0;i<(big?3:2);i++) V.fx.push({x:x+(Math.random()-.5)*10,y:y-1,vx:(Math.random()-.5)*34,vy:-(8+Math.random()*22),g:30,life:.4,max:.4,col:i%2?'#ffffff':'#b8c8e0',sz:big?4:3}); };
     if(V.st===2){
-      if(me.moving&&mo&&mo.f===1) puff(me,me.x,me.y);
-      V.pl.forEach(o=>{ if(o.sid!==V.mySid&&o.f===1&&o.moving) puff(o,o.x,o.y); });
+      if(me.moving&&mo&&mo.f===1&&!me.sn) puff(me,me.x,me.y);
+      V.pl.forEach(o=>{ if(o.sid!==V.mySid&&o.f===1&&o.moving&&!o.sn) puff(o,o.x,o.y); });
       if(J.mv&&J.mode===1&&J.trap<=0) puff(J,J.x,J.y,true);
     } }
   // Janko
   const jdx=J.tx-J.x, jdy=J.ty-J.y; J.x+=jdx*kk; J.y+=jdy*kk; J.mv=Math.hypot(jdx,jdy)>.8;
+  if(V.mar){ const R=V.mar, mx=R.tx-R.x, my=R.ty-R.y; R.x+=mx*kk; R.y+=my*kk; R.mv=Math.hypot(mx,my)>.8; if(R.mv&&!R.rest) R.run+=dt*13; { const ms=Math.floor(R.run/Math.PI); if(R.stp===undefined) R.stp=ms; if(ms!==R.stp){ R.stp=ms; if(R.mv&&R.on&&V.st===2){ const d=Math.hypot(V.me.x-R.x,V.me.y-R.y); if(d<320){ V.shake=Math.max(V.shake,.24*(1-d/320)); beep(52,.08,'sine',Math.max(.01,.07*(1-d/320))); for(let i=0;i<3;i++) V.fx.push({x:R.x+(Math.random()-.5)*22,y:R.y-1,vx:(Math.random()-.5)*50,vy:-(10+Math.random()*24),g:30,life:.4,max:.4,col:i%2?'#ffffff':'#b8c8e0',sz:4}); } } } } }
   if(J.mv) J.run+=dt*(J.mode===1?15:8);
   { const stp=Math.floor(J.run/Math.PI); if(J.stp===undefined) J.stp=stp;                  // Jankov korak potresa kameru kad je blizu
     if(stp!==J.stp){ J.stp=stp; if(J.mv&&J.mode===1&&!J.rest&&J.trap<=0&&V.st===2){ const d=Math.hypot(me.x-J.x,me.y-J.y); if(d<260) V.shake=Math.max(V.shake,.16*(1-d/260)); } } }
@@ -4178,7 +4605,7 @@ function jankoUpdate(dt){
     else if(J.mv&&now<(J.bleedUntil||0)){ J.fd=(J.fd||0)+Math.hypot(jdx,jdy)*kk; if(J.fd>=24){ J.fd=0; J.side=-(J.side||1); jankoBlood(J.x,J.y+J.side*5,'foot',J.face); } }   // krvave stope
   }
   if(J.mode===1&&V.st===2){                                 // tup tup tup: sto je blize, to glasnije
-    J.th-=dt; if(J.th<=0){ J.th=.3; const d=Math.hypot(me.x-J.x,me.y-J.y); beep(48+Math.random()*10,.09,'sine',Math.max(.012,.075*(1-d/600))); }
+    J.th-=dt; if(J.th<=0){ J.th=.3; const d=Math.hypot(me.x-J.x,me.y-J.y); beep(48+Math.random()*10,.09,'sine',Math.max(.012,.075*(1-d/600))); if(d<170) vib(d<90?[45,70,45]:30); }
   }
   // seckanje: zvucni talasi + iverje
   V.pl.forEach(o=>{
@@ -4207,6 +4634,47 @@ function jankoUpdate(dt){
   if(V.shake>0) V.shake=Math.max(0,V.shake-dt*1.6);
   if(V.st===1){ const n=Math.max(1,Math.ceil((V.tmEnd-now)/1000)); if(n!==V.lastCd){ V.lastCd=n; sfx('tick'); } } else V.lastCd=-1;
 }
+var MAR_SPR=null;
+const MAR_PX=["......KKKKKKKKKK......",".....KYYYYYYYYYYK.....","....KYYYYYYYYYYYYK....","....KYYSSSSSSSSYYK....","....KYYSEESSEESYYK....","....KyYSSSSSSSSYyK....","....KyYSSMMMMSSYyK....","....KyKSSSSSSSSKyK....",".....KyKKSSSSKKyK.....","..KWWKBBBBBBBBBBKWWK..",".KWSWKBBBRRBBBBBKWSWK.","KSSKBBBBBBBBBBBBBBKSSK","KKKBBBBBBBBBBBBBBBBKKK",".KBBBBBBWWWWWWBBBBBBK.","KBBBBBBWWWWWWWWBBBBBBK","KBBBBBBWWWWWWWWBBBBBBK","KBBBBBBBWWWWWWBBBBBBBK","..KKKKKKKKKKKKKKKKKK..","....KSSSK....KSSSK....","...KXXXXK....KXXXXK..."];
+const MAR_COL={K:'#0d0a1a',Y:'#ffe08a',y:'#e0b050',S:'#ffccaa',E:'#1a0f0a',M:'#c0392b',B:'#2a5fb8',R:'#ff004d',W:'#fff1e8',X:'#6b3f1e'};
+const MAR_SAY=['UF... STANI MALO!','ZADIHALA SAM SE...','AAAJ, SRCE MI LUPA!','OOOF... NE MOGU VIŠE!'];
+const MAR_GO=['ĐOLEEEE!','STAJ, DETE!','NEĆEŠ MI POBEĆI!'];
+function jankoBubble(c,x,y,txt){
+  const V=JV; c.font="11px 'Pixelify Sans',monospace"; c.textAlign='center'; c.textBaseline='middle';
+  let lines=[txt];
+  if(txt.length>18){ const mid=txt.length/2; let cut=-1; for(let i=1;i<txt.length;i++) if(txt[i]===' '&&(cut<0||Math.abs(i-mid)<Math.abs(cut-mid))) cut=i; if(cut>0) lines=[txt.slice(0,cut),txt.slice(cut+1)]; }
+  const bw=Math.max(...lines.map(l=>c.measureText(l).width))+16, bh=lines.length*14+10;
+  const bx=jc(x-bw/2,V.cam.x+4,V.cam.x+JT.VW-bw-4), by=y-bh-7, px=jc(x,bx+8,bx+bw-8);
+  c.fillStyle='#2a1030'; c.fillRect(bx-2,by-2,bw+4,bh+4); c.fillRect(px-4,by+bh,8,4); c.fillRect(px-2,by+bh+4,4,3);
+  c.fillStyle='#fff1e8'; c.fillRect(bx,by,bw,bh); c.fillRect(px-3,by+bh,6,3); c.fillRect(px-1,by+bh+3,2,3);
+  c.fillStyle='#2a1030'; lines.forEach((l,i)=>c.fillText(l,bx+bw/2,by+12+i*14));
+}
+function jankoDrawMarija(c,R,t){
+  if(!MAR_SPR){ MAR_SPR=document.createElement('canvas'); MAR_SPR.width=44; MAR_SPR.height=40; const g=MAR_SPR.getContext('2d'); MAR_PX.forEach((row,y)=>[...row].forEach((ch,x)=>{ const col=MAR_COL[ch]; if(col){ g.fillStyle=col; g.fillRect(x*2,y*2,2,2); } })); }
+  const x=Math.round(R.x), y=Math.round(R.y), rest=!!R.rest, mv=!!R.mv&&!rest, s=Math.sin(R.run), st=Math.abs(s), br=Math.sin(t/85), bob=mv?st*4:0;
+  c.fillStyle='rgba(0,0,0,.35)'; c.beginPath(); c.ellipse(x,y+2,21-bob*.8+(rest?br*1.2:0),6-bob*.2,0,0,6.283); c.fill();
+  c.save(); c.translate(x,y); if(R.face<0) c.scale(-1,1);
+  const lA=mv?Math.max(0,s)*6:0, lB=mv?Math.max(0,-s)*6:0, lxA=mv?s*4:0, lxB=mv?-s*4:0;
+  c.drawImage(MAR_SPR,6,36,12,4,-16+lxA,-4-lA,12,4);                 // noge (zasebno, naizmenicno)
+  c.drawImage(MAR_SPR,26,36,12,4,4+lxB,-4-lB,12,4);
+  c.save(); c.translate(0,-4-bob);
+  c.rotate(mv?s*.06+.05:(rest?.22+br*.015:Math.sin(t/520)*.012));    // gega se; kad je umorna, nagne se napred
+  c.scale(1+(mv?(1-st)*.06:0)+(rest?br*.035:0),1+(mv?st*.05-.02:0)+(rest?-br*.035:Math.sin(t/430)*.012));
+  const aw=mv?s*.9:(rest?-.55:Math.sin(t/520)*.06);
+  c.save(); c.translate(-12,-18); c.rotate(aw); c.drawImage(MAR_SPR,0,18,12,6,-10,0,12,6); c.restore();      // ruke se njisu
+  c.save(); c.translate(12,-18); c.rotate(-aw); c.drawImage(MAR_SPR,32,18,12,6,-2,0,12,6); c.restore();
+  const jg=mv?Math.sin(R.run*2+1.2)*1.6:(rest?br*.8:0);                                                     // stomak se klati
+  c.drawImage(MAR_SPR,12,18,20,6,-10,-18,20,6);
+  c.drawImage(MAR_SPR,0,24,44,12,-22,-12,44,12+Math.round(jg));
+  c.save(); c.translate(0,-18); c.rotate(mv?-s*.05:(rest?.28:0));                                           // glava poskakuje
+  c.drawImage(MAR_SPR,0,0,44,18,-22,-18+(mv?-Math.abs(Math.sin(R.run+.9))*2:(rest?3:0)),44,18); c.restore();
+  c.restore(); c.restore();
+  const fy=y-(rest?54:58)-bob;
+  if(rest){ for(let i=0;i<3;i++){ const k=((t/650)+i/3)%1; c.fillStyle='#0d0a1a'; c.fillRect(x+(i-1)*13-1,y-48+k*20-1,5,6); c.fillStyle='#8fd0ff'; c.fillRect(x+(i-1)*13,y-48+k*20,3,4); } }
+  c.fillStyle='#0d0a1a'; c.fillRect(x-39,fy,8,2); c.fillStyle='#ff004d'; c.fillRect(x-39,fy+2,8,2); c.fillStyle='#ffe75a'; c.fillRect(x-39,fy+4,8,2);
+  mtxt(c,rest?'MARIJA ...':'MARIJA',x+4,y-(rest?46:52)-bob,8,rest?'#8fd0ff':'#ff77a8');
+  if(R.say&&performance.now()<R.say.until) jankoBubble(c,x,fy-6,R.say.txt);
+}
 function jankoDrawTrap(c,x,y,closed,col){
   c.fillStyle='rgba(60,80,120,.3)'; c.beginPath(); c.ellipse(x,y+4,17,6,0,0,6.283); c.fill();
   c.fillStyle='#0d0a1a'; c.fillRect(x-14,y-3,28,8);                                       // ploca
@@ -4230,7 +4698,7 @@ function jankoDrawTrap(c,x,y,closed,col){
 function jankoDrawBush(c,b){
   const x=b.x, y=b.y, V=JV, pn=performance.now(); let rs=0;
   const chk=(px,py,mv)=>{ if(mv&&Math.hypot(px-x,py-y)<JT.BR+12) rs=1; };                       // neko se krece kroz grm: sustanje
-  chk(V.me.x,V.me.y,V.me.moving); V.pl.forEach(o=>{ if(o.sid!==V.mySid&&o.f===1) chk(o.x,o.y,o.moving); }); chk(V.j.x,V.j.y,V.j.mv);
+  chk(V.me.x,V.me.y,V.me.moving&&!V.me.sn); V.pl.forEach(o=>{ if(o.sid!==V.mySid&&o.f===1) chk(o.x,o.y,o.moving&&!o.sn); }); chk(V.j.x,V.j.y,V.j.mv);
   c.save(); c.translate(rs?Math.sin(pn/38)*1.6:0,0); c.translate(x,y); c.transform(1,0,Math.sin(pn/1100+x*.05)*.02+(rs?Math.sin(pn/45)*.05:0),1,0,0); c.translate(-x,-y);
   c.fillStyle='rgba(60,80,120,.3)'; c.beginPath(); c.ellipse(x,y+4,32,9,0,0,6.283); c.fill();
   const rows=[[-22,14],[-15,22],[-8,27],[-1,27],[6,20]];
@@ -4279,19 +4747,19 @@ function jankoDrawTree(c,tr,shake,fall){
   c.fillStyle='#fff'; c.fillRect(x-3+sx,y-88,6,3);                                              // kapica na vrhu
   c.restore();
 }
-function jankoDrawPl(c,o,x,y,face,isMe,t,hid){ if(hid) c.globalAlpha=.42; jankoDrawPl0(c,o,x,y,face,isMe,t); c.globalAlpha=1; }
+function jankoDrawPl(c,o,x,y,face,isMe,t,hid){ c.globalAlpha=hid?.42:((isMe?JV.me.sn:o.sn)?.7:1); jankoDrawPl0(c,o,x,y,face,isMe,t); c.globalAlpha=1; }
 function jankoDrawPl0(c,o,x,y,face,isMe,t){
   const V=JV, col=MCOL[(V.cols[o.sid]||0)%10], spr=jankoSprOf(o), mvg=isMe?V.me.moving:o.moving, ph=isMe?V.me.run:o.run, s=Math.sin(ph);
   const fs=(isMe?V.me.fs:o.fs); const fsx=fs===undefined?face:fs;
   const st=Math.abs(s), sw=o.ch?Math.abs(Math.sin(t/75)):0;             // st = korak, sw = zamah sekire (1 = udarac)
-  const bob=mvg?st*3.2:0, idle=(!mvg&&!o.ch)?Math.sin(t/330+o.sid*1.7):0;
-  const lean=(mvg?.11:0)+(o.ch?sw*.2-.04:0);                            // naginje se u smeru gledanja
+  const bob=mvg?st*(o.sn||(isMe&&V.me.sn)?1.2:3.2):0, idle=(!mvg&&!o.ch)?Math.sin(t/330+o.sid*1.7):0;
+  const lean=(mvg?.11:0)+((isMe?V.me.sn:o.sn)?.12:0)+(o.ch?sw*.2-.04:0);                            // naginje se u smeru gledanja
   const sqx=1+(mvg?(1-st)*.05:0)+(o.ch?sw*.05:0)-idle*.02, sqy=1+(mvg?st*.05-.02:0)-(o.ch?sw*.07:0)+idle*.035;
-  const hop=o.ch?sw*2.5:0;                                              // pri udarcu se spusti u kolena
+  const hop=o.ch?sw*2.5:0, sk=isMe?V.me.sn:o.sn;                                              // pri udarcu se spusti u kolena
   c.fillStyle=col+'66'; c.beginPath(); c.ellipse(x,y+3,17-bob*.9+(o.ch?sw*2:0),5-bob*.2,0,0,6.283); c.fill();
   const lA=mvg?s*5:0, lB=mvg?-s*5:0, liA=mvg?Math.max(0,s)*3.5:0, liB=mvg?Math.max(0,-s)*3.5:0, sp=o.ch?2:0;     // noge: naizmenicni koraci
   c.fillStyle=col; c.fillRect(Math.round(x-9+lA-sp),Math.round(y-6-liA),6,6); c.fillRect(Math.round(x+3+lB+sp),Math.round(y-6-liB),6,6);
-  c.save(); c.translate(x,y-6-bob+hop); c.scale(fsx,1); c.rotate(lean+(mvg?s*.035:0)); c.scale(sqx,sqy); c.drawImage(spr,-23.9,-43.9,47.8,47.8); c.restore();
+  c.save(); c.translate(x,y-6-bob+hop); c.scale(fsx,1); c.rotate(lean+(mvg?s*.035:0)); c.scale(sqx*(sk?1.06:1),sqy*(sk?.82:1)); c.drawImage(spr,-23.9,-43.9,47.8,47.8); c.restore();
   if(o.ch){                                                   // sekira
     c.save(); c.translate(x+face*(16+sw*4),y-20+hop+sw*3); c.rotate(face*(-.6+sw*1.6));
     c.scale(face>0?1:-1,1);
@@ -4377,6 +4845,7 @@ function jankoDraw(t){
     items.push({y:bu?Math.min(y,bu.y-1):y,f:()=>jankoDrawPl(c,o,x,y,face,isMe,t,!!bu)});
   });
   items.push({y:J.y,f:()=>jankoDrawJanko(c,t)});
+  if(V.mar&&V.mar.on&&V.st===2) items.push({y:V.mar.y,f:()=>jankoDrawMarija(c,V.mar,t)});
   items.sort((a,b)=>a.y-b.y).forEach(i=>i.f());
   V.fx.forEach(p=>{ c.globalAlpha=Math.max(0,p.life/p.max); c.fillStyle=p.col; c.fillRect(p.x,p.y,p.sz,p.sz); }); c.globalAlpha=1;
   (V.notes||[]).forEach(n=>{ const x=Math.round(n.x), y=Math.round(n.y); c.globalAlpha=Math.max(0,Math.min(1,n.life/n.max*1.6));
@@ -4385,12 +4854,26 @@ function jankoDraw(t){
   c.globalAlpha=1;
   c.restore();
   // strelica ka Janku kad je van ekrana, a juri
-  if(J.mode===1&&V.st===2){
+  if(false&&J.mode===1&&V.st===2){
     const sx=J.x-cx, sy=J.y-cy;
     if(sx<0||sx>W||sy<0||sy>H){ const ang=Math.atan2(sy-H/2,sx-W/2), ex=jc(W/2+Math.cos(ang)*1000,18,W-18), ey=jc(H/2+Math.sin(ang)*1000,40,H-18);
       c.save(); c.translate(ex,ey); c.rotate(ang); c.fillStyle=(((t/160)|0)%2)?'#4682ff':'#ff004d'; c.beginPath(); c.moveTo(12,0); c.lineTo(-8,-9); c.lineTo(-8,9); c.closePath(); c.fill(); c.restore(); }
   }
   c.fillStyle='rgba(255,255,255,.9)'; V.snow.forEach(f=>c.fillRect(f.x,f.y,f.z,f.z));
+  // ===== NOC: sve je mracno, svako nosi svoju lampu =====
+  if(!V.night){ V.night=document.createElement('canvas'); V.night.width=W; V.night.height=H; }
+  { const ng=V.night.getContext('2d'), R=JT.LAMP, lamps=[];
+    V.pl.forEach(o=>{ if(o.f!==1) return; const isMe=o.sid===V.mySid; lamps.push([(isMe?V.me.x:o.x)-cx,(isMe?V.me.y:o.y)-cy-10,(isMe?V.me.sn:o.sn)?.55:1]); });
+    ng.globalCompositeOperation='source-over'; ng.clearRect(0,0,W,H); ng.fillStyle='rgba(1,2,10,.985)'; ng.fillRect(0,0,W,H);
+    ng.globalCompositeOperation='destination-out';
+    lamps.forEach(([lx,ly,lr])=>{ const fl=1+Math.sin(now/130+lx)*.025, r=R*(lr||1)*fl, g=ng.createRadialGradient(lx,ly,r*.1,lx,ly,r); g.addColorStop(0,'rgba(0,0,0,1)'); g.addColorStop(.4,'rgba(0,0,0,.85)'); g.addColorStop(1,'rgba(0,0,0,0)'); ng.fillStyle=g; ng.fillRect(lx-r,ly-r,r*2,r*2); });
+    ng.globalCompositeOperation='source-over';
+    c.drawImage(V.night,0,0,W,H);
+    lamps.forEach(([lx,ly,lr])=>{ const RR=R*(lr||1), g=c.createRadialGradient(lx,ly,2,lx,ly,RR); g.addColorStop(0,'rgba(255,214,120,.2)'); g.addColorStop(1,'rgba(255,214,120,0)'); c.fillStyle=g; c.fillRect(lx-RR,ly-RR,RR*2,RR*2); });
+    if(J.stun>0&&V.st===2){ const sx=J.x-cx, sy=J.y-cy-36; for(let i=0;i<3;i++){ const a=now/220+i*2.094; c.fillStyle='#0d0a1a'; c.fillRect(Math.round(sx+Math.cos(a)*16)-3,Math.round(sy+Math.sin(a)*5)-3,7,7); c.fillStyle='#ffe75a'; c.fillRect(Math.round(sx+Math.cos(a)*16)-2,Math.round(sy+Math.sin(a)*5)-2,5,5); } }
+  }
+  { const ar=(px,py,c1,c2)=>{ const sx=px-cx, sy=py-cy; if(sx>=0&&sx<=W&&sy>=0&&sy<=H) return; const ang=Math.atan2(sy-H/2,sx-W/2), ex=jc(W/2+Math.cos(ang)*1000,18,W-18), ey=jc(H/2+Math.sin(ang)*1000,40,H-18); c.save(); c.translate(ex,ey); c.rotate(ang); c.fillStyle=(((t/160)|0)%2)?c1:c2; c.beginPath(); c.moveTo(12,0); c.lineTo(-8,-9); c.lineTo(-8,9); c.closePath(); c.fill(); c.restore(); };
+    if(V.st===2){ if(J.mode===1) ar(J.x,J.y,'#4682ff','#ff004d'); if(V.mar&&V.mar.on) ar(V.mar.x,V.mar.y,'#ff77a8','#ffe75a'); } }
   if(J.mode===1&&V.st===2){ c.fillStyle=(((t/160)|0)%2?'rgba(70,130,255,':'rgba(255,0,77,')+(.06+.04*Math.sin(t/120))+')'; c.fillRect(0,0,W,H); }
   if(!V.vig){ const mk=(rgb,a)=>{ const v=document.createElement('canvas'); v.width=W; v.height=H; const g=v.getContext('2d'), gr=g.createRadialGradient(W/2,H/2,H*.32,W/2,H/2,W*.62); gr.addColorStop(0,'rgba('+rgb+',0)'); gr.addColorStop(1,'rgba('+rgb+','+a+')'); g.fillStyle=gr; g.fillRect(0,0,W,H); return v; }; V.vig=mk('10,8,30',.5); V.vigR=mk('255,0,40',.75); }
   c.drawImage(V.vig,0,0);
@@ -4398,10 +4881,12 @@ function jankoDraw(t){
   if(V.st>=1) jankoMini(c,cx,cy);
   // natpisi
   const mo=V.pl.get(V.mySid), mf=mo?mo.f:0, tl=Math.max(0,(V.tmEnd-now)/1000), since=(now-V.stAt)/1000;
-  if(V.st===1){ jPanel(c,44,220); mtxt(c,'MEČ '+V.n,W/2,70,14,'#c6b8ea'); { const fr=tl-Math.floor(tl); mtxt(c,String(Math.max(1,Math.ceil(tl))),W/2,150,Math.round(56+fr*fr*34),'#ffe75a'); } mtxt(c,'POSECI DRVO!',W/2,214,16,'#fff1e8'); mtxt(c,'A DA JANKO NE ČUJE...',W/2,244,11,'#ff77a8'); }
+  if(V.st===1){ jPanel(c,44,220); mtxt(c,'MEČ '+V.n,W/2,70,14,'#c6b8ea'); { const fr=tl-Math.floor(tl); mtxt(c,String(Math.max(1,Math.ceil(tl))),W/2,150,Math.round(56+fr*fr*34),'#ffe75a'); } mtxt(c,'POSECI BADNJAK!',W/2,214,16,'#fff1e8'); mtxt(c,'A DA JANKO NE ČUJE...',W/2,244,11,'#ff77a8'); }
   else if(V.st===2){
-    jPanel(c,0,30); mtxt(c,Math.ceil(tl)+'s',W-34,15,10,'#c6b8ea');
-    if(since<2.4){ c.globalAlpha=Math.min(1,2.4-since); jPanel(c,84,154); mtxt(c,'SEČI DRVO!',W/2,110,32+Math.round(Math.max(0,.35-since)*90),'#c3f45f'); mtxt(c,'ČIM ZAPOČNEŠ, JANKO ČUJE',W/2,156,11,'#ff77a8'); mtxt(c,'GRMLJE TE SAKRIVA',W/2,180,11,'#c3f45f'); mtxt(c,'F = KAPAN (JEDAN)',W/2,204,11,'#ffe75a'); mtxt(c,'V = ZVIZDUK (NA 30s)',W/2,226,11,'#8fd0ff'); c.globalAlpha=1; }
+    jPanel(c,0,30); { const sc=Math.ceil(tl); mtxt(c,V.inf?'BEZ VREMENA':Math.floor(sc/60)+':'+String(sc%60).padStart(2,'0'),W-(V.inf?54:34),15,10,'#c6b8ea'); }
+    if(since<2.4){ c.globalAlpha=Math.min(1,2.4-since); jPanel(c,84,176); mtxt(c,'SEČI BADNJAK!',W/2,110,32+Math.round(Math.max(0,.35-since)*90),'#c3f45f'); mtxt(c,'ČIM ZAPOČNEŠ, JANKO ČUJE',W/2,156,11,'#ff77a8'); mtxt(c,'KAPAN OMAMI JANKA 5s',W/2,180,11,'#ffe75a'); mtxt(c,'F = KAPAN (JEDAN)',W/2,204,11,'#ffe75a'); mtxt(c,'V = ZVIZDUK (NA 30s)',W/2,226,11,'#8fd0ff'); mtxt(c,'X / SHIFT = ŠUNJANJE',W/2,248,11,'#c3f45f'); c.globalAlpha=1; }
+    else if(V.mar&&V.mar.on&&V.mar.tsid===V.mySid) mtxt(c,'MARIJA IZ NEMAČKE TE JURI!',W/2,15,11,'#ff77a8');
+    else if(J.stun>0) mtxt(c,'JANKO JE OMAMLJEN! '+Math.ceil(J.stun)+'s',W/2,15,12,'#ffe75a');
     else if(J.trap>0) mtxt(c,'JANKO JE U KAPANU! '+Math.ceil(J.trap)+'s',W/2,15,12,'#ffe75a');
     else if(J.mode===1) mtxt(c,J.seen?'JANKO TE VIDI!':'JANKO ČUJE!',W/2,15,12+(((t/140)|0)%2),'#ff004d');
     else if(J.mode===2) mtxt(c,'JANKO TRAŽI...',W/2,15,12,'#ffe75a');
@@ -4410,13 +4895,14 @@ function jankoDraw(t){
     const r=V.res||{win:[]}; c.fillStyle='rgba(18,14,29,.68)'; c.fillRect(0,40,W,250);
     if(r.win.length===1){
       const o=V.pl.get(r.win[0]);
-      mtxt(c,'DRVO JE PALO!',W/2,76+Math.round(Math.sin(since*6)*3),22,'#ffe75a');
-      if(o){ c.drawImage(jankoSprOf(o),W/2-50,96-Math.round(Math.abs(Math.sin(since*5))*12),99,99); const p=players.find(x=>x.id===o.id); mtxt(c,(p?p.name:'?'),W/2,214,18,'#c3f45f'); mtxt(c,'POBEDE: '+o.wins,W/2,244,10,'#c6b8ea'); }
-    } else { mtxt(c,'JANKO POBEĐUJE',W/2+Math.round(Math.sin(since*40)*(since<1?3:0)),100,24,'#ff004d'); mtxt(c,'NIKO NIJE POSEKAO DRVO',W/2,150,11,'#fff1e8'); }
+      mtxt(c,(r.cm?'POBEDNIK!':'BADNJAK JE PAO!'),W/2,76+Math.round(Math.sin(since*6)*3),22,'#ffe75a');
+      if(o){ c.drawImage(jankoSprOf(o),W/2-50,96-Math.round(Math.abs(Math.sin(since*5))*12),99,99); const p=players.find(x=>x.id===o.id); mtxt(c,(p?p.name:'?'),W/2,214,18,'#c3f45f'); mtxt(c,(r.cm?'BADNJAKA: ':'POBEDE: ')+o.wins,W/2,244,10,'#c6b8ea'); }
+    } else { mtxt(c,(r.cm&&r.win.length>1?'NEREŠENO':'JANKO POBEĐUJE'),W/2+Math.round(Math.sin(since*40)*(since<1?3:0)),100,24,'#ff004d'); mtxt(c,(r.cm&&r.win.length>1?'ISTO BADNJAKA':'NIKO NIJE POSEKAO BADNJAK'),W/2,150,11,'#fff1e8'); }
     mtxt(c,'SLEDEĆI MEČ ZA '+Math.max(1,Math.ceil(tl)),W/2,272,11,'#c6b8ea');
   }
   if(V.st!==4){
     if(mf===1&&V.st===2&&jankoBushAt(V.me.x,V.me.y)){ jPanel(c,36,24); mtxt(c,'SKRIVEN SI U GRMLJU',W/2,48,10,'#c3f45f'); }
+    else if(mf===1&&V.st===2&&V.me.sn){ jPanel(c,36,24); mtxt(c,'ŠUNJAŠ SE... (JANKO TE VIDI TEK IZBLIZA)',W/2,48,9,'#8fd0ff'); }
     if(mf===2||(mf===0&&V.st)) jPanel(c,36,24);
     if(mf===2) mtxt(c,'JANKO TE JE UHVATIO - GLEDAŠ',W/2,48,10,'#ff77a8');
     else if(mf===0&&V.st) mtxt(c,'ČEKAŠ SLEDEĆI MEČ',W/2,48,11,'#c6b8ea');
@@ -4431,14 +4917,14 @@ function jankoDraw(t){
     el.addEventListener('pointerdown',on); ['pointerup','pointercancel','pointerleave'].forEach(ev=>el.addEventListener(ev,off));
     el.addEventListener('contextmenu',e=>e.preventDefault());
   };
-  hold('jC','c'); hold('jT','t'); hold('jW','w');
+  hold('jC','c'); hold('jT','t'); hold('jW','w'); hold('jS','sn');
   const st=$('jStick'), kn=$('jKnob'); let sp=null;
   const mv=e=>{ const r=st.getBoundingClientRect(), R=r.width/2, K=R*.55;
     let dx=e.clientX-(r.left+R), dy=e.clientY-(r.top+R); const d=Math.hypot(dx,dy);
     if(d>K){ dx=dx/d*K; dy=dy/d*K; }
     kn.style.transform='translate('+dx+'px,'+dy+'px)';
-    const m=Math.hypot(dx,dy)/K; if(m<.14){ JKK.ax=JKK.ay=0; } else { JKK.ax=dx/K; JKK.ay=dy/K; } };
-  const rs=()=>{ sp=null; JKK.ax=JKK.ay=0; kn.style.transform=''; st.classList.remove('on'); };
+    const m=Math.hypot(dx,dy)/K; if(m<.14){ JKK.ax=JKK.ay=0; JKK.js=0; } else { JKK.ax=dx/K; JKK.ay=dy/K; JKK.js=m<JT.JSNEAK?-1:(m>=JT.JSPRINT?1:0); } };
+  const rs=()=>{ sp=null; JKK.ax=JKK.ay=0; JKK.js=0; kn.style.transform=''; st.classList.remove('on'); };
   if(st){
     st.addEventListener('pointerdown',e=>{ e.preventDefault(); sp=e.pointerId; try{ st.setPointerCapture(sp); }catch(_){} st.classList.add('on'); mv(e); });
     st.addEventListener('pointermove',e=>{ if(e.pointerId===sp){ e.preventDefault(); mv(e); } });
@@ -4446,10 +4932,10 @@ function jankoDraw(t){
     st.addEventListener('contextmenu',e=>e.preventDefault());
     addEventListener('blur',rs);
   }
-  const KM={ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d',ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',Space:'c',KeyE:'c',KeyF:'t',KeyQ:'t',KeyV:'w'};
+  const KM={ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d',ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',Space:'c',KeyE:'c',KeyF:'t',KeyQ:'t',KeyV:'w',KeyX:'sn',ShiftLeft:'sn',ShiftRight:'sn'};
   addEventListener('keydown',e=>{ const k=KM[e.code]; if(!k||!JV||$('jankog').classList.contains('hide')) return; if(e.target&&e.target.tagName==='INPUT') return; e.preventDefault(); JKK[k]=1; });
   addEventListener('keyup',e=>{ const k=KM[e.code]; if(k) JKK[k]=0; });
-  addEventListener('blur',()=>{ JKK.u=JKK.d=JKK.l=JKK.r=JKK.c=JKK.t=JKK.ax=JKK.ay=JKK.w=0; });
+  addEventListener('blur',()=>{ JKK.u=JKK.d=JKK.l=JKK.r=JKK.c=JKK.t=JKK.ax=JKK.ay=JKK.w=JKK.sn=JKK.js=0; });
 })();
 
 
