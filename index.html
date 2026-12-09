@@ -601,6 +601,17 @@ html.gfit #junkg .sprev{padding:6px 8px;margin:4px 0}
 #jxFill.low{background:var(--red)}
 .jxchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px;min-height:34px}
 .jxchip{font-family:'Pixelify Sans',monospace;font-size:18px;background:#2c2446;color:var(--ink);border:3px solid var(--edge);padding:4px 10px;cursor:pointer}
+.jxchip{display:inline-flex;align-items:center}
+.jxchip .jxcp{font-family:'Press Start 2P',monospace;font-weight:400;font-size:9px;color:var(--lime);margin-left:8px;animation:popIn .25s steps(4)}
+.jxchip .jxcp.sh{color:var(--pink)}.jxchip .jxcp.bad{color:#8d8aa0}
+.jxchip .jxx{margin-left:8px;color:#bfb2e0}
+#jxFx{position:fixed;left:0;right:0;top:32%;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;z-index:60}
+.jxpop{font-family:'Press Start 2P',monospace;text-align:center;background:#17112b;border:4px solid var(--yellow);padding:10px 16px;max-width:92vw;box-shadow:6px 6px 0 #000;animation:jxPop 1.9s ease-out forwards}
+.jxpop b{display:block;font-weight:400;font-size:clamp(22px,8vw,40px);color:var(--yellow);text-shadow:3px 3px 0 #4a3b00}
+.jxpop span{display:block;font-family:'Pixelify Sans',monospace;font-size:18px;color:#fff;margin-top:6px;line-height:1.3}
+.jxpop.jx{border-color:var(--pink)}.jxpop.jx b{color:var(--pink);text-shadow:3px 3px 0 #4a0030;font-size:clamp(14px,5vw,22px)}
+.jxpop.sm{padding:6px 12px;border-width:3px;box-shadow:4px 4px 0 #000}.jxpop.sm b{font-size:clamp(10px,3.2vw,14px)}.jxpop.sm span{font-size:15px;margin-top:3px}
+@keyframes jxPop{0%{transform:translateY(18px) scale(.6);opacity:0}12%{transform:scale(1.12);opacity:1}24%{transform:scale(1)}78%{opacity:1}100%{transform:translateY(-36px);opacity:0}}
 .jxgroups{display:flex;flex-direction:column;gap:6px;max-height:46vh;overflow-y:auto}
 .jxg{display:grid;grid-template-columns:1fr auto;gap:0 10px;align-items:center;background:#1a1430;border-left:8px solid var(--c);padding:6px 10px;animation:slideIn .3s steps(4) backwards}
 .jxg b{font-weight:400;font-size:20px;color:#fff;word-break:break-word}
@@ -1235,7 +1246,7 @@ function renderLobby(){
     : mode==='body'
     ? 'Svako crta po jedan deo: glavu, pa telo, pa noge. Na kraju se sastave čudna bića.'
     : mode==='jinx'
-    ? 'Pojavi se tema, svi kucaju što više odgovora dok teče vreme. Što je odgovor ređi, to vredi više (od 1.000 do 8.000). Ako ti i neko drugi napišete isti odgovor, jinxed ste: delite poene. AI proverava da li odgovor važi i spaja ista značenja.'
+    ? 'Pojavi se tema, svi kucaju što više odgovora dok teče vreme. Što je odgovor ređi, to vredi više (od 1.000 do 8.000). Poeni se vide odmah čim upišeš odgovor. Ako ti i neko drugi napišete isti odgovor, jinxed ste: delite poene i svi vide ko se sjebao sa kim. AI zna koji su odgovori česti, a koji retki.'
     : mode==='story'
     ? 'Zajedno pišemo jednu veliku priču. Igrači se smenjuju po redosledu: svako vidi samo prethodni deo i nastavlja ga svojim tekstom, a može da uvede nove likove i preokrete. Poslednji daje naslov, pa se cela priča otkriva.'
     : mode==='junk'
@@ -1258,7 +1269,7 @@ function renderCfg(){
     $('cfgSHint').textContent='Krug = svi igrači napišu po jedan deo. Više krugova = duža priča. Ko ne stigne u zadato vreme ili izgubi vezu, preskače se.'; } }
   { const bx=$('cfgJinx'); bx.classList.toggle('hide',mode!=='jinx'); if(mode==='jinx'){
     [['cfgJR','jr',[3,5,7],v=>String(v)],['cfgJT','jt',[30,45,60,90],v=>v+'s'],['cfgJA','ja',[1,0],v=>v?'UKLJUČEN':'ISKLJUČEN']].forEach(([id,key,vals,f])=>{ const el=$(id); el.innerHTML=''; vals.forEach(v=>{ const b=document.createElement('button'); b.className='mode'+(((cfg[key]|0)===v)?' on':'')+(isHost?'':' locked'); b.textContent=f(v); b.onclick=()=>{ if(!isHost||phase!=='lobby') return; cfg[key]=v; broadcastState(); }; el.appendChild(b); }); });
-    $('cfgJHint').textContent='AI bira teme, proverava da li odgovor važi, spaja ista značenja (npr. "kuce" i "pas") i procenjuje retkost. Ako AI ne odgovori, igra sama koristi ugrađenu proveru.'; } }
+    $('cfgJHint').textContent='AI bira temu i zna koji su odgovori česti (to određuje retkost), a na kraju proverava da li odgovori važe. Poeni se vide odmah. Ako AI ne odgovori, igra sama koristi ugrađenu proveru.'; } }
   { const bx=$('cfgJanko'); bx.classList.toggle('hide',mode!=='janko'); if(mode==='janko'){ const el=$('cfgJk'); el.innerHTML='';
     [[0,'PRVI BADNJAK'],[120,'2 MIN'],[240,'4 MIN'],[300,'5 MIN'],[-1,'DO JEDNOG']].forEach(([v,l])=>{ const b=document.createElement('button'); b.className='mode'+((cfg.jk|0)===v?' on':'')+(isHost?'':' locked'); b.textContent=l; b.onclick=()=>{ if(!isHost||phase!=='lobby') return; cfg.jk=v; broadcastState(); }; el.appendChild(b); });
     const k=cfg.jk|0; $('cfgJkHint').textContent=k===0?'Ko prvi poseče badnjak, pobeđuje. Posle meča odmah kreće novi.':k>0?'Svaki posečen badnjak je 1 bod. Ko ima najviše bodova kad vreme istekne, pobeđuje. Uhvaćeni se vraćaju posle 5s.':'Igra traje dok ne ostane samo jedan živ (uhvaćeni ispadaju). Svaki posečen badnjak je 1 bod, najviše bodova pobeđuje.'; } }
@@ -5616,12 +5627,12 @@ function jinxStart(){
 }
 async function jinxNextRound(){
   const G=jxGame; if(!G) return;
-  G.round++; G.phase='topic'; G.ans={}; G.done={}; G.res=null; G.topic=''; jinxBroadcast();
-  let topic='';
-  if(G.useAi){ try{ const r=await jinxCall({op:'topic',used:G.used.slice(-20)},8000); if(r&&typeof r.topic==='string') topic=r.topic.trim().slice(0,90); }catch(e){} }
+  G.round++; G.phase='topic'; G.ans={}; G.done={}; G.res=null; G.topic=''; G.t={}; G.pairs=new Set(); G.feed=[]; G.live=null; G.cm=[]; jinxBroadcast();
+  let topic='', cm=[];
+  if(G.useAi){ try{ const r=await jinxCall({op:'topic',used:G.used.slice(-20)},15000); if(r&&typeof r.topic==='string') topic=r.topic.trim().slice(0,90); if(topic&&r&&Array.isArray(r.common)) cm=r.common.slice(0,60).map(x=>String(x||'').slice(0,40)).filter(x=>jxKey2(x).length>=2); }catch(e){} }
   if(jxGame!==G) return;
   if(!topic){ const left=JX_TOPICS.filter(t=>!G.used.includes(t)); const pool=left.length?left:JX_TOPICS; topic=pool[Math.floor(Math.random()*pool.length)]; }
-  G.used.push(topic); G.topic=topic; G.phase='answer';
+  G.used.push(topic); G.topic=topic; G.cm=cm.map(jxEntry); G.phase='answer';
   G.deadline=Date.now()+G.limit*1000; jinxBroadcast(); jinxWatch();
 }
 function jinxWatch(){
@@ -5632,6 +5643,7 @@ function jinxWatch(){
 function jinxOnAns(from,m){
   const G=jxGame; if(!G||G.phase!=='answer'||!m||m.gid!==G.gid||m.round!==G.round||!G.order.includes(from)) return;
   if(Array.isArray(m.list)) G.ans[from]=m.list.slice(0,JX_MAXANS).map(x=>String(x||'').replace(/\s+/g,' ').trim().slice(0,JX_MAXLEN)).filter(Boolean);
+  if(Array.isArray(m.list)) jinxLiveUpdate(G,from);
   if(m.done) G.done[from]=true;
   if(m.done&&G.order.filter(id=>storyOnline(id)).every(id=>G.done[id])){ jinxClose(); return; }
   jinxBroadcast();
@@ -5643,15 +5655,18 @@ async function jinxClose(){
   const uniq=new Map();
   G.order.forEach(pid=>{ (G.ans[pid]||[]).forEach(a=>{ const k=jxKey2(a); if(!k) return; if(!uniq.has(k)) uniq.set(k,a); }); });
   const list=[...uniq.values()];
-  let info=jxJudge(G,list); G.ai=false;   // ugrađena provera je rezerva
+  const info=jxJudge(G,list); jxApplyCommon(G,info);
+  const hasCm=!!(G.cm&&G.cm.length); G.ai=hasCm;
   if(list.length&&G.useAi){
     G.phase='judge'; jinxBroadcast();
     try{
       const r=await jinxCall({op:'judge',topic:G.topic,answers:list},15000);
       if(r&&Array.isArray(r.results)&&r.results.length){
-        info=new Map(info);
-        r.results.forEach(j=>{ if(!j||typeof j.answer!=='string') return; const k=jxKey2(j.answer); if(!info.has(k)) return;
-          info.set(k,{valid:j.valid!==false,canon:String(j.canon||j.answer).slice(0,40),tier:Math.max(1,Math.min(5,Math.round(Number(j.tier)||2))),why:String(j.why||'').slice(0,60)}); });
+        r.results.forEach(j=>{
+          if(!j||typeof j.answer!=='string') return; const cur=info.get(jxKey2(j.answer)); if(!cur) return;
+          if(j.valid===false){ cur.valid=false; cur.why=String(j.why||'ne važi').slice(0,60); }   // AI poništava odgovore van teme
+          else if(!hasCm){ cur.tier=Math.max(1,Math.min(5,Math.round(Number(j.tier)||2))); cur.canon=String(j.canon||j.answer).slice(0,40); }   // nema spiska: retkost i spajanje od AI-ja
+        });
         G.ai=true;
       }
     }catch(e){ console.warn('jinx ai',e); }
@@ -5689,6 +5704,18 @@ function jxLev(a,b){
   for(let i=1;i<=n;i++){ const cur=[i]; for(let j=1;j<=m;j++) cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1)); prev=cur; }
   return prev[m];
 }
+function jxEntry(t){ const k=jxKey2(t), s=jxStem(k); return {k,s,sid:JX_SYNMAP.has(k)?JX_SYNMAP.get(k):(JX_SYNMAP.has(s)?JX_SYNMAP.get(s):-1)}; }
+function jxMatch(c,e){
+  const m=Math.min(c.s.length,e.s.length);
+  return c.s===e.s||(c.sid>=0&&c.sid===e.sid)||(!/[0-9]/.test(e.s)&&c.s[0]===e.s[0]&&Math.abs(c.s.length-e.s.length)<=2&&jxLev(c.s,e.s)<=(m>=11?2:m>=6?1:0));
+}
+// retkost iz spiska čestih odgovora koji dolazi od AI-ja (G.cm): što je odgovor dalje u spisku, to je redi; van spiska = najređe
+function jxRankTier(G,text){
+  const L=G.cm&&G.cm.length; if(!L) return null;
+  const e=jxEntry(text), i=G.cm.findIndex(c=>jxMatch(c,e)); if(i<0) return 5;
+  const r=i/L; return r<0.1?1:r<0.25?2:r<0.5?3:4;
+}
+function jxApplyCommon(G,info){ if(!G.cm||!G.cm.length) return; info.forEach(v=>{ if(v.valid) v.tier=jxRankTier(G,v.canon); }); }
 function jxBad(a,topic){
   const k=jxKey2(a); if(k.length<2) return 'prekratko';
   if(/(.)\1{3,}/.test(k)) return 'besmislica';
@@ -5709,7 +5736,7 @@ function jxJudge(G,list){
   good.sort((x,y)=>y.n-x.n||x.a.length-y.a.length);   // najčešće napisan oblik postaje glavni
   const cl=[];
   good.forEach(e=>{
-    let c=cl.find(c=>c.s===e.s||(c.sid>=0&&c.sid===e.sid)||(!/[0-9]/.test(e.s)&&c.s[0]===e.s[0]&&Math.abs(c.s.length-e.s.length)<=2&&jxLev(c.s,e.s)<=(Math.min(c.s.length,e.s.length)>=11?2:Math.min(c.s.length,e.s.length)>=6?1:0)));
+    let c=cl.find(c=>jxMatch(c,e));
     if(!c){ c={a:e.a,s:e.s,sid:e.sid}; cl.push(c); }
     out.set(e.k,{valid:true,canon:c.a.slice(0,40),tier:null,why:''});
   });
@@ -5717,21 +5744,25 @@ function jxJudge(G,list){
 }
 
 // Spaja odgovore u grupe (ista "canon" oznaka = isti odgovor = jinx), računa poene.
-function jinxScore(G,list,info){
-  const groups=new Map();   // canon ključ -> {canon,tier,valid,players:Set,why}
+// Čisto izračunavanje grupa i poena (bez menjanja skora), koristi se i uživo i na kraju runde.
+function jinxCompute(G,list,info){
+  const groups=new Map(), byItem=new Map();
   G.order.forEach(pid=>{
     const seen=new Set();
-    (G.ans[pid]||[]).forEach(a=>{
+    (G.ans[pid]||[]).forEach((a,ai)=>{
       const inf=info.get(jxKey2(a)); if(!inf) return;
       const ck=inf.valid?'v:'+jxKey2(inf.canon):'x:'+jxKey2(a); if(seen.has(ck)) return; seen.add(ck);
-      let g=groups.get(ck); if(!g){ g={canon:inf.valid?inf.canon:a,tier:inf.tier,valid:inf.valid,players:[],why:inf.why}; groups.set(ck,g); }
-      else if(g.tier!==null&&inf.tier!==null) g.tier=Math.min(g.tier,inf.tier);   // isti odgovor, različit tier od AI-ja: važi češći
-      g.players.push(pid);
+      let g=groups.get(ck); if(!g){ g={canon:inf.valid?inf.canon:a,tier:inf.tier,valid:inf.valid,players:[],pos:[],items:[],why:inf.why}; groups.set(ck,g); }
+      else if(g.tier!==null&&inf.tier!==null) g.tier=Math.min(g.tier,inf.tier);   // isti odgovor, različit tier: važi češći
+      g.players.push(pid); g.pos.push(ai); const it=pid+'|'+jxKey2(a); g.items.push(it); byItem.set(it,g);
     });
   });
   const gs=[...groups.values()];
-  gs.forEach(g=>{   // bez AI: ređe = manje igrača koji su to napisali
-    if(g.tier===null){ const n=g.players.length; g.tier=n===1?4:n===2?3:n<=4?2:1; }
+  gs.forEach(g=>{   // bez spiska od AI-ja: ređe = manje igrača to napisalo + kasnije upisano (prvo upišemo ono što je očigledno)
+    if(g.tier===null){
+      const n=g.players.length, p=g.pos.reduce((x,y)=>x+y,0)/(g.pos.length||1);
+      g.tier=n>=5?1:n>=3?(p<2?1:2):n===2?(p<1.5?2:3):(p<1?2:p<2?3:p<4?4:5);
+    }
   });
   const gain=Object.fromEntries(G.order.map(id=>[id,0]));
   gs.forEach(g=>{
@@ -5740,9 +5771,39 @@ function jinxScore(G,list,info){
     g.players.forEach(pid=>{ gain[pid]+=g.each; });
   });
   gs.sort((a,b)=>(b.valid-a.valid)||(b.each-a.each)||b.players.length-a.players.length);
-  G.order.forEach(id=>G.scores[id]+=gain[id]);
-  G.res={groups:gs,gain};
-  G.hist.push({topic:G.topic,gain});
+  return {groups:gs,gain,byItem};
+}
+function jinxScore(G,list,info){
+  const R=jinxCompute(G,list,info);
+  G.order.forEach(id=>G.scores[id]+=R.gain[id]);
+  G.res={groups:R.groups,gain:R.gain};
+  G.hist.push({topic:G.topic,gain:R.gain});
+}
+// Poeni uživo (dok teče vreme): isto računanje kao na kraju, samo bez AI provere važenja.
+function jinxLive(G){
+  const uniq=new Map();
+  G.order.forEach(pid=>(G.ans[pid]||[]).forEach(a=>{ const k=jxKey2(a); if(k&&!uniq.has(k)) uniq.set(k,a); }));
+  const list=[...uniq.values()], info=jxJudge(G,list); jxApplyCommon(G,info);
+  return jinxCompute(G,list,info);
+}
+// Posle svakog novog odgovora: preračunaj poene i ako su se dva igrača poklopila, dodaj događaj "X se sjebao sa Y".
+function jinxLiveUpdate(G,from){
+  G.t=G.t||{}; G.pairs=G.pairs||new Set(); G.feed=G.feed||[]; G.feedN=G.feedN||0;
+  const now=Date.now();
+  (G.ans[from]||[]).forEach(a=>{ const it=from+'|'+jxKey2(a); if(!G.t[it]) G.t[it]=now; });
+  const L=G.live=jinxLive(G);
+  L.groups.forEach(g=>{
+    if(!g.valid||g.items.length<2) return;
+    const np=[];
+    for(let i=0;i<g.items.length;i++) for(let j=i+1;j<g.items.length;j++){
+      const pk=[g.items[i],g.items[j]].sort().join('~');
+      if(!G.pairs.has(pk)){ G.pairs.add(pk); np.push(g.items[i],g.items[j]); }
+    }
+    if(!np.length) return;
+    const late=np.reduce((m,x)=>(G.t[x]||0)>=(G.t[m]||0)?x:m), lp=late.split('|')[0];
+    const others=[...new Set(g.players.filter(p=>p!==lp))];
+    G.feed.push({n:++G.feedN,a:lp,b:others,each:g.each}); if(G.feed.length>10) G.feed.shift();
+  });
 }
 function jinxOnNext(from){ if(from!==myId||!jxGame||jxGame.phase!=='results') return; jinxAdvance(); }
 function jinxAdvance(){
@@ -5756,7 +5817,15 @@ function jinxSnap(pid){
     scores:{...G.scores},left:G.deadline?Math.max(0,Math.ceil((G.deadline-Date.now())/1000)):0,
     done:G.order.filter(id=>G.done[id]),cnt:Object.fromEntries(G.order.map(id=>[id,(G.ans[id]||[]).length])),
     off:G.order.filter(id=>!storyOnline(id)),useAi:!!G.useAi};
-  if(G.phase==='answer') s.mine=(G.ans[pid]||[]).slice();
+  if(G.phase==='answer'){
+    s.mine=(G.ans[pid]||[]).slice();
+    const L=G.live, seenK=new Set();
+    s.live=s.mine.map(a=>{   // poeni uživo za svaki moj odgovor (ista lista po redu)
+      const k=jxKey2(a), g=L&&L.byItem.get(pid+'|'+k); if(!g||seenK.has(k)) return null; seenK.add(k);
+      return g.valid?{p:g.each,w:g.players.filter(x=>x!==pid)}:{p:0,bad:1};
+    });
+    s.feed=(G.feed||[]).slice(-8);
+  }
   if(G.phase==='results'||G.phase==='end'){
     if(G.res) s.res={ai:G.ai,gain:G.res.gain,groups:G.res.groups.map(g=>({canon:g.canon,tier:g.tier,valid:g.valid,pts:g.pts,each:g.each,why:g.why,players:g.players}))};
   }
@@ -5765,7 +5834,7 @@ function jinxSnap(pid){
 function jinxBroadcast(){ const G=jxGame; if(!G) return; G.order.forEach(pid=>{ if(storyOnline(pid)) sendTo(pid,{t:'xstate',s:jinxSnap(pid)}); }); }
 
 // ----- klijent -----
-function jinxStop(){ clearInterval(jxTick); jxTick=0; jxView=null; jxKey=''; jxBusy=false; jxMine=[]; }
+function jinxStop(){ clearInterval(jxTick); jxTick=0; jxView=null; jxKey=''; jxBusy=false; jxMine=[]; const f=$('jxFx'); if(f) f.innerHTML=''; }
 function jxSend(done){
   const s=jxView; if(!s) return; const msg={t:'xans',gid:s.gid,round:s.round,list:jxMine.slice(),done:!!done};
   if(isHost) jinxOnAns(myId,msg); else if(hostConn&&hostConn.open) hostConn.send(msg);
@@ -5775,13 +5844,13 @@ function jinxApply(s){
   const key=s.gid+':'+s.round+':'+s.phase;
   $('jxTag').textContent='RUNDA '+Math.max(1,s.round)+'/'+s.rounds;
   const meScore=s.scores[myId]||0; $('jxTag2').textContent=meScore.toLocaleString('de-DE')+' bod.';
-  if(key!==jxKey){ jxKey=key; if(s.phase==='answer') jxMine=(s.mine||[]).slice(); jxBusy=false; jinxBuild(s); }
-  else if(s.phase==='answer') jinxRefreshProg(s);
+  if(key!==jxKey){ jxKey=key; if(s.phase==='answer'){ jxMine=(s.mine||[]).slice(); jxFeedSeen=(s.feed||[]).reduce((m,e)=>Math.max(m,e.n),0); } jxBusy=false; const f=$('jxFx'); if(f&&s.phase!=='answer') f.innerHTML=''; jinxBuild(s); }
+  else if(s.phase==='answer'){ jinxRefreshProg(s); jinxLiveFx(was,s); jinxRenderChips(); }
   clearInterval(jxTick); jxTick=0;
   if(s.phase==='answer'){ jxDeadline=Date.now()+s.left*1000; jxTick=setInterval(jinxTickFn,250); jinxTickFn(); }
   else { $('jxBar').classList.add('hide'); }
 }
-let jxDeadline=0;
+let jxDeadline=0, jxFeedSeen=0;
 function jinxTickFn(){
   const s=jxView; if(!s||s.phase!=='answer'){ clearInterval(jxTick); return; }
   const ms=jxDeadline-Date.now(), sec=Math.max(0,Math.ceil(ms/1000));
@@ -5790,7 +5859,29 @@ function jinxTickFn(){
   if(ms<=0&&!jxBusy){ jxBusy=true; jxSend(true); const i=$('jxIn'); if(i) i.disabled=true; const b=$('jxDone'); if(b) b.disabled=true; }
 }
 function jinxRefreshProg(s){
-  const el=$('jxProg'); if(el) el.textContent='GOTOVO: '+s.done.length+'/'+s.order.length;
+  const el=$('jxProg'); if(!el) return;
+  const tot=(s.live||[]).reduce((t,l)=>t+(l&&l.p||0),0);
+  el.textContent='GOTOVO: '+s.done.length+'/'+s.order.length+(tot?'  ·  OVA RUNDA: +'+tot.toLocaleString('de-DE'):'');
+}
+// ----- poeni uživo na sredini ekrana -----
+function jxLiveMap(s){ const m=new Map(); (s.mine||[]).forEach((a,i)=>{ const l=s.live&&s.live[i]; if(l) m.set(jxKey2(a),l); }); return m; }
+function jxPop(main,sub,cls){
+  let box=$('jxFx'); if(!box){ box=document.createElement('div'); box.id='jxFx'; document.body.appendChild(box); }
+  const d=document.createElement('div'); d.className='jxpop '+(cls||'');
+  const b=document.createElement('b'); b.textContent=main; d.appendChild(b);
+  if(sub){ const sp=document.createElement('span'); sp.textContent=sub; d.appendChild(sp); }
+  box.appendChild(d); while(box.children.length>4) box.firstChild.remove();
+  setTimeout(()=>d.remove(),1900); sfx((cls||'').includes('jx')?'hit':'pop');
+}
+function jinxLiveFx(was,s){
+  if(!was||was.gid!==s.gid||was.round!==s.round||was.phase!=='answer') return;
+  const a=jxLiveMap(was), b=jxLiveMap(s), nm=id=>s.names[id]||'?';
+  b.forEach((l,k)=>{ if(!a.has(k)&&l.p>0) jxPop('+'+l.p,'',''); });   // novi odgovor: odmah koliko nosi
+  (s.feed||[]).forEach(ev=>{
+    if(ev.n<=jxFeedSeen) return; jxFeedSeen=Math.max(jxFeedSeen,ev.n);
+    const mine=ev.a===myId||ev.b.includes(myId);
+    jxPop('JINXED!',nm(ev.a)+' se sjebao sa '+ev.b.map(nm).join(', ')+' · po +'+ev.each,mine?'jx':'jx sm');
+  });
 }
 function jinxAv(s,id){ const c=document.createElement('canvas'); c.className='av'; c.width=32; c.height=32; drawChar(c,(s.looks&&s.looks[id])||DEFLOOK); return c; }
 function jinxBuild(s){
@@ -5827,7 +5918,15 @@ function jinxAdd(){
 }
 function jinxRenderChips(){
   const box=$('jxChips'); if(!box) return; box.innerHTML='';
-  jxMine.forEach((a,i)=>{ const c=document.createElement('button'); c.className='jxchip'; c.textContent=a+' ×'; c.onclick=()=>{ if(jxBusy) return; jxMine.splice(i,1); jinxRenderChips(); jxSend(false); }; box.appendChild(c); });
+  const lm=(jxView&&jxView.phase==='answer')?jxLiveMap(jxView):new Map();
+  jxMine.forEach((a,i)=>{
+    const c=document.createElement('button'); c.className='jxchip';
+    const t=document.createElement('span'); t.textContent=a; c.appendChild(t);
+    const l=lm.get(jxKey2(a));
+    if(l){ const p=document.createElement('b'); p.className='jxcp'+(l.bad?' bad':(l.w&&l.w.length?' sh':'')); p.textContent=l.p>0?'+'+l.p:'0'; c.appendChild(p); }
+    const x=document.createElement('span'); x.className='jxx'; x.textContent='×'; c.appendChild(x);
+    c.onclick=()=>{ if(jxBusy) return; jxMine.splice(i,1); jinxRenderChips(); jxSend(false); }; box.appendChild(c);
+  });
   if(!jxMine.length){ const e=document.createElement('span'); e.className='snote'; e.textContent='što više odgovora, to bolje — ali ređi nose više'; box.appendChild(e); }
 }
 function jinxBuildResults(s,M,card){
