@@ -24,7 +24,10 @@ Vrati ISKLJUČIVO JSON bez ikakvog drugog teksta, u obliku:
 {"results":[{"i":0,"valid":true,"canon":"pas","tier":2,"why":""}]}`;
 
 const TOPIC_SYSTEM = `Smišljaš teme za party igru "Jinxed" na srpskom jeziku. Tema je kratka rečenica u obliku "Navedi ..." na koju svako može da da više različitih odgovora (npr. "Navedi voće", "Navedi nešto što se nalazi u kupatilu", "Navedi razlog da zakasniš na posao").
-Pravila: zabavna, široka, razumljiva svima iz Srbije, bez politike, vulgarnosti i uvredljivih tema. Maksimalno 60 znakova. Ne ponavljaj date teme. Vrati samo temu, bez navodnika i objašnjenja.`;
+Pravila za temu: zabavna, široka, razumljiva svima iz Srbije, bez politike, vulgarnosti i uvredljivih tema. Maksimalno 60 znakova. Ne ponavljaj date teme.
+Uz temu vrati i "common": listu od 60 odgovora koje bi ljudi iz Srbije NAJČEŠĆE napisali na tu temu, poređanih od NAJČEŠĆEG (prvo što svakome padne na pamet) do ređeg. Svaki odgovor je kratak: mala slova, srpska latinica, nominativ jednine, bez objašnjenja.
+Vrati ISKLJUČIVO JSON bez ikakvog drugog teksta, u obliku:
+{"topic":"Navedi ...","common":["...","..."]}`;
 
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
@@ -97,9 +100,18 @@ async function makeTopic(model, used) {
   const user = prev.length
     ? 'Već korišćene teme (ne ponavljaj):\n' + prev.map((t) => '- ' + t).join('\n') + '\n\nNova tema:'
     : 'Nova tema:';
-  let topic = await callGemini(model, TOPIC_SYSTEM, user, { json: false, maxTokens: 1024, temperature: 1 });
-  topic = topic.split('\n')[0].replace(/^["'„“\s-]+|["'”“\s.]+$/g, '').trim().slice(0, 90);
-  return { topic };
+  const text = await callGemini(model, TOPIC_SYSTEM, user, { json: true, maxTokens: 3000, temperature: 1 });
+  let topic = '';
+  let common = [];
+  try {
+    const p = parseJson(text);
+    topic = String(p.topic || '');
+    common = (Array.isArray(p.common) ? p.common : []).map((x) => String(x == null ? '' : x).trim().slice(0, 40)).filter(Boolean).slice(0, 60);
+  } catch (e) {
+    topic = String(text || '').split('\n')[0];   // ako model nije vratio JSON, uzmi bar temu
+  }
+  topic = topic.replace(/^["'„“\s-]+|["'”“\s.]+$/g, '').trim().slice(0, 90);
+  return { topic, common };
 }
 
 async function judge(model, topic, answers) {
