@@ -309,7 +309,8 @@ body:has(#opts:not(.hide)) #mwrap{position:sticky;top:44px}
 body>.ticker{margin-bottom:64px!important}
 .intro #mwrap,.intro main,.intro #quick,.intro .sub,.intro .ticker{visibility:hidden;animation:introSafe 0s 9s forwards}
 @keyframes introSafe{to{visibility:visible}}
-.intro .title{animation:none!important}
+.intro .title{animation:none!important;translate:0 var(--iy,0px);transition:none}
+.title{transition:translate .6s steps(6)}
 @keyframes titleBoom{0%{transform:scale(1.18)}40%{transform:scale(.92)}70%{transform:scale(1.06)}100%{transform:scale(1)}}
 @keyframes popIn{0%{opacity:0;transform:translateY(24px) scale(.92)}60%{opacity:1;transform:translateY(-6px) scale(1.02)}100%{opacity:1;transform:none}}
 @keyframes mascotBoom{0%{opacity:0;transform:translateY(-90px) scale(.2)}60%{opacity:1;transform:translateY(10px) scale(1.2)}100%{opacity:1;transform:none}}
@@ -709,14 +710,45 @@ html.jland #quick .qb span{display:none}
 .ltabs{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin:0 2px 14px}
 .ltabs button{font-family:'Press Start 2P',monospace;font-size:8px;line-height:1.5;padding:10px 2px;color:var(--ink);background:linear-gradient(180deg,#453870,#261f42);border:3px solid var(--edge);cursor:pointer}
 .ltabs button.on{color:#17280a;border-color:var(--lime)}
-.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:10px;margin:0 2px}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px;margin:0 2px}
 .lth{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px;background:linear-gradient(180deg,#6b5aa8,#33285c);border:3px solid var(--edge);cursor:pointer}
 .lth canvas{width:100%;height:auto;image-rendering:pixelated}
 .lth span{font-family:'Press Start 2P',monospace;font-size:7px;color:var(--ink)}
 .lth.on{border-color:var(--yellow);box-shadow:0 0 12px rgba(255,231,90,.6)}
 .lgrid .sw{width:100%;height:52px}
+/* veće kontrole za crtanje (klasični + bogaljivci) */
+.dtools{gap:10px}
+.dtools .sw{width:52px;height:52px;border-width:4px}
+.dtools .sw.on{outline-width:4px;outline-offset:3px}
+.dtools .tb{font-size:13px;padding:16px 14px;min-width:60px;min-height:56px;border-width:4px}
+.dtools .tb.ic{padding:8px 14px;min-width:68px}
+.dtools .tb.ic svg{width:44px}
+#taskBody .dtools+.dtools{margin-top:4px}
 body:has(#opts:not(.hide)) #mwrap{z-index:30}
 body:has(#opts:not(.hide)) #mascot{width:128px;height:128px}
+/* ===== JANKO HRVAT: kontrole (popravka ovalnog A dugmeta + lepši izgled) ===== */
+#jC,html.jfs #jC{flex:none;min-height:0;font-size:inherit}
+.jab{border-width:5px;box-shadow:0 5px 0 #0d0a1a,inset 0 -8px 0 rgba(0,0,0,.28),inset 0 4px 0 rgba(255,255,255,.16)}
+#jC{background:radial-gradient(circle at 50% 30%,#ffb45e,#c8641a 68%,#7a3a0e);border-color:#ffd08a}
+#jT{background:radial-gradient(circle at 50% 30%,#ff8fb0,#c2325f 68%,#6e1636);border-color:#ffc0d4}
+#jW,#jS{background:radial-gradient(circle at 50% 30%,#8fd0ff,#2f6fb8 68%,#163a6e);border-color:#c4e8ff}
+#jC svg{width:58%;height:58%}
+.jab span,html.jfs .jab span{right:-6px;top:-6px;border-width:3px;box-shadow:0 3px 0 #0d0a1a}
+.jab.on{background:radial-gradient(circle at 50% 30%,#e3ff9c,#8fd13a 68%,#4a7a14)!important;transform:translateY(4px);box-shadow:0 1px 0 #0d0a1a,inset 0 -3px 0 rgba(0,0,0,.3)}
+#jStick{background:radial-gradient(circle,#120e1d 0 48%,#2c2446 49% 76%,#41356b 77% 100%);border:5px solid #6a58a8;box-shadow:0 5px 0 #0d0a1a,inset 0 -8px 0 rgba(0,0,0,.3)}
+#jKnob{background:radial-gradient(circle at 38% 30%,#f2ffc4,#c3f45f 55%,#6c9a1f);box-shadow:0 5px 0 rgba(0,0,0,.45),inset 0 -6px 0 rgba(0,0,0,.25)}
+html.jland #jankog{--c:clamp(80px,22svh,108px);--t:clamp(56px,15svh,74px);--s:clamp(50px,13svh,64px);--w:clamp(48px,12.5svh,62px)}
+html.jland #jankoCtl{bottom:calc(var(--qh,0px) + env(safe-area-inset-bottom,0px) + 12px)}
+/* ===== JANKO HRVAT: uvodna priča ===== */
+#jStory{position:fixed;inset:0;z-index:300;background:#0d0a1a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:env(safe-area-inset-top,0px) 8px env(safe-area-inset-bottom,0px);touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:opacity .35s}
+#jStory.out{opacity:0}
+#jStory canvas{width:min(96vw,calc((100svh - 170px)*16/9));height:auto;aspect-ratio:16/9;image-rendering:pixelated;border:4px solid var(--edge);box-shadow:0 6px 0 var(--dark);background:#14102a}
+.jsTxt{width:min(96vw,720px);min-height:78px;background:#1a1430;border:4px solid var(--edge);box-shadow:0 5px 0 var(--dark);padding:10px 16px 10px 14px;font-size:clamp(16px,4.2vw,22px);line-height:1.25;color:#f1ecff;position:relative}
+.jsTxt i{position:absolute;right:10px;bottom:6px;color:var(--yellow);font-style:normal;animation:blink 1s steps(2) infinite}
+.jsTxt em{color:#ff4f7a;font-style:normal}
+#jsSkip{position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);right:8px;font-size:10px;padding:10px 12px;z-index:2}
+.jsDots{display:flex;gap:6px}.jsDots b{width:10px;height:10px;background:#44396a}.jsDots b.on{background:var(--lime)}
+
 </style>
 </head>
 <body class="intro">
@@ -1104,16 +1136,28 @@ const GROUPS=[
   {k:'mustache',label:'BRKOVI',step:20},
   {k:'beard',label:'BRADA',step:20}
 ];
-function hairRects(k){
-  const shape=k%5, lv=Math.floor(k/5), r=[];
-  const L=[6,5,4,3];
-  for(let y=0;y<1+lv;y++) r.push([L[y],y,16-2*L[y],1]);
-  if(shape===1) r.push([4,3,3,1]);
-  if(shape===2) r.push([5,0,1,1],[8,0,1,1],[11,0,1,1]);
-  if(shape===3) r.push([2,3,2,3+lv*2],[12,3,2,3+lv*2]);
-  if(shape===4) r.push([5,0,6,1],[1,1,2,7],[13,1,2,7]);
-  return r;
-}
+const HAIR_ST=[
+/*kratka sa čuperkom*/[[5,1,6,1],[4,2,8,1],[3,3,2,1],[11,3,2,1],[6,1,3,1,1],[4,2,1,1,2]],
+/*ježić*/[[4,1,8,2],[4,0,1,1],[6,0,1,1],[8,0,1,1],[10,0,1,1],[5,1,2,1,1]],
+/*afro*/[[4,0,8,1],[2,1,12,1],[1,2,14,2],[1,4,2,3],[13,4,2,3],[5,1,3,1,1],[10,2,2,1,1],[2,3,1,1,2],[13,5,1,1,2]],
+/*pompadur*/[[5,0,8,1,1],[4,1,9,1],[3,2,10,1],[3,3,1,2],[12,3,1,2],[6,1,3,1,1]],
+/*duga ravna*/[[4,0,8,1],[3,1,10,1],[2,2,12,2],[2,4,2,6],[12,4,2,6],[7,1,1,2,2],[2,9,2,1,2],[12,9,2,1,2]],
+/*dva repića*/[[4,1,8,1],[3,2,10,1],[3,3,2,1],[11,3,2,1],[1,3,1,1,'#ff77a8'],[14,3,1,1,'#ff77a8'],[0,4,2,5],[14,4,2,5],[0,6,1,2,1],[15,6,1,2,2]],
+/*pundža sa strane*/[[4,1,8,1],[3,2,10,1],[3,3,2,2],[11,3,2,1],[1,0,4,3,1],[2,1,2,1],[2,3,1,1,'#ffec27']],
+/*razdeljak*/[[4,0,8,1],[3,1,10,1],[3,2,10,1],[3,3,3,1],[3,4,1,2],[12,3,1,2],[7,1,1,2,2],[8,2,4,1,1]],
+/*šiške*/[[4,0,8,1],[3,1,10,1],[3,2,10,2],[4,4,1,1],[6,4,1,1],[8,4,1,1],[10,4,1,1],[12,4,1,1],[4,2,2,1,1]],
+/*irokeza*/[[6,0,4,2],[7,2,2,2],[7,0,2,1,1],[6,2,1,1,2],[9,2,1,1,2]],
+/*klaun*/[[1,3,3,3],[12,3,3,3],[0,4,1,2],[15,4,1,2],[2,3,1,1,1],[13,3,1,1,1],[2,6,1,1,2]],
+/*kovrdže*/[[4,0,2,1],[7,0,2,1],[10,0,2,1],[3,1,10,2],[2,3,2,2],[12,3,2,2],[2,5,2,1],[12,5,2,1],[5,1,1,1,1],[9,1,1,1,1],[5,2,1,1,2],[10,2,1,1,2]],
+/*bob*/[[4,0,8,1],[3,1,10,2],[3,3,10,1],[2,3,1,6],[13,3,1,6],[2,4,1,5,1],[3,9,1,1,2],[12,9,1,1,2],[5,1,3,1,1]],
+/*undercut*/[[4,0,8,2],[5,2,6,1],[8,0,4,1,1],[3,2,1,1,2],[12,2,1,1,2]],
+/*pletenica*/[[4,0,8,1],[3,1,10,1],[3,2,10,1],[3,3,1,2],[12,3,2,2],[13,5,1,1],[12,6,1,1,1],[13,7,1,1],[12,8,1,1,1],[12,9,2,1,'#ff77a8']],
+/*nazubljena dugačka*/[[4,0,8,1],[3,1,10,1],[2,2,12,1],[2,3,2,5],[12,3,2,5],[2,8,1,1],[3,9,1,1],[12,8,1,1],[13,9,1,1],[7,1,1,1,2]],
+/*raščupana*/[[4,0,1,1],[6,0,2,1],[9,0,1,1],[11,0,1,1],[3,1,10,1],[3,2,2,1],[6,2,1,1],[9,2,1,1],[11,2,2,1],[2,3,1,2],[13,3,1,2],[3,3,1,1],[12,3,1,1],[7,1,2,1,1]],
+/*lonac*/[[4,0,8,1],[2,1,12,1],[2,2,12,2],[2,4,1,1],[13,4,1,1],[4,1,3,1,1],[3,3,10,1,2]],
+/*plamen*/[[4,1,8,1],[3,2,10,1],[4,0,1,1,'#ffa300'],[6,0,1,1,'#ffa300'],[8,0,2,1,'#ffec27'],[11,0,1,1,'#ffa300'],[3,3,1,1,'#ff004d'],[12,3,1,1,'#ff004d']]
+];
+function hairRects(k){ return HAIR_ST[k%HAIR_ST.length]; }
 function hatRects(k,sh,hc){
   const type=k%5, lv=Math.floor(k/5), band=PAL[[9,10,12,8][lv]], r=[];
   if(type===0) r.push([5,0,6,1,sh],[4,1,8,1,band],[3,2,10,1,sh],[1,3,3,1,sh]);
@@ -1132,24 +1176,50 @@ function glassRects(k){
   else r.push([4,5,3,1,c],[9,5,3,1,c],[7,5,2,1,c]);
   return r;
 }
-function mustRects(k){
-  const type=k%5, e=Math.floor(k/5), r=[];
-  if(type===0) r.push([5-e,7,6+2*e,1]);
-  else if(type===1) r.push([4-e,7,8+2*e,1],[5,8,6,1]);
-  else if(type===2) r.push([4-e,7,8+2*e,1],[3-e,6,1,2],[12+e,6,1,2]);
-  else if(type===3) r.push([6-e,7,4+2*e,1]);
-  else r.push([4-e,7,8+2*e,2]);
-  return r;
-}
-function beardRects(k){
-  const type=k%5, e=Math.floor(k/5), r=[];
-  if(type===0) r.push([6,8,4,2+e]);
-  else if(type===1) r.push([4,8,8,2+e]);
-  else if(type===2) r.push([4,8,8,1],[5,9,1,1],[7,9,1,1],[9,9,1,1],[11,9,1,1]);
-  else if(type===3) r.push([3,7,1,4],[12,7,1,4],[4,9,8,1],[5,10,6,1]);
-  else r.push([5,8,6,3+e]);
-  return r;
-}
+const MUST_ST=[
+/*četkica*/[[6,7,4,1],[7,7,2,1,1]],
+/*klasik*/[[4,7,8,1],[5,8,2,1],[9,8,2,1],[6,7,2,1,1]],
+/*uvrnuti*/[[5,7,6,1],[3,6,2,1],[2,5,1,1],[11,6,2,1],[13,5,1,1],[6,7,2,1,1]],
+/*Fu Manču*/[[4,7,8,1],[3,8,1,3],[12,8,1,3],[3,10,1,1,2],[12,10,1,1,2]],
+/*morž*/[[3,7,10,2],[4,9,8,1,2],[5,7,2,1,1]],
+/*olovka*/[[5,7,6,1]],
+/*gusar*/[[4,7,8,1],[3,6,1,2],[12,6,1,2],[5,7,2,1,1]],
+/*zaliske*/[[2,5,1,4],[13,5,1,4],[5,7,6,1],[2,5,1,1,1]],
+/*Zapata*/[[3,7,10,1],[2,8,2,2],[12,8,2,2],[4,7,2,1,1]],
+/*pletenice*/[[5,7,6,1],[3,8,2,1],[2,9,1,1],[11,8,2,1],[13,9,1,1],[4,8,1,1,2],[11,8,1,1,2]],
+/*dve tufne*/[[4,7,3,2],[9,7,3,2],[4,7,1,1,1],[9,7,1,1,1]],
+/*kovrdžavi*/[[5,7,6,1],[3,7,2,1],[2,6,1,1],[2,5,1,1,1],[11,7,2,1],[13,6,1,1],[13,5,1,1,1]],
+/*kineski*/[[6,7,4,1],[5,8,1,4],[10,8,1,4],[5,11,1,1,2],[10,11,1,1,2]],
+/*trougao*/[[5,7,6,1],[6,8,4,1],[7,9,2,1,2]],
+/*buša*/[[3,6,10,2],[4,8,8,1],[5,6,2,1,1],[9,6,2,1,1],[6,8,4,1,2]],
+/*mrlja*/[[7,7,2,1]],
+/*bilijar*/[[4,7,2,1],[10,7,2,1]],
+/*cik-cak*/[[4,7,2,1],[6,8,2,1],[8,7,2,1],[10,8,2,1]],
+/*duga*/[[4,7,2,1,'#ff004d'],[6,7,2,1,'#ffa300'],[8,7,2,1,'#ffec27'],[10,7,2,1,'#00e436']]
+];
+function mustRects(k){ return MUST_ST[k%MUST_ST.length]; }
+const BEARD_ST=[
+/*jarac*/[[6,9,4,2],[7,11,2,1,2],[7,9,2,1,1]],
+/*obris*/[[3,6,1,3],[12,6,1,3],[4,8,1,1],[11,8,1,1],[4,9,8,1],[5,9,2,1,1]],
+/*puna*/[[3,6,2,4],[11,6,2,4],[4,8,8,3],[5,11,6,1,2],[5,8,2,1,1]],
+/*duga*/[[3,6,2,3],[11,6,2,3],[4,8,8,2],[5,10,6,3],[6,13,4,1,2],[5,9,2,1,1]],
+/*špic*/[[6,8,4,1],[7,9,2,3],[7,12,1,1,2]],
+/*šiljata*/[[4,8,8,1],[5,9,6,1],[6,10,4,1],[6,11,4,1],[7,12,2,1],[7,13,2,1,2]],
+/*Deda Mraz*/[[3,6,2,5],[11,6,2,5],[4,8,8,3],[5,11,6,2],[6,13,4,1],[7,8,2,1,1],[5,9,1,2,1],[10,9,1,2,1]],
+/*zaliske*/[[3,5,1,5],[12,5,1,5],[3,5,1,1,1]],
+/*traka*/[[3,5,1,4],[12,5,1,4],[3,8,1,1],[12,8,1,1],[4,9,8,1],[5,9,2,1,1]],
+/*pletena*/[[6,9,4,2],[7,11,2,1],[7,12,2,1,2],[7,13,2,1,'#ff77a8']],
+/*viking*/[[3,7,2,3],[11,7,2,3],[4,9,8,1],[4,10,1,3],[11,10,1,3],[4,13,1,1,'#ffa300'],[11,13,1,1,'#ffa300'],[4,10,1,1,1],[11,10,1,1,1]],
+/*čuperak*/[[6,9,4,1],[7,10,2,1],[7,11,2,1,2]],
+/*okrugla*/[[3,6,1,4],[12,6,1,4],[4,9,8,2],[5,11,6,1],[6,12,4,1,2]],
+/*kvadratna*/[[3,6,2,5],[11,6,2,5],[4,9,8,3],[5,9,2,1,1]],
+/*račva*/[[4,8,8,2],[4,10,3,3],[9,10,3,3],[3,6,2,2],[11,6,2,2],[4,12,3,1,2],[9,12,3,1,2]],
+/*mrlja*/[[7,9,2,1]],
+/*zelena*/[[5,9,6,2,'#00e436'],[6,11,4,2,'#00b84a'],[7,13,2,1,'#008751']],
+/*vatra*/[[4,8,8,1,'#ff004d'],[4,9,2,2,'#ff004d'],[6,9,4,3,'#ffa300'],[10,9,2,2,'#ff004d'],[7,10,2,2,'#ffec27']],
+/*led*/[[4,8,8,2,'#a8ecff'],[5,10,6,2,'#83c8ff'],[6,12,4,1,'#ffffff'],[5,8,2,1,'#ffffff']]
+];
+function beardRects(k){ return BEARD_ST[k%BEARD_ST.length]; }
 const shade=(h,a)=>'#'+[1,3,5].map(i=>Math.max(0,Math.min(255,parseInt(h.slice(i,i+2),16)+a)).toString(16).padStart(2,'0')).join('');
 const EYEP=[['a','a'],['a','b'],['c','c'],['d','d'],['e','f'],['g','g'],['i','i'],['b','b'],['f','f'],['g','e']];
 function eyeDraw(P,x,y,s,m,bl,sk){
@@ -1165,7 +1235,12 @@ function eyeDraw(P,x,y,s,m,bl,sk){
 }
 function drawCharRaw(cnv,L){
   const g=cnv.getContext('2d'), bl=!!L._blink;
-  const sk=SKIN[L.skin]||SKIN[0], sh=SHIRT[L.shirt]||SHIRT[0], hc=L.hhex||HAIRC[L.hcol]||HAIRC[0], dk=shade(sk,-45), K='#000000';
+  const only=L._only, shr=SHIRT[L.shirt]||SHIRT[0], show=k=>!only||only===k;
+  const sk=only?'#fbf9ff':(SKIN[L.skin]||SKIN[0]), sh=only?'#fbf9ff':shr;
+  let hc=L.hhex||HAIRC[L.hcol]||HAIRC[0];
+  if(only){ const n=parseInt(hc.slice(1,3),16)+parseInt(hc.slice(3,5),16)+parseInt(hc.slice(5,7),16); if(n>600) hc=shade(hc,-100); }
+  const dk=shade(sk,-45), K='#000000';
+  const colr=(h,v)=>(v===undefined||v===0)?h:(typeof v==='string'?v:shade(h,v===1?55:-55));
   g.clearRect(0,0,32,32);
   const P=(c,x,y,w=1,h=1)=>{ g.fillStyle=c; g.fillRect(x,y,w,h); };
   const R=(c,x,y,w,h)=>P(c,x*2,y*2,w*2,h*2);
@@ -1173,14 +1248,14 @@ function drawCharRaw(cnv,L){
   P(shade(sh,-45),0,28,32,4); P(shade(sh,45),6,23,2,1);
   R(sk,6,9,4,2); R(sk,6,1,4,1); R(sk,5,2,6,1); R(sk,4,3,8,1); R(sk,3,4,10,5); R(sk,4,9,8,1); R(sk,2,5,1,2); R(sk,13,5,1,2);
   P(sk,14,22,4,1); P(sk,15,23,2,1); P(dk,12,19,8,2); P(dk,24,12,2,6); P(dk,8,18,16,1);
-  if(L.hair>0) hairRects(L.hair-1).forEach(([x,y,w,h])=>R(hc,x,y,w,h));
-  const ns=(L.nose|0), nk=shade(sk,-35), pk='#ff77a8';
+  if(L.hair>0&&show('hair')) hairRects(L.hair-1).forEach(([x,y,w,h,v])=>R(colr(hc,v),x,y,w,h));
+  const ns=show('nose')?(L.nose|0):0, nk=shade(sk,-35), pk='#ff77a8';
   if(ns===1){ P(nk,14,12,4,3); P(K,14,14,1,1); P(K,17,14,1,1); }
   else if(ns===2){ P(nk,14,13,4,3); P(K,15,14,1,1); P(K,16,14,1,1); }
   else if(ns===3){ P(nk,15,11,2,5); P(nk,14,15,4,1); P(K,14,15,1,1); P(K,17,15,1,1); }
   else if(ns===4){ P('#ff004d',14,12,4,4); P('#ffffff',14,12,1,1); }
   else if(ns===5){ P(nk,15,13,2,2); P('#9bd84a',16,15,1,4); }
-  const mo=(L.mouth|0)%8;
+  const mo=show('mouth')?(L.mouth|0)%8:-1;
   if(mo===0){ P(K,13,15,5,3); P('#ffffff',14,15,1,1); P('#ffffff',16,15,1,1); P(pk,17,17,3,2); }
   else if(mo===1){ P(K,13,16,6,1); P('#ffffff',14,16,4,3); P(K,16,16,1,3); }
   else if(mo===2){ P(K,13,15,6,1); P(pk,15,16,3,4); P(K,16,17,1,2); }
@@ -1188,18 +1263,18 @@ function drawCharRaw(cnv,L){
   else if(mo===4){ P(K,12,15,8,3); P('#ffffff',12,15,2,1); P('#ffffff',18,15,2,1); P('#ffffff',15,17,1,1); }
   else if(mo===5){ P(K,14,15,4,4); P(pk,15,17,2,2); }
   else if(mo===6){ [[12,16],[13,15],[14,16],[15,15],[16,16],[17,15],[18,16],[19,15]].forEach(([a,b])=>P(K,a,b)); }
-  else { P(K,13,17,3,1); P(K,16,16,2,1); P(K,18,15,2,1); }
-  if(L.beard>0) beardRects(L.beard-1).forEach(([x,y,w,h])=>R(hc,x,y,w,h));
-  if(L.mustache>0) mustRects(L.mustache-1).forEach(([x,y,w,h])=>R(hc,x,y,w,h));
-  const ex=(L.extra|0), ep=EYEP[(L.eyes|0)%10];
+  else if(mo===7){ P(K,13,17,3,1); P(K,16,16,2,1); P(K,18,15,2,1); }
+  if(L.beard>0&&show('beard')) beardRects(L.beard-1).forEach(([x,y,w,h,v])=>R(colr(hc,v),x,y,w,h));
+  if(L.mustache>0&&show('mustache')) mustRects(L.mustache-1).forEach(([x,y,w,h,v])=>R(colr(hc,v),x,y,w,h));
+  const ex=show('extra')?(L.extra|0):0, ep=EYEP[(L.eyes|0)%10];
   if(ex===5){ P('#7b3fbf',18,9,7,7); }
   else if(ex===2){ P('#ff004d',22,13,2,2); P('#ffffff',22,13,1,1); }
   else if(ex===3){ [[20,8],[21,9],[22,10],[23,11],[24,12]].forEach(([a,b])=>P(shade(sk,-85),a,b)); }
   else if(ex===4){ P('#29adff',25,5,2,3); P('#29adff',5,7,2,3); }
   if(ex===1) P(K,9,8,14,2);
-  eyeDraw(P,9,10,ep[0],false,bl,sk); eyeDraw(P,19,10,ep[1],true,bl,sk);
-  if(L.glasses>0) glassRects(L.glasses-1).forEach(([x,y,w,h,c])=>R(c,x,y,w,h));
-  if(L.hat>0) hatRects(L.hat-1,sh,hc).forEach(([x,y,w,h,c])=>R(c,x,y,w,h));
+  if(show('eyes')){ eyeDraw(P,9,10,ep[0],false,bl,sk); eyeDraw(P,19,10,ep[1],true,bl,sk); }
+  if(L.glasses>0&&show('glasses')) glassRects(L.glasses-1).forEach(([x,y,w,h,c])=>R(c,x,y,w,h));
+  if(L.hat>0&&show('hat')) hatRects(L.hat-1,shr,hc).forEach(([x,y,w,h,c])=>R(c,x,y,w,h));
   const id=g.getImageData(0,0,32,32), d=id.data, op=(x,y)=>x>=0&&y>=0&&x<32&&y<32&&d[(y*32+x)*4+3]>0, hit=[];
   for(let y=0;y<32;y++) for(let x=0;x<32;x++) if(!op(x,y)&&(op(x+1,y)||op(x-1,y)||op(x,y+1)||op(x,y-1))) hit.push((y*32+x)*4);
   hit.forEach(i=>{ d[i]=26; d[i+1]=19; d[i+2]=48; d[i+3]=255; });
@@ -1223,8 +1298,8 @@ function buildOpts(){
     btn.setAttribute('aria-label',g.label+' '+(i+1)); btn.setAttribute('aria-pressed',on);
     if(g.sw) btn.style.background=col;
     else {
-      const full=document.createElement('canvas'); full.width=full.height=32; drawChar(full,{...myLook,[g.k]:i});
-      const c=document.createElement('canvas'); c.width=c.height=28; c.getContext('2d').drawImage(full,2,0,28,28,0,0,28,28); btn.appendChild(c);
+      const full=document.createElement('canvas'); full.width=full.height=32; drawChar(full,{...myLook,[g.k]:i,_only:g.k});
+      const c=document.createElement('canvas'); c.width=c.height=24; c.getContext('2d').drawImage(full,4,0,24,24,0,0,24,24); btn.appendChild(c);
       if(i===0&&['nose','extra','hair','hat','glasses','mustache','beard'].includes(g.k)) btn.insertAdjacentHTML('beforeend','<span>NEMA</span>');
     }
     grid.appendChild(btn);
@@ -4984,7 +5059,7 @@ function meatDraw(t){
 
 // ---------- JANKO HRVAT (svi smo u sumi, secemo drvo, a Janko cuje svaki udarac) ----------
 var JK=null, JV=null;                 // JK = stanje hosta, JV = prikaz kod svakog igraca
-const JT={W:1200,H:840,VW:600,VH:420,PSPD:130,TR:34,CHOP:5,MSPD:108,MTREES:2,HUNT:112,SEARCH:70,SIGHT:190,BR:26,WANDER:42,CATCH:22,TIME:150,LAMP:80,STUNR:50,STUN:5,STUNCD:25,TRAPT:5,TRAPR:18,WHCD:30,WHT:7,SNEAK:.5,SPRINT:1.4,JSNEAK:.5,JSPRINT:.88,SSIGHT:60,MRUNMIN:7,MRUNMAX:10,MRESTMIN:5,MRESTMAX:7,RESTMIN:6,RESTMAX:8};
+const JT={W:1800,H:1260,VW:600,VH:420,PSPD:130,TR:34,CHOP:5,MSPD:108,MTREES:2,HUNT:112,SEARCH:70,SIGHT:190,BR:26,WANDER:42,CATCH:22,TIME:150,LAMP:150,STORY:18500,STUNR:50,STUN:5,STUNCD:25,TRAPT:5,TRAPR:18,WHCD:30,WHT:7,SNEAK:.5,SPRINT:1.4,JSNEAK:.5,JSPRINT:.88,SSIGHT:60,MRUNMIN:7,MRUNMAX:10,MRESTMIN:5,MRESTMAX:7,RESTMIN:6,RESTMAX:8};
 const JKK={u:0,d:0,l:0,r:0,c:0,t:0,ax:0,ay:0,w:0,sn:0,js:0};
 const jc=(v,a,b)=>Math.max(a,Math.min(b,v));
 const JK_SAY=['STANI ROĐO!','DE SI ROĐAČE?','DURDOOOOO!','OOOO SMO PEKLJEEE!','GDE SI ROĐOO?','OĆEMO JEDNU JANKOVAČU!','OĆEMO JEDNU IZ ČIZME DA PIJEMO!','UF... ČEKAJ BRE!','ZADIHAO SAM SE...','AAAJ, NOGAAA!','OPAAA??'];   // 0-6 dok juri, 7-8 dok se odmara, 9 kapan
@@ -5032,20 +5107,22 @@ function jkMatch(){
     if(id===myId&&JV){ JV.me.x=q.x; JV.me.y=q.y; }
   });
   const J=M.j; J.x=JT.W/2; J.y=160; J.mode=0; J.wx=J.x; J.wy=J.y; J.pause=0; J.tsid=0; J.seen=0; J.chaseT=0; J.nextRest=8; J.restUntil=0; J.sayAt=0; J.sayMin=0; J.sayIdx=-1; J.trapUntil=0; J.stunUntil=0; J.stunImm=0; J.wh=null; M.traps=[];
-  const nt=Math.max(9,Math.min(22,ids.length+7)); M.trees=[]; let tries=0;
-  while(M.trees.length<nt&&tries++<1500){
-    const x=50+Math.random()*(JT.W-100), y=85+Math.random()*(JT.H-215);
-    if(M.trees.some(t=>Math.hypot(t.x-x,t.y-y)<100)) continue;
+  const nt=Math.max(16,Math.min(40,Math.round(ids.length*1.5)+14)); M.trees=[]; let tries=0;
+  const groves=[]; for(let i=0;i<7;i++) groves.push({x:120+Math.random()*(JT.W-240),y:170+Math.random()*(JT.H-380),r:150+Math.random()*140});
+  const spot=(x0,x1,y0,y1)=>{ if(Math.random()<.65){ const g=groves[(Math.random()*groves.length)|0], an=Math.random()*6.283, d=Math.sqrt(Math.random())*g.r; return [jc(g.x+Math.cos(an)*d,x0,x1),jc(g.y+Math.sin(an)*d,y0,y1)]; } return [x0+Math.random()*(x1-x0),y0+Math.random()*(y1-y0)]; };
+  while(M.trees.length<nt&&tries++<2500){
+    const [x,y]=spot(50,JT.W-50,85,JT.H-130);
+    if(M.trees.some(t=>Math.hypot(t.x-x,t.y-y)<95)) continue;
     if(Math.hypot(J.x-x,J.y-y)<130) continue;
     M.trees.push({id:M.trees.length+1,x:Math.round(x),y:Math.round(y),dead:0});
   }
-  M.treeSeq=M.trees.length; M.bushes=[]; tries=0; const nb=Math.max(14,Math.min(26,ids.length*2+12));      // grmlje: dalje od drveta da se ne moze seci iz skrovista
-  while(M.bushes.length<nb&&tries++<2000){
-    const x=40+Math.random()*(JT.W-80), y=70+Math.random()*(JT.H-170);
+  M.treeSeq=M.trees.length; M.bushes=[]; tries=0; const nb=Math.max(26,Math.min(48,ids.length*2+24));      // grmlje: dalje od drveta da se ne moze seci iz skrovista
+  while(M.bushes.length<nb&&tries++<3000){
+    const [x,y]=spot(40,JT.W-40,70,JT.H-100);
     if(M.trees.some(t=>Math.hypot(t.x-x,t.y-y)<70)||M.bushes.some(b=>Math.hypot(b.x-x,b.y-y)<70)||Math.hypot(J.x-x,J.y-y)<90) continue;
     M.bushes.push({x:Math.round(x),y:Math.round(y)});
   }
-  M.st=1; M.tEnd=performance.now()+3600;
+  M.st=1; M.tEnd=performance.now()+3600+(M.n===1?JT.STORY:0);      // prvi meč čeka da se odgleda uvodna priča
 }
 function jkTick(){
   const M=JK; if(!M||!isHost) return;
@@ -5057,6 +5134,17 @@ function jkWhistle(q,now){                                  // zvizduk: Janko id
   const M=JK, J=M.j; if(M.st!==2||q.f!==1||now<q.wcd) return;
   q.wcd=now+JT.WHCD*1000; q.wn=(q.wn||0)+1;
   J.wh={x:q.x,y:q.y,until:now+JT.WHT*1000}; jkSay(J,10,now); J.sayMin=now+1500; J.sayAt=now+4000;
+}
+function jkRandSpot(){                                      // respawn: nasumicno mesto na mapi, podalje od Janka
+  const M=JK, J=M.j; let best=null, bd=-1;
+  for(let i=0;i<50;i++){
+    const x=40+Math.random()*(JT.W-80), y=80+Math.random()*(JT.H-140);
+    if(M.trees.some(t=>!t.dead&&Math.hypot(t.x-x,t.y-y)<30)) continue;
+    const d=Math.hypot(J.x-x,J.y-y);
+    if(d>=320) return {x:Math.round(x),y:Math.round(y)};
+    if(d>bd){ bd=d; best={x:Math.round(x),y:Math.round(y)}; }
+  }
+  return best||{x:Math.round(JT.W/2),y:Math.round(JT.H-48)};
 }
 function jkNearTree(q){
   let b=null, bd=JT.TR;
@@ -5070,7 +5158,7 @@ function jkStep(now){
   if(M.st!==2) return;
   let winner=null;
   players.forEach(p=>{
-    const q=M.pl[p.id]; if(q&&q.f===2&&q.rs&&M.cm>0&&now>=q.rs){ q.f=1; q.rs=0; q.hid=0; q.prog={}; q.cur=0; q.x=Math.round(jc(JT.W/2+(Math.random()-.5)*400,30,JT.W-30)); q.y=JT.H-48; }
+    const q=M.pl[p.id]; if(q&&q.f===2&&q.rs&&M.cm>0&&now>=q.rs){ q.f=1; q.rs=0; q.hid=0; q.prog={}; q.cur=0; const sp=jkRandSpot(); q.x=sp.x; q.y=sp.y; }
     if(!q||q.f!==1) return;
     if(q.wb){ q.wb=0; jkWhistle(q,now); }
     if(q.bt&&!q.tu){ q.tu=1; M.traps.push({x:Math.round(q.x),y:Math.round(q.y),sid:M.sid[p.id]}); }   // jedan kapan po meču
@@ -5235,6 +5323,114 @@ function jankoFit(){
 (function(){ let tm=0; const re=()=>{ clearTimeout(tm); tm=setTimeout(()=>{ if($('jankog').classList.contains('hide')) return; jankoLayoutClass('jankog'); if(JV) jankoFit(); },80); }; addEventListener('resize',re); addEventListener('orientationchange',re); })();
 document.addEventListener('touchmove',e=>{ if(document.documentElement.classList.contains('jfs')) e.preventDefault(); },{passive:false});
 document.addEventListener('gesturestart',e=>{ if(document.documentElement.classList.contains('jfs')) e.preventDefault(); });
+// ---------- JANKO HRVAT: uvodna priča ----------
+function mumble(){ if(muted) return; try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); const T=AC.currentTime, o=AC.createOscillator(), f=AC.createBiquadFilter(), g=AC.createGain(), b=(window.__vp||150)*(.9+Math.random()*.25);
+  o.type='sawtooth'; o.frequency.setValueAtTime(b,T); o.frequency.linearRampToValueAtTime(b*(.8+Math.random()*.45),T+.1);
+  f.type='bandpass'; f.frequency.value=[420,560,700,850,1000][Math.random()*5|0]; f.Q.value=2.5;
+  g.gain.setValueAtTime(0,T); g.gain.linearRampToValueAtTime(.06,T+.02); g.gain.linearRampToValueAtTime(0,T+.13);
+  o.connect(f); f.connect(g); g.connect(AC.destination); o.start(T); o.stop(T+.15); }catch(e){} }
+function jankoStoryPlay(){
+  if(!MAR_SPR){ MAR_SPR=document.createElement('canvas'); MAR_SPR.width=44; MAR_SPR.height=40; const g=MAR_SPR.getContext('2d'); MAR_PX.forEach((row,y)=>[...row].forEach((ch,x)=>{ const col=MAR_COL[ch]; if(col){ g.fillStyle=col; g.fillRect(x*2,y*2,2,2); } })); }
+  const old=document.getElementById('jStory'); if(old) old.remove();
+  const JS_=jankoMakeSprite(), W=320, H=180;
+  const ov=document.createElement('div'); ov.id='jStory';
+  ov.innerHTML='<button id="jsSkip" class="tb" type="button">PRESKOČI ▶▶</button><canvas width="320" height="180"></canvas><div class="jsTxt"><span></span><i>▼</i></div><div class="jsDots"></div>';
+  document.body.appendChild(ov);
+  const cv=ov.querySelector('canvas'), c=cv.getContext('2d'), tx=ov.querySelector('.jsTxt span'), arr=ov.querySelector('.jsTxt i'), dots=ov.querySelector('.jsDots');
+  const R=(x,y,w,h,col)=>{ c.fillStyle=col; c.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h)); };
+  const heart=(x,y,sc,col)=>{ ['.xx.xx.','xxxxxxx','xxxxxxx','.xxxxx.','..xxx..','...x...'].forEach((row,j)=>[...row].forEach((ch,i)=>{ if(ch==='x') R(x+i*sc,y+j*sc,sc,sc,col); })); };
+  const janko=(x,y,sc,face,t,mv)=>{ const b=mv?Math.abs(Math.sin(t/110))*3:0; c.save(); c.translate(x,y-b); c.scale(face,1); c.drawImage(JS_,0,0,26,32,-13*sc,-32*sc,26*sc,32*sc); c.restore(); };
+  const marija=(x,y,sc,face,t,mv)=>{ const b=mv?Math.abs(Math.sin(t/100))*3:0; c.save(); c.translate(x,y-b); c.scale(face,1); c.drawImage(MAR_SPR,0,0,44,40,-22*sc,-40*sc,44*sc,40*sc); c.restore(); };
+  const shadow=(x,y,w)=>{ c.fillStyle='rgba(0,0,0,.35)'; c.beginPath(); c.ellipse(x,y+1,w,w*.28,0,0,6.283); c.fill(); };
+  const vill=(x,y,col,t,axe,lant)=>{ const st=Math.abs(Math.sin(t/120)), b=lant?st*2:0;
+    shadow(x,y,9); R(x-5,y-6+(lant?st*0:0),4,6,'#2a2a3a'); R(x+1,y-6,4,6,'#2a2a3a');
+    R(x-6,y-18-b,12,13,col); R(x-5,y-26-b,10,9,'#ffccaa'); R(x-6,y-29-b,12,5,'#3a2a22'); R(x-6,y-24-b,12,2,'#3a2a22'); R(x-3,y-22-b,2,2,'#0d0a1a'); R(x+2,y-22-b,2,2,'#0d0a1a');
+    if(lant){ R(x+7,y-17-b,2,8,'#0d0a1a'); R(x+6,y-11-b,4,5,'#ffe08a'); const g=c.createRadialGradient(x+8,y-9-b,1,x+8,y-9-b,34); g.addColorStop(0,'rgba(255,210,110,.55)'); g.addColorStop(1,'rgba(255,210,110,0)'); c.fillStyle=g; c.fillRect(x-30,y-45,76,70); }
+    if(axe){ const sw=Math.sin(t/90); c.save(); c.translate(x+8,y-16-b); c.rotate(-.9+sw*.9); R(-1,-14,2,16,'#7a4a1e'); R(0,-16,8,6,'#aab0c4'); c.restore(); } };
+  const pine=(x,y,sc,glow,t)=>{ shadow(x,y,12*sc); R(x-2*sc,y-10*sc,4*sc,10*sc,'#4a2a10');
+    for(let i=0;i<3;i++){ const w=(14-i*3)*sc, yy=y-(10+i*9)*sc; c.fillStyle='#1d5a2a'; c.beginPath(); c.moveTo(x-w,yy); c.lineTo(x+w,yy); c.lineTo(x,yy-14*sc); c.closePath(); c.fill(); c.fillStyle='#f4f8ff'; c.fillRect(x-w*.5,yy-8*sc,w,2*sc); }
+    if(glow){ const g=c.createRadialGradient(x,y-26*sc,2,x,y-26*sc,40*sc); g.addColorStop(0,'rgba(255,220,120,'+(.45+.15*Math.sin(t/160))+')'); g.addColorStop(1,'rgba(255,220,120,0)'); c.fillStyle=g; c.fillRect(x-45*sc,y-70*sc,90*sc,90*sc); } };
+  const night=(t,red)=>{ const g=c.createLinearGradient(0,0,0,128); g.addColorStop(0,'#0d0a24'); g.addColorStop(1,'#2a2050'); c.fillStyle=g; c.fillRect(0,0,W,H);
+    for(let i=0;i<38;i++){ const sx=(i*53)%W, sy=(i*97)%100; if(Math.sin(t/300+i)>-.3) R(sx,sy,i%5?1:2,i%5?1:2,'#f1ecff'); }
+    c.fillStyle='#ffe9a8'; c.beginPath(); c.arc(278,28,12,0,6.283); c.fill(); c.fillStyle='#14102a'; c.beginPath(); c.arc(283,25,11,0,6.283); c.fill();
+    R(0,126,W,H-126,'#dfe8f5'); for(let x=0;x<W;x+=16) if((x/16|0)%2) R(x,126,16,H-126,'#d3deee'); R(0,126,W,2,'#b9c6dc');
+    if(red){ c.fillStyle='rgba(255,0,60,'+(.1+.08*Math.sin(t/110))+')'; c.fillRect(0,0,W,H); } };
+  const snow=t=>{ for(let i=0;i<34;i++){ const x=(i*37+t*.012*(8+i%7))%W, y=(i*53+t*.03*(6+i%5))%H; R(x,y,i%3?1:2,i%3?1:2,'#fff'); } };
+  const flame=(x,y,t)=>{ R(x-1,y-6,3,6,'#ff9b3d'); R(x,y-8-Math.sin(t/70)*1.5,1,3,'#ffe75a'); };
+  const X=(x,y,r,t)=>{ c.strokeStyle='#ff004d'; c.lineWidth=5; c.lineCap='square'; const a=.75+.25*Math.sin(t/120); c.globalAlpha=a; c.beginPath(); c.moveTo(x-r,y-r); c.lineTo(x+r,y+r); c.moveTo(x+r,y-r); c.lineTo(x-r,y+r); c.stroke(); c.globalAlpha=1; };
+  const SC=[
+   { t:'Kad se <b>Marija iz Nemačke</b> udala za nekog drugog Hrvata, njen otac <b>Janko Hrvat</b> nije bio nimalo srećan.',
+     d:(t)=>{ night(t);
+       R(26,90,84,40,'#8a5a3a'); R(26,90,84,3,'#a8704a'); c.fillStyle='#b0302e'; c.beginPath(); c.moveTo(18,92); c.lineTo(68,58); c.lineTo(118,92); c.closePath(); c.fill(); c.fillStyle='#f4f8ff'; c.beginPath(); c.moveTo(30,84); c.lineTo(68,62); c.lineTo(106,84); c.lineTo(102,86); c.lineTo(68,68); c.lineTo(34,86); c.closePath(); c.fill();
+       R(92,62,10,18,'#6a3a2a'); R(91,60,12,3,'#f4f8ff'); R(60,104,16,26,'#4a2a10'); R(72,116,2,2,'#ffe75a');
+       const gl=.75+.25*Math.sin(t/200); R(36,100,14,12,'rgba(255,214,120,'+gl+')'); R(86,100,14,12,'rgba(255,214,120,'+gl+')'); R(42,100,2,12,'#4a2a10'); R(92,100,2,12,'#4a2a10');
+       for(let i=0;i<4;i++){ const k=((t/900)+i/4)%1; c.globalAlpha=1-k; R(96+k*18+i,56-k*34,5+k*5,5+k*5,'#c9bde9'); } c.globalAlpha=1;
+       shadow(170,134,18); shadow(236,134,16); janko(170,134,2,1,t,0); marija(236,134,1.5,-1,t,0); vill(286,134,'#3d7a3a',t,0,0);
+       for(let i=0;i<4;i++){ const k=((t/1100)+i/4)%1; c.globalAlpha=Math.min(1,(1-k)*2); heart(250+Math.sin(k*9+i)*14+(i%2)*10,96-k*56,3,'#ff4f7a'); } c.globalAlpha=1;
+       mtxt(c,'VENČANJE',220,20,10,'#ffe75a'); snow(t); } },
+   { t:'Ali Janko ne slavi Božić, ne slavi slavu i ne trpi nijedan <em>pravoslavni običaj</em>.',
+     d:(t)=>{ night(t);
+       shadow(60,132,26); R(36,112,48,8,'#e8d9b0'); R(38,104,44,10,'#b0702e'); R(38,104,44,3,'#f4d98a'); R(40,98,40,7,'#c88a42'); R(58,86,3,12,'#fff1e8'); flame(59,86,t);
+       X(60,108,24,t); mtxt(c,'SLAVA',60,146,8,'#ffe75a');
+       shadow(262,132,16); R(250,120,24,6,'#3a2a22'); R(256,100,12,22,'#fff1e8'); R(256,100,12,3,'#c9bde9'); R(260,94,4,6,'#4a2a10'); flame(262,94,t);
+       X(262,108,22,t); mtxt(c,'BOŽIĆ',262,146,8,'#ffe75a');
+       const sh=Math.sin(t/80)*3; shadow(160,134,24); janko(160+sh,134,2.4,1,t,0);
+       mtxt(c,'BAH!',160+sh,34+Math.sin(t/60)*1.5,16,'#ff004d'); snow(t); } },
+   { t:'A komšije svake godine, uoči Badnjeg dana, odlaze u šumu da poseku <em>badnjak</em>.',
+     d:(t)=>{ night(t); [[40,126,1.1],[102,128,1.3],[170,124,1],[232,128,1.4],[292,126,1.1]].forEach(([x,y,z],i)=>pine(x,y,z,i===3,t));
+       const wx=(t/34)%420-40; vill(wx,138,'#2d4d8f',t,0,1); vill(wx-34,142,'#8f3d2d',t,0,0); vill(wx-66,138,'#3d7a3a',t,0,1);
+       const bob=Math.sin(t/200)*2; R(228,36+bob,8,3,'#ffe75a'); mtxt(c,'BADNJAK',232,24+bob,8,'#ffe75a'); c.fillStyle='#ffe75a'; c.beginPath(); c.moveTo(226,44+bob); c.lineTo(238,44+bob); c.lineTo(232,52+bob); c.closePath(); c.fill(); snow(t); } },
+   { t:'Zato Janko noću ne spava. Sedi u mraku, osluškuje i čeka <em>prvi udarac</em>.',
+     d:(t)=>{ night(t); R(0,0,W,H,'rgba(0,0,0,.25)');
+       R(70,40,180,100,'#3a2a22'); R(76,46,168,88,'#120e22'); R(76,46,168,88,'#17122e');
+       const gl=.15+.1*Math.sin(t/500); R(150,46,4,88,'#3a2a22'); R(76,88,168,4,'#3a2a22');
+       for(let i=0;i<14;i++){ const sx=80+(i*37)%160, sy=50+(i*53)%34; if(Math.sin(t/260+i)>-.2) R(sx,sy,1,1,'#f1ecff'); }
+       R(60,138,200,6,'#2a1a10'); R(0,144,W,H-144,'#1a1226');
+       const lean=Math.sin(t/900)*2; shadow(160,150,26); janko(160+lean,150,2.6,1,t,0);
+       R(145+lean,98,3,3,'#ffe75a'); R(168+lean,98,3,3,'#ffe75a');
+       const k=((t/1400))%1; c.strokeStyle='rgba(143,208,255,'+(1-k)*.7+')'; c.lineWidth=2; for(let i=0;i<2;i++){ const r=10+((k+i*.5)%1)*34; c.beginPath(); c.arc(205+lean,92,r,-.9,.9); c.stroke(); }
+       if(((t/1300)|0)%2) mtxt(c,'tuk...',34,70,9,'#8fd0ff'); else mtxt(c,'tuk...',60,102,7,'#8fd0ff');
+       snow(t); } },
+   { t:'Janko čuje svaki udarac sekire. Ko god bude uhvaćen kako seče badnjak, biće <em>IZMRČEN!</em>',
+     d:(t)=>{ night(t,1); pine(64,128,1.5,1,t); vill(100,136,'#2d4d8f',t,1,0);
+       const tk=((t/160)|0)%2; if(tk) mtxt(c,'TUK!',58,70,14,'#ffe75a');
+       for(let i=0;i<4;i++){ const k=((t/700)+i/4)%1, rr=24+k*150; c.strokeStyle='rgba(255,'+(i%2?'80':'0')+',77,'+(1-k)*.8+')'; c.lineWidth=3; c.beginPath(); c.arc(90,100,rr,-.5,.5); c.stroke(); }
+       const pu=1+Math.sin(t/90)*.1; c.fillStyle=(((t/160)|0)%2)?'rgba(70,130,255,.4)':'rgba(255,0,77,.4)'; c.beginPath(); c.ellipse(256,136,40*pu,12*pu,0,0,6.283); c.fill();
+       const sx=Math.sin(t/45)*2; shadow(256,136,24); janko(256+sx,136,2.6,-1,t,0);
+       mtxt(c,'!!!',256+sx,36+Math.sin(t/60)*2,22,'#ff004d'); if(((t/220)|0)%2) mtxt(c,'IZMRČIĆE GA!',178,160,12,'#ff004d'); snow(t); } },
+   { t:'Poseci badnjak pre ostalih, ali tiho. Janko sluša. Marija juri. <em>SREĆNO, ROĐO!</em>',
+     d:(t)=>{ night(t); pine(60,128,1.3,0,t); pine(126,126,1.6,1,t); pine(190,128,1.2,0,t);
+       const sn=Math.abs(Math.sin(t/260)); c.globalAlpha=.8; vill(100+Math.sin(t/700)*6,150,'#2d4d8f',t,0,0); c.globalAlpha=1;
+       const mx=250+Math.sin(t/500)*8; shadow(mx,138,18); marija(mx,138,1.5,-1,t,1); mtxt(c,'UF...',mx,66,9,'#8fd0ff');
+       janko(300,118,1.1,-1,t,0); c.fillStyle='rgba(255,0,77,.5)'; R(276,70,2,2,'#ff004d');
+       mtxt(c,'SEČI BADNJAK!',160,22,13,'#c3f45f'); snow(t); } }
+  ];
+  dots.innerHTML=SC.map(()=>'<b></b>').join('');
+  let idx=-1, t0=0, len=0, shown=0, done=false, raf=0, tTxt='', tms=[], total=0, sceneT=0, pTxt='', vp=150;
+  const plain=h=>h.replace(/<[^>]+>/g,'');
+  function go(i){ idx=i; t0=performance.now(); sceneT=t0; shown=-1; tTxt=SC[i].t; const pl=plain(tTxt); pTxt=pl; vp=105+Math.random()*60; window.__vp=vp; len=pl.length; tms=[]; let ac=700; for(let k=0;k<len;k++){ tms.push(ac); const ch=pl[k]; ac+=(ch==='.'||ch==='!'||ch==='?')?520:(ch===',')?300:ch===' '?70:58; } total=ac; [...dots.children].forEach((b,j)=>b.classList.toggle('on',j===i)); arr.style.visibility='hidden'; }
+  function render(n){ // ispis slovo po slovo, sa oznakama <b>/<em>
+    let out='', cnt=0, i=0; const src=tTxt;
+    while(i<src.length&&cnt<n){ if(src[i]==='<'){ const j=src.indexOf('>',i); out+=src.slice(i,j+1); i=j+1; } else { out+=src[i]; i++; cnt++; } }
+    const open=[]; (out.match(/<\/?(b|em)>/g)||[]).forEach(m=>{ if(m[1]==='/') open.pop(); else open.push(m.slice(1,-1)); });
+    open.reverse().forEach(tg=>out+='</'+tg+'>'); tx.innerHTML=out; }
+  function finish(){ if(done) return; done=true; cancelAnimationFrame(raf); ov.classList.add('out'); setTimeout(()=>ov.remove(),380); }
+  function next(){ if(idx+1>=SC.length) finish(); else go(idx+1); }
+  ov.addEventListener('pointerdown',e=>{ e.stopPropagation(); if(e.target.id==='jsSkip'){ finish(); return; }
+    const el=performance.now()-t0; if(el<total) t0=performance.now()-total-1; else next(); });
+  function loop(){
+    if(done) return; const now=performance.now(), el=now-t0;
+    c.imageSmoothingEnabled=false; c.setTransform(1,0,0,1,0,0);
+    const se=now-sceneT, zm=1+Math.min(.05,se/90000*3); c.save(); c.translate(W/2,H/2); c.scale(zm,zm); c.translate(-W/2,-H/2); SC[idx].d(now); c.restore();
+    const vg=c.createRadialGradient(W/2,H/2,H*.35,W/2,H/2,W*.62); vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(0,0,0,.45)'); c.fillStyle=vg; c.fillRect(0,0,W,H);
+    R(0,0,W,10,'#0d0a1a'); R(0,H-10,W,10,'#0d0a1a');
+    if(se<900){ c.fillStyle='rgba(13,10,26,'+(1-se/900)+')'; c.fillRect(0,0,W,H); }
+    let n=0; while(n<len&&tms[n]<=el) n++; if(n!==shown){ for(let k=Math.max(0,shown);k<n;k++){ if(/[aeiouAEIOU]/.test(pTxt[k])&&Math.random()<.8) mumble(); } shown=n; render(n); }
+    if(n>=len){ arr.style.visibility='visible'; if(el>total+3200) next(); }
+    raf=requestAnimationFrame(loop);
+  }
+  go(0); loop();
+}
 function jankoEnter(rs,cs){
   mode='janko'; phase='play';
   showScreen('jankog');
@@ -5247,8 +5443,30 @@ function jankoEnter(rs,cs){
   const bg=document.createElement('canvas'); bg.width=JT.W; bg.height=JT.H; const g=bg.getContext('2d');
   g.fillStyle='#e6eef8'; g.fillRect(0,0,JT.W,JT.H);
   for(let y=0;y<JT.H;y+=24) for(let x=0;x<JT.W;x+=24) if(((x+y)/24|0)%2){ g.fillStyle='#dbe6f3'; g.fillRect(x,y,24,24); }
-  for(let i=0;i<600;i++){ const x=Math.random()*JT.W|0, y=Math.random()*JT.H|0; g.fillStyle=i%3?'#c3d3e8':'#ffffff'; g.fillRect(x,y,4,2); g.fillRect(x+2,y+2,3,2); }
-  for(let i=0;i<90;i++){ const x=Math.random()*JT.W|0, y=40+Math.random()*(JT.H-50)|0; g.fillStyle='#8fa6c4'; g.fillRect(x,y,3,3); g.fillStyle='#fff'; g.fillRect(x,y-1,3,1); }
+  const AR=JT.W*JT.H/(1200*840), RN=Math.random;
+  for(let i=0;i<600*AR;i++){ const x=RN()*JT.W|0, y=RN()*JT.H|0; g.fillStyle=i%3?'#c3d3e8':'#ffffff'; g.fillRect(x,y,4,2); g.fillRect(x+2,y+2,3,2); }
+  // utabane staze
+  for(let k=0;k<2;k++){ const y0=JT.H*(.3+k*.4)+RN()*80-40, ph=RN()*6, am=70+RN()*60;
+    for(let x=0;x<JT.W;x+=6){ const y=y0+Math.sin(x/190+ph)*am+Math.sin(x/53+ph)*12|0;
+      g.fillStyle='#d3dcec'; g.fillRect(x,y-15,6,30); g.fillStyle='#b9c6dc'; g.fillRect(x,y-15,6,2); g.fillRect(x,y+13,6,2); if((x/6|0)%7===0){ g.fillStyle='#e9eff8'; g.fillRect(x,y-4,4,2); } } }
+  // zaledjena jezera
+  for(let k=0;k<3;k++){ const cx=200+RN()*(JT.W-400), cy=260+RN()*(JT.H-560), rx=90+RN()*70, ry=55+RN()*40;
+    for(let yy=-ry;yy<=ry;yy+=4){ const h=Math.round(rx*Math.sqrt(1-(yy/ry)*(yy/ry))); g.fillStyle='#7fa9cf'; g.fillRect(cx-h-4,cy+yy,h*2+8,4); }
+    for(let yy=-ry;yy<=ry;yy+=4){ const h=Math.round(rx*Math.sqrt(1-(yy/ry)*(yy/ry))); g.fillStyle=(yy/4|0)%2?'#b6dcf2':'#a4d0ec'; g.fillRect(cx-h,cy+yy,h*2,4); }
+    g.fillStyle='#e9f6ff'; for(let i=0;i<7;i++){ g.fillRect(cx-rx*.6+RN()*rx*1.2|0,cy-ry*.5+RN()*ry|0,14+RN()*16|0,2); }
+    g.fillStyle='#6d97bf'; for(let i=0;i<4;i++){ let x=cx-rx*.5+RN()*rx, y=cy-ry*.4+RN()*ry*.8; for(let j=0;j<5;j++){ g.fillRect(x|0,y|0,6,2); x+=5+RN()*5; y+=RN()*6-3; } } }
+  // smetovi
+  for(let i=0;i<34*AR;i++){ const x=RN()*JT.W|0, y=70+RN()*(JT.H-90)|0, w=18+RN()*26|0; g.fillStyle='#c4d3e8'; g.fillRect(x,y+5,w,4); g.fillStyle='#f6faff'; g.fillRect(x+2,y,w-4,6); g.fillRect(x,y+2,w,4); g.fillStyle='#ffffff'; g.fillRect(x+4,y,w-10,2); }
+  // kamenje
+  for(let i=0;i<16*AR;i++){ const x=RN()*JT.W|0, y=80+RN()*(JT.H-110)|0, n=1+(RN()*3|0);
+    for(let j=0;j<n;j++){ const rx=x+j*13-(RN()*6|0), ry=y+(RN()*8|0), w=11+RN()*9|0, h=8+RN()*6|0;
+      g.fillStyle='#0d0a1a'; g.fillRect(rx-1,ry-1,w+2,h+2); g.fillStyle='#8a8fa6'; g.fillRect(rx,ry,w,h); g.fillStyle='#b4b9cf'; g.fillRect(rx+1,ry,w-3,2); g.fillStyle='#5e6280'; g.fillRect(rx,ry+h-2,w,2); g.fillStyle='#f4f8ff'; g.fillRect(rx+1,ry-2,w-4,2); } }
+  // oboreni balvani i panjevi
+  for(let i=0;i<12*AR;i++){ const x=RN()*JT.W|0, y=90+RN()*(JT.H-120)|0, lg=i%2;
+    if(lg){ g.fillStyle='#0d0a1a'; g.fillRect(x-1,y-1,52,16); g.fillStyle='#7a4a1e'; g.fillRect(x,y,50,14); g.fillStyle='#a8682c'; g.fillRect(x,y,50,3); g.fillStyle='#4a2a10'; g.fillRect(x,y+11,50,3); g.fillStyle='#c99a5a'; g.fillRect(x+46,y+2,4,10); g.fillStyle='#f4f8ff'; g.fillRect(x+6,y-3,30,3); }
+    else { g.fillStyle='#0d0a1a'; g.fillRect(x-1,y-1,22,18); g.fillStyle='#7a4a1e'; g.fillRect(x,y+4,20,11); g.fillStyle='#c99a5a'; g.fillRect(x,y,20,6); g.fillStyle='#a8682c'; g.fillRect(x+5,y+1,10,3); g.fillStyle='#f4f8ff'; g.fillRect(x+1,y-3,18,3); } }
+  for(let i=0;i<90*AR;i++){ const x=RN()*JT.W|0, y=40+RN()*(JT.H-50)|0; g.fillStyle='#8fa6c4'; g.fillRect(x,y,3,3); g.fillStyle='#fff'; g.fillRect(x,y-1,3,1); }
+  
   g.fillStyle='#3a2a22'; g.fillRect(0,0,JT.W,34);
   for(let x=0;x<JT.W+20;x+=20){ g.fillStyle=(x/20|0)%2?'#4a3226':'#5a3a24'; g.fillRect(x-6,18,20,22); g.fillRect(x-2,10,12,12); g.fillStyle='#f4f8ff'; g.fillRect(x-2,8,12,3); g.fillRect(x-6,16,20,3); }
   const jSpr=jankoMakeSprite();
@@ -5262,6 +5480,7 @@ function jankoEnter(rs,cs){
   else { const p=document.createElement('p'); p.className='lbl'; p.style.textAlign='center'; p.textContent='Može da se uđe i izađe bilo kad. Host bira kad se završava.'; hb.appendChild(p); }
   JV.raf=requestAnimationFrame(jankoFrame);
   JV.sendT=setInterval(jankoSendPos,50);
+  jankoStoryPlay();
 }
 function jankoStop(keepJK){
   if(JV){ cancelAnimationFrame(JV.raf); clearInterval(JV.sendT); JV=null; }
@@ -5487,7 +5706,7 @@ function jankoUpdate(dt){
     const fx=(mo&&mo.f===2)?J.x:me.x, fy=(mo&&mo.f===2)?J.y:me.y, tx=jc(fx+V.lk.x-JT.VW/2,0,JT.W-JT.VW), ty=jc(fy+V.lk.y-JT.VH/2,0,JT.H-JT.VH);
     if(V.camInit!==V.n){ V.cam.x=tx; V.cam.y=ty; V.camInit=V.n; } else { const k=Math.min(1,dt*8); V.cam.x+=(tx-V.cam.x)*k; V.cam.y+=(ty-V.cam.y)*k; } }
   if(V.shake>0) V.shake=Math.max(0,V.shake-dt*1.6);
-  if(V.st===1){ const n=Math.max(1,Math.ceil((V.tmEnd-now)/1000)); if(n!==V.lastCd){ V.lastCd=n; sfx('tick'); } } else V.lastCd=-1;
+  if(V.st===1){ const n=Math.max(1,Math.ceil((V.tmEnd-now)/1000)); if(n!==V.lastCd){ V.lastCd=n; if(!document.getElementById('jStory')) sfx('tick'); } } else V.lastCd=-1;
 }
 var MAR_SPR=null;
 const MAR_PX=["......KKKKKKKKKK......",".....KYYYYYYYYYYK.....","....KYYYYYYYYYYYYK....","....KYYSSSSSSSSYYK....","....KYYSEESSEESYYK....","....KyYSSSSSSSSYyK....","....KyYSSMMMMSSYyK....","....KyKSSSSSSSSKyK....",".....KyKKSSSSKKyK.....","..KWWKBBBBBBBBBBKWWK..",".KWSWKBBBRRBBBBBKWSWK.","KSSKBBBBBBBBBBBBBBKSSK","KKKBBBBBBBBBBBBBBBBKKK",".KBBBBBBWWWWWWBBBBBBK.","KBBBBBBWWWWWWWWBBBBBBK","KBBBBBBWWWWWWWWBBBBBBK","KBBBBBBBWWWWWWBBBBBBBK","..KKKKKKKKKKKKKKKKKK..","....KSSSK....KSSSK....","...KXXXXK....KXXXXK..."];
@@ -5716,12 +5935,12 @@ function jankoDraw(t){
   if(!V.night){ V.night=document.createElement('canvas'); V.night.width=W; V.night.height=H; }
   { const ng=V.night.getContext('2d'), R=JT.LAMP, lamps=[];
     V.pl.forEach(o=>{ if(o.f!==1) return; const isMe=o.sid===V.mySid; lamps.push([(isMe?V.me.x:o.x)-cx,(isMe?V.me.y:o.y)-cy-10,(isMe?V.me.sn:o.sn)?.55:1]); });
-    ng.globalCompositeOperation='source-over'; ng.clearRect(0,0,W,H); ng.fillStyle='rgba(1,2,10,.985)'; ng.fillRect(0,0,W,H);
+    ng.globalCompositeOperation='source-over'; ng.clearRect(0,0,W,H); ng.fillStyle='rgba(1,2,10,.93)'; ng.fillRect(0,0,W,H);
     ng.globalCompositeOperation='destination-out';
-    lamps.forEach(([lx,ly,lr])=>{ const fl=1+Math.sin(now/130+lx)*.025, r=R*(lr||1)*fl, g=ng.createRadialGradient(lx,ly,r*.1,lx,ly,r); g.addColorStop(0,'rgba(0,0,0,1)'); g.addColorStop(.4,'rgba(0,0,0,.85)'); g.addColorStop(1,'rgba(0,0,0,0)'); ng.fillStyle=g; ng.fillRect(lx-r,ly-r,r*2,r*2); });
+    lamps.forEach(([lx,ly,lr])=>{ const fl=1+Math.sin(now/130+lx)*.025, r=R*(lr||1)*fl, g=ng.createRadialGradient(lx,ly,r*.1,lx,ly,r); g.addColorStop(0,'rgba(0,0,0,1)'); g.addColorStop(.5,'rgba(0,0,0,.92)'); g.addColorStop(.78,'rgba(0,0,0,.5)'); g.addColorStop(1,'rgba(0,0,0,0)'); ng.fillStyle=g; ng.fillRect(lx-r,ly-r,r*2,r*2); });
     ng.globalCompositeOperation='source-over';
     c.drawImage(V.night,0,0,W,H);
-    lamps.forEach(([lx,ly,lr])=>{ const RR=R*(lr||1), g=c.createRadialGradient(lx,ly,2,lx,ly,RR); g.addColorStop(0,'rgba(255,214,120,.2)'); g.addColorStop(1,'rgba(255,214,120,0)'); c.fillStyle=g; c.fillRect(lx-RR,ly-RR,RR*2,RR*2); });
+    lamps.forEach(([lx,ly,lr])=>{ const RR=R*(lr||1), g=c.createRadialGradient(lx,ly,2,lx,ly,RR); g.addColorStop(0,'rgba(255,214,120,.26)'); g.addColorStop(1,'rgba(255,214,120,0)'); c.fillStyle=g; c.fillRect(lx-RR,ly-RR,RR*2,RR*2); });
     if(J.stun>0&&V.st===2){ const sx=J.x-cx, sy=J.y-cy-36; for(let i=0;i<3;i++){ const a=now/220+i*2.094; c.fillStyle='#0d0a1a'; c.fillRect(Math.round(sx+Math.cos(a)*16)-3,Math.round(sy+Math.sin(a)*5)-3,7,7); c.fillStyle='#ffe75a'; c.fillRect(Math.round(sx+Math.cos(a)*16)-2,Math.round(sy+Math.sin(a)*5)-2,5,5); } }
   }
   { const ar=(px,py,c1,c2)=>{ const sx=px-cx, sy=py-cy; if(sx>=0&&sx<=W&&sy>=0&&sy<=H) return; const ang=Math.atan2(sy-H/2,sx-W/2), ex=jc(W/2+Math.cos(ang)*1000,18,W-18), ey=jc(H/2+Math.sin(ang)*1000,40,H-18); c.save(); c.translate(ex,ey); c.rotate(ang); c.fillStyle=(((t/160)|0)%2)?c1:c2; c.beginPath(); c.moveTo(12,0); c.lineTo(-8,-9); c.lineTo(-8,9); c.closePath(); c.fill(); c.restore(); };
@@ -5730,7 +5949,7 @@ function jankoDraw(t){
   if(!V.vig){ const mk=(rgb,a)=>{ const v=document.createElement('canvas'); v.width=W; v.height=H; const g=v.getContext('2d'), gr=g.createRadialGradient(W/2,H/2,H*.32,W/2,H/2,W*.62); gr.addColorStop(0,'rgba('+rgb+',0)'); gr.addColorStop(1,'rgba('+rgb+','+a+')'); g.fillStyle=gr; g.fillRect(0,0,W,H); return v; }; V.vig=mk('10,8,30',.5); V.vigR=mk('255,0,40',.75); }
   c.drawImage(V.vig,0,0);
   { const mo0=V.pl.get(V.mySid); if(J.mode===1&&V.st===2&&mo0&&mo0.f===1){ const d=Math.hypot(V.me.x-J.x,V.me.y-J.y); if(d<260){ const p=1-d/260, hb=Math.pow(Math.max(0,Math.sin(now/(220-100*p))),4); c.globalAlpha=Math.min(1,p*(.3+.7*hb)); c.drawImage(V.vigR,0,0); c.globalAlpha=1; } } }   // srce lupa kad je Janko blizu
-  if(V.st>=1) jankoMini(c,cx,cy);
+  /* minimapa uklonjena */
   const mo=V.pl.get(V.mySid), mf=mo?mo.f:0, tl=Math.max(0,(V.tmEnd-now)/1000), since=(now-V.stAt)/1000;
   if(V.st===1){ jPanel(c,44,220); mtxt(c,'MEČ '+V.n,W/2,70,14,'#c6b8ea'); { const fr=tl-Math.floor(tl); mtxt(c,String(Math.max(1,Math.ceil(tl))),W/2,150,Math.round(56+fr*fr*34),'#ffe75a'); } mtxt(c,'POSECI BADNJAK!',W/2,214,16,'#fff1e8'); mtxt(c,'A DA JANKO NE ČUJE...',W/2,244,11,'#ff77a8'); }
   else if(V.st===2){
@@ -6274,6 +6493,7 @@ function playIntro(){
   introT.forEach(clearTimeout); introT=[]; endChase();
   const bd=document.body, L=[...document.querySelectorAll('.title .lt')];
   bd.classList.remove('boom'); bd.classList.add('intro');
+  { const tt=document.querySelector('.title'); tt.style.setProperty('--iy','0px'); const r=tt.getBoundingClientRect(); tt.style.setProperty('--iy',(innerHeight/2-(r.top+r.height/2))+'px'); }
   L.forEach(l=>{ l.style.visibility='hidden'; l.classList.remove('zin'); l.style.color=''; });
   L.forEach((l,i)=>introT.push(setTimeout(()=>{ l.style.animationDelay=(i*.12)+'s,'+(i*.12)+'s,0s'; l.classList.add('zin'); l.style.visibility='visible'; },600+i*220)));
   const t0=600+L.length*220+250;
